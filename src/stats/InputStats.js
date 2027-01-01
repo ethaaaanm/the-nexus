@@ -4,7 +4,7 @@ import { collection, doc, getDocs, setDoc, updateDoc, deleteDoc } from "firebase
 import { db } from "../firebaseConfig";
 import SeasonPicker from "../league/SeasonPicker";
 import { useSeasons } from "../league/useSeasons";
-import { STAT_FIELDS, gamesInSeason, monthsWithGames, parseStat, playerTeam, seasonAverages } from "../league/league";
+import { STAT_FIELDS, gamesInSeason, monthsWithGames, parseStat, playerTeam, seasonAverages, sportName } from "../league/league";
 import { sportIcons } from "../league/sportIcons";
 import { logOut } from "../auth/scorekeeper";
 import { BiSolidPencil, BiCheck } from "react-icons/bi";
@@ -396,10 +396,10 @@ const InputStats = () => {
                                                     <div className="input-sport-stat-header-left">
                                                         <img src={sportIcons[schedule.sport]} alt={`${schedule.sport} icon`} className="input-sport-stat-icon" />
                                                         <div className="input-sport-stat-header-mobile">
-                                                            <h3 className="sport-title">{schedule.sport}</h3>
+                                                            <h3 className="sport-title">{sportName(schedule)}</h3>
                                                             <h4 className="schedule-date-mobile">{schedule.date}</h4>
                                                         </div>
-                                                        <h2 className="input-sport-stat-title">{schedule.sport}</h2>
+                                                        <h2 className="input-sport-stat-title">{sportName(schedule)}</h2>
                                                     </div>
                                                     <p className="input-sport-stat-date">{schedule.date}</p>
                                                 </div>

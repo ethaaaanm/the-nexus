@@ -1,75 +1,57 @@
-import {React, useEffect} from "react";
-import DesktopBanner from "../res/images/about_banner_desktop.png"
-import MobileBanner from "../res/images/about_banner_mobile.png"
-import NexusShield from "../res/images/ic_nexus_shield.svg"
-import AboutDropdown from "./AboutDropdown";
+import React from "react";
+import SportRules from "./SportRules";
 import ContactForm from "./ContactForm";
-import { FaYoutube } from "react-icons/fa";
-import { AiFillInstagram } from "react-icons/ai";
-import { IoMail } from "react-icons/io5";
+import { SOCIALS } from "../components/socials";
+import shield from "../res/images/ic_nexus_shield.svg";
+import trophy from "../res/images/trophy_tall.webp";
+import photo from "../res/images/team_photo.webp";
+import smallPhoto from "../res/images/team_photo_small.webp";
 
-import "./about.css"
-
-const About = () => {
-        useEffect(() => {
-            window.scrollTo(0, 0); 
-          }, []); 
-
-    return(
-        <div className="about-page">
-            <div className="about-banner-wrap">
-                <img src={DesktopBanner} alt="Family Banner" className="about-banner"/>
-                <img src={MobileBanner} alt="Family Banner" className="about-banner_mobile"/>
-                <div className="about-banner-text-section">
-                    <h1 className="about-banner-title">CREATING A CHRIST-CENTERED<br/> COMMUNITY THROUGH SPORT.</h1>
-                    <h5 className="about-banner-subtitle">“Nexus” refers to a central point or link that connects different elements or groups. 
-                        It's often used to describe a hub or focal point where ideas, people, or things come together. 
-                        In the context of the league name, "Nexus" symbolizes a place where players unite and intersect, 
-                        emphasizing the connection and unity within the league. </h5>
-                </div>
-            </div>
-
-            <div className="about-wrapper">
-                <div className="about-league-format">
-                    <h4 className="about-format-breakdown">Format Breakdown</h4>
-                    <h2 className="about-format-title">FOUR SPORTS. TWO TEAMS. ONE CHAMPION.</h2>
-                    <img src={NexusShield} alt="The Nexus Shield" className="about-nexus-shield"/>
-                    <div className="about-dropdown-wrapper">
-                        <AboutDropdown sport = {'Softball'} />
-                        <AboutDropdown sport = {'Basketball'} />
-                        <AboutDropdown sport = {'Ultimate Frisbee'} />
-                        <AboutDropdown sport = {'Volleyball'} />
-                        <div className="about-divider"></div>
-                        <h4 className="about-format-verse">So in Christ we, though many, form one body, and each member belongs to all the others.<br/><br/><br/>Romans 12:5</h4>
-                    </div>
-                </div>
-
-                <div className="about-team-connect">
-                    <ContactForm/>
-                </div>
-
-                <div className="about-socials-row">
-                     <a href="mailto:contact.thenexusleague@gmail.com" className="about-social-button">
-                        <IoMail className="about-mail-logo"/>
-                        <h5 className="about-button-text">contact.thenexusleague@gmail.com</h5>
-                    </a>
-                    <a 
-                    href="https://www.instagram.com/thenexusleague/"   
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="about-social-button"
-                    >
-                        <AiFillInstagram className="about-ig-logo" />
-                        <h5 className="about-button-text">@thenexusleague</h5>
-                    </a>
-                    <a href="https://www.youtube.com/@TheNexus-League" target="_blank" rel="noopener noreferrer" className="about-social-button">
-                            <FaYoutube className="about-yt-logo"/>  
-                        <h5 className="about-button-text">@TheNexus-League</h5>
-                    </a>
-                </div>
-            </div>
+const About = () => (
+  <>
+    <section className="hero about-hero">
+      <picture>
+        <source media="(max-width: 600px)" srcSet={smallPhoto} />
+        <img className="hero-photo" src={photo} alt="Players in black jerseys standing arm in arm" />
+      </picture>
+      <div className="wrap">
+        <h1>Creating a Christ-centered community through sport</h1>
+        <p className="hero-note">
+          A nexus is a point that connects people and ideas. Our league is that place for players:
+          somewhere to meet, play together and belong.
+        </p>
+      </div>
+    </section>
+    <main className="wrap page">
+      <section id="rules" className="format">
+        <p className="eyebrow">Format breakdown</p>
+        <h2 className="heading big-heading">Four sports. Four teams. One champion.</h2>
+        <img src={shield} alt="The Nexus shield" width="170" height="200" />
+        <div className="rules-list">
+          {["Softball", "Basketball", "Ultimate Frisbee", "Volleyball"].map((sport) => <SportRules key={sport} sport={sport} />)}
         </div>
-    )
-};
+      </section>
+      <section className="verse">
+        <img src={trophy} alt="Players cheer as a teammate lifts the championship trophy" width="900" height="900" />
+        <blockquote>
+          So in Christ we, though many, form one body, and each member belongs to all the others.
+          <cite>Romans 12:5</cite>
+        </blockquote>
+      </section>
+      <section id="contact" className="about-columns">
+        <div>
+          <h2 className="heading big-heading">Connect with our team</h2>
+          <p className="note">Questions, comments or concerns? Reach out and we'd love to help.</p>
+          <div className="contact-links">
+            {SOCIALS.map(({ name, handle, url, Icon }) => (
+              <a key={name} href={url} aria-label={`${name}: ${handle}`}><Icon aria-hidden="true" />{handle}</a>
+            ))}
+          </div>
+        </div>
+        <ContactForm />
+      </section>
+    </main>
+  </>
+);
 
 export default About;

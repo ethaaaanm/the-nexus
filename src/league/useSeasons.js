@@ -28,5 +28,5 @@ export const useSeasons = () => {
     ?? seasons.find(({ current }) => current)
     ?? seasons[0]
     ?? null;
-  return { seasons, season, pickSeason: setPicked };
+  return { seasons, season, picked, pickSeason: setPicked };
 };

@@ -9,11 +9,11 @@ const schedule = read("../legacy/public/data/schedule.json");
 const plan = (players, existing = []) => planImport({ ...season, players }, { players: existing, schedule });
 const playerWrites = (writes) => writes.filter(([name]) => name === "players");
 
-test("adds 2026 and updates all twelve 2025 games, without creating duplicates", () => {
+test("adds 2026 with its pre-season and updates all twelve 2025 games, without creating duplicates", () => {
   const writes = plan([]);
   const games = writes.filter(([name]) => name === "schedule").map(([, id]) => id);
-  assert.equal(games.length, 24);
-  assert.equal(new Set(games).size, 24);
+  assert.equal(games.length, 28);
+  assert.equal(new Set(games).size, 28);
   assert.equal(games.filter((id) => schedule.some((game) => game.id === id)).length, 12);
 });
 test("keeps a returning player's stats and 2025 team", () => {
@@ -30,4 +30,14 @@ test("adds a new player with only a 2026 team, and running it again changes noth
 test("stops instead of guessing between two players with one name", () => {
   const twins = ["a", "b"].map((id) => ({ id, playerName: "Sam Lee" }));
   assert.throws(() => plan([{ name: "Sam Lee", teamId: "PRA", year: 2026 }], twins), /same name/);
+});
+test("2026 results agree with the winners the league recorded", () => {
+  const sum = (scores) => scores.reduce((total, score) => total + Number(score), 0);
+  for (const { id, sport, team1, team2 } of season.games.filter(({ points }) => points > 0)) {
+    assert.equal(team1.scores.length, team2.scores.length, id);
+    if (!team1.scores.length) continue;
+    const setsWon = team1.scores.filter((score, set) => Number(score) > Number(team2.scores[set])).length;
+    // The winners are always listed first.
+    assert.ok(sport === "Volleyball" ? setsWon > team1.scores.length / 2 : sum(team1.scores) > sum(team2.scores), id);
+  }
 });

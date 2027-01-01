@@ -5,8 +5,7 @@
     display: flex;
     justify-content: center;
     background-color: #050505;
-    padding: 80px 0px;
-    padding-bottom: 60px;
+    padding: 48px 0 60px;
     box-sizing: border-box;
     overflow: hidden;
     overflow-x: auto;
@@ -17,7 +16,7 @@
     justify-content: center;
     width: 100%;
     padding: 0px 80px;
-    padding-top: 80px;
+    padding-top: 0;
     background-color: #050505;
     color: #F2F2F2;
     gap: 20px;
@@ -1154,3 +1153,4 @@
         font-size: 20px;
     }
 }
+.input-player-team select { padding: 6px 10px; font: inherit; color: #F2F2F2; background: #1C1C1C; border: 1px solid #5C5C5C; border-radius: 8px; }

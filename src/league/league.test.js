@@ -1,6 +1,6 @@
 import fs from "fs";
 import path from "path";
-import { attendanceWinners, gameDate, gamesInSeason, gamePoints, hasPlayed, monthsWithGames, parseScores, parseStat, playerTeam, rankScore, recordsAfterGames, seasonAverages, shortStat, sideTeams, sortGames, standings, winner } from "./league";
+import { attendanceWinners, gameDate, gameDay, gameTime, gamesInSeason, gamePoints, hasPlayed, monthsWithGames, parseScores, parseStat, playerTeam, rankScore, recordsAfterGames, seasonAverages, shortStat, seasonFinished, sideTeams, sortGames, standings, upcomingGames, winner } from "./league";
 
 const game = (sport, a, b) => ({ sport, team1: { scores: a }, team2: { scores: b } });
 
@@ -106,7 +106,10 @@ describe("standings", () => {
   });
   test("2025 counts only the games after the shuffle", () => {
     const original = read("legacy/public/data/schedule.json").map(({ winner: _, ...game }) => game);
-    const games = original.map((game) => ({ ...game, ...season.gameUpdates.find(({ date }) => game.date.startsWith(date)), date: game.date }));
+    const games = original.map((game) => {
+      const { team1, team2, date: _date, ...changes } = season.gameUpdates.find(({ date }) => game.date.startsWith(date));
+      return { ...game, ...changes, team1: { ...game.team1, ...team1 }, team2: { ...game.team2, ...team2 } };
+    });
     expect(table(standings(games, season.seasons[0]))).toEqual([["REF1", 4, "4-2-0"], ["GEN1", 2, "2-4-0"]]);
 
     // The records worked out from the scores match the ones typed in by hand.
@@ -135,5 +138,27 @@ describe("standings", () => {
     expect(playerTeam({ teamID: "GEN1" }, 2025)).toBe("GEN1");
     expect(playerTeam({ teamID: "GEN1", teams: { 2026: "PRA" } }, 2025)).toBeUndefined();
     expect(monthsWithGames([{ month: "August" }, { month: "June" }])).toEqual(["June", "August"]);
+  });
+});
+
+describe("what to show on the home page", () => {
+  const next = { id: "n", year: "2026", date: "08/21 | 6:30 PM", sport: "Softball", team1: { ids: ["A"] }, team2: { ids: ["B"] } };
+  const later = { ...next, id: "l", date: "08/28 | 6:30 PM" };
+  const ids = (now) => upcomingGames([later, next], new Date(now)).map(({ id }) => id);
+
+  test("a game stays next until three hours after it starts", () => {
+    expect(ids("2026-08-20T12:00")).toEqual(["n", "l"]);
+    expect(ids("2026-08-21T21:00")).toEqual(["n", "l"]);
+    expect(ids("2026-08-21T22:00")).toEqual(["l"]);
+    expect(upcomingGames([{ ...next, winner: 1 }], new Date("2026-08-20"))).toEqual([]);
+  });
+  test("a season is finished only when every counting game has a result", () => {
+    expect(seasonFinished([])).toBe(false);
+    expect(seasonFinished([{ ...next, winner: 0 }, later])).toBe(false);
+    expect(seasonFinished([{ ...next, winner: 0 }, { ...later, points: 0 }])).toBe(true);
+  });
+  test("writes dates and times, and copes with odd ones", () => {
+    expect([gameDay(next), gameDay(next, "long"), gameTime(next)]).toEqual(["Aug 21", "Friday, Aug 21", "6:30 PM"]);
+    expect([gameDay({ date: "TBD" }), gameTime({ date: "TBD" })]).toEqual(["TBD", ""]);
   });
 });

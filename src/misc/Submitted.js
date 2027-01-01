@@ -1,22 +1,14 @@
 import React from "react";
-import { useNavigate } from "react-router-dom";
-import "./misc.css"; 
+import { Link } from "react-router-dom";
 
-function SubmittedPage() {
-  const navigate = useNavigate();
-
-  return (
-    <div className="submit-page">
-      <div className="submit-content-wrapper">
-        <h1 className="submit-title">YOUR SUBMISSION WAS SUCCESSFUL.</h1>
-        <h4 className="submit-description">WE'LL HIT YOU BACK AS SOON AS WE CAN.</h4>
-        <div className="divider"></div>
-        <button className="back-home-button" onClick={() => {navigate("/"); window.scrollTo(0, 0); }}>
-          <h5 className="button-text">BACK HOME</h5>
-        </button>
-      </div>
+const SubmittedPage = () => (
+  <main className="wrap page">
+    <div>
+      <h1>Message sent</h1>
+      <p className="note">Thanks for reaching out. We'll get back to you as soon as we can.</p>
+      <div className="actions"><Link className="action main" to="/">Back to home</Link></div>
     </div>
-  );
-}
+  </main>
+);
 
-export default SubmittedPage ;
+export default SubmittedPage;

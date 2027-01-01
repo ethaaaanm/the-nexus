@@ -67,6 +67,12 @@ export const winner = ({ sport, team1, team2, winner: saved }) => {
   return x > y ? 0 : 1;
 };
 
+/** "Kickball" when it was played in place of softball. Stats still use `sport`. */
+export const sportName = ({ sport, shownAs }) => shownAs || sport;
+
+/** Pre-season games are played by mixed groups, before there are teams. */
+export const hasNoTeams = (game) => gameSides(game).every((side) => sideTeams(side).length === 0);
+
 /** Points for winning this game: 2 in the bonus round, 0 if it doesn't count. */
 export const gamePoints = ({ points }) => Number(points ?? 1);
 
@@ -170,3 +176,27 @@ export const seasonAverages = (playerStats, games) => {
   });
   return averages;
 };
+
+// A game can still be "next" while it's being played.
+const GAME_LENGTH = 3 * 60 * 60 * 1000;
+
+/** Games still to be played, soonest first. */
+export const upcomingGames = (games, now = new Date()) =>
+  sortGames(games.filter((game) => winner(game) === null && gameDate(game).getTime() + GAME_LENGTH > now.getTime()));
+
+/** True once every game that counts has a result. */
+export const seasonFinished = (games) => {
+  const counting = games.filter((game) => gamePoints(game) > 0);
+  return counting.length > 0 && counting.every((game) => winner(game) !== null);
+};
+
+/** "Aug 21", or "Friday, Aug 21" with the weekday. Falls back to what was typed. */
+export const gameDay = (game, weekday) => {
+  const day = gameDate(game);
+  return Number.isNaN(day.getTime())
+    ? game.date ?? ""
+    : day.toLocaleDateString("en-US", { month: "short", day: "numeric", weekday });
+};
+
+/** "6:30 PM", or "" if no time was given. */
+export const gameTime = ({ date = "" }) => date.match(/\d{1,2}:\d{2}\s*[AP]M/i)?.[0] ?? "";

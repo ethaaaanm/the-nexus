@@ -1,154 +1,9 @@
-/* ========================================
-   Fonts Section
-   ======================================== */
-
-/*** Proxima Nova Fonts ***/
-/* Proxima Nova Regular */
-@font-face {
-  font-family: 'Proxima Nova';
-  src: url('../fonts/proxima-nova/proximanova_regular.ttf') format('truetype');
-  font-weight: 400;
-  font-style: normal;
-}
-
-/* Proxima Nova Light */
-@font-face {
-  font-family: 'Proxima Nova';
-  src: url('../fonts/proxima-nova/proximanova_light.otf') format('opentype');
-  font-weight: 300;
-  font-style: normal;
-}
-
-/* Proxima Nova Regular */
-@font-face {
-  font-family: 'Proxima Nova';
-  src: url('../fonts/proxima-nova/proximanova_light.otf ') format('opentype');
-  font-weight: 500;
-  font-style: normal;
-}
-
-/* Proxima Nova Regular */
-@font-face {
-  font-family: 'Proxima Nova';
-  src: url('../fonts/proxima-nova/proximanova_regular.ttf ') format('opentype');
-  font-weight: 600;
-  font-style: normal;
-}
-
-/* Proxima Nova Bold */
-@font-face {
-  font-family: 'Proxima Nova';
-  src: url('../fonts/proxima-nova/proximanova_bold.otf') format('opentype');
-  font-weight: 700;
-  font-style: normal;
-}
-
-/* Proxima Nova Extra Bold */
-@font-face {
-  font-family: 'Proxima Nova';
-  src: url('../fonts/proxima-nova/proximanova_extrabold.otf') format('opentype');
-  font-weight: 800;
-  font-style: normal;
-}
-
-/* Proxima Nova Black */
-@font-face {
-  font-family: 'Proxima Nova';
-  src: url('../fonts/proxima-nova/proximanova_black.otf') format('opentype');
-  font-weight: 900;
-  font-style: normal;
-}
-
-/* Proxima Nova Bold Italic */
-@font-face {
-  font-family: 'Proxima Nova';
-  src: url('../fonts/proxima-nova/proximanova_boldit.otf') format('opentype');
-  font-weight: 700;
-  font-style: italic;
-}
-
-/* Provima Nova Black Italic */
-@font-face {
-  font-family: 'Proxima Nova';
-  src: url('../fonts/proxima-nova/proximanova_blackit.otf') format('opentype');
-  font-weight: 900;
-  font-style: italic;
-}
-
-/*** Phonk Font ***/
-
-/* Phonk Regular */
-@font-face {
-  font-family: 'Phonk';
-  src: url('../fonts/phonk/phonk_regular.otf') format('opentype');
-  font-weight: 400;
-  font-style: normal;
-}
-
-/* Phonk Contrast */
-@font-face {
-  font-family: 'Phonk';
-  src: url('../fonts/phonk/phonk_contrast.otf') format('opentype');
-  font-weight: 700;
-  font-style: normal;
-}
-
-/*** Manuka Font ***/
-/* Manuka Thin */
-@font-face {
-  font-family: 'Manuka';
-  src: url('../fonts/manuka/manuka_thin.otf') format('opentype');
-  font-weight: 100;
-  font-style: normal;
-}
-
-/* Manuka Ultra */
-@font-face {
-  font-family: 'Manuka';
-  src: url('../fonts/manuka/manuka_ultra.otf') format('opentype');
-  font-weight: 200;
-  font-style: normal;
-}
-
-/* Manuka Light */
-@font-face {
-  font-family: 'Manuka';
-  src: url('../fonts/manuka/manuka_light.otf') format('opentype');
-  font-weight: 300;
-  font-style: normal;
-}
-
-/* Manuka Regular */
-@font-face {
-  font-family: 'Manuka';
-  src: url('../fonts/manuka/manuka_regular.otf') format('opentype');
-  font-weight: 400;
-  font-style: normal;
-}
-
-/* Manuka Medium */
-@font-face {
-  font-family: 'Manuka';
-  src: url('../fonts/manuka/manuka_medium.otf') format('opentype');
-  font-weight: 500;
-  font-style: normal;
-}
-
-/* Manuka Bold */
-@font-face {
-  font-family: 'Manuka';
-  src: url('../fonts/manuka/manuka_bold.otf') format('opentype');
-  font-weight: 700;
-  font-style: normal;
-}
-
-/* Manuka Black */
-@font-face {
-  font-family: 'Manuka';
-  src: url('../fonts/manuka/manuka_black.otf') format('opentype');
-  font-weight: 900;
-  font-style: normal;
-}
+/* The league's fonts. A weight that isn't listed uses the nearest one. */
+@font-face { font-family: "Manuka"; font-weight: 700; font-display: swap; src: url("../fonts/manuka/manuka_bold.otf") format("opentype"); }
+@font-face { font-family: "Proxima Nova"; font-weight: 300; font-display: swap; src: url("../fonts/proxima-nova/proximanova_light.otf") format("opentype"); }
+@font-face { font-family: "Proxima Nova"; font-weight: 400; font-display: swap; src: url("../fonts/proxima-nova/proximanova_regular.ttf") format("truetype"); }
+@font-face { font-family: "Proxima Nova"; font-weight: 700; font-display: swap; src: url("../fonts/proxima-nova/proximanova_bold.otf") format("opentype"); }
+@font-face { font-family: "Proxima Nova"; font-weight: 800; font-display: swap; src: url("../fonts/proxima-nova/proximanova_extrabold.otf") format("opentype"); }
 
 ::selection {
   background: #9ECC3B;
@@ -172,7 +27,7 @@
 h1 {
   color: #F2F2F2;
   font-size: 128px;
-  font-family: 'Manuka';
+  font-family: "Manuka";
   font-weight: 600;
   text-transform: uppercase;
   line-height: 64px;
@@ -184,7 +39,7 @@ h1 {
 h2 {
   color: #F2F2F2;
   font-size: 64px;
-  font-family: 'Manuka';
+  font-family: "Manuka";
   font-weight: 600;
   text-transform: uppercase;
   line-height: 64px;
@@ -195,7 +50,7 @@ h2 {
 h3 {
   color: #F2F2F2;
   font-size: 32px;
-  font-family: Proxima Nova;
+  font-family: "Proxima Nova";
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 3.2px;
@@ -207,7 +62,7 @@ h3 {
 h4 {
   color: #F2F2F2;
   font-size: 20px;
-  font-family: Proxima Nova;
+  font-family: "Proxima Nova";
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 4px;
@@ -219,7 +74,7 @@ h4 {
 h5 {
   color: #F2F2F2;
   font-size: 16px;
-  font-family: Proxima Nova;
+  font-family: "Proxima Nova";
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 3.2px;
@@ -250,7 +105,7 @@ button {
 }
 
 button:hover {
-  font-family: Proxima Nova;
+  font-family: "Proxima Nova";
   font-weight: 500;
   text-transform: uppercase;
   letter-spacing: 3.2px;

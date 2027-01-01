@@ -1,28 +1,16 @@
 import React, { useEffect, useState } from "react";
-import { Link } from 'react-router-dom';
-import DateDropdown from "./DateDropdown";
-import ScheduleItem from "./ScheduleItem";
-import NewsItem from "./NewsItem";
-import LeagueItem from "./LeagueItem";
+import { Link } from "react-router-dom";
+import { collection, getDocs } from "firebase/firestore";
+import { db } from "../firebaseConfig";
+import Banner from "./Banner";
+import SeasonEnd from "./SeasonEnd";
+import GameRow from "./GameRow";
+import HypeVideo from "./HypeVideo";
+import News, { newsDate } from "./News";
 import Standings from "../components/Standings";
 import SeasonPicker from "../league/SeasonPicker";
 import { useSeasons } from "../league/useSeasons";
-
-import { gamesInSeason, monthsWithGames, playerTeam, rankScore, recordsAfterGames, shortStat } from "../league/league";
-import { collection, getDocs } from "firebase/firestore";
-import { db } from "../firebaseConfig";
-
-import HomeBannerDesktop from "../res/images/home_banner_desktop.png";
-import HomeBannerMobile from "../res/images/home_banner_mobile.svg"
-import Wordmark from "../res/images/wordmark.svg"
-
-import "./home.css";
-
-
-const PINNED_NEWS = [
-  { title: "Subscribe to our Youtube", content: "Watch all your highlights on @TheNexus-League" },
-  { title: "", content: "You're all caught up on the news of The Nexus!" },
-];
+import { gamesInSeason, seasonFinished, upcomingGames, winner } from "../league/league";
 
 const load = async (name) => {
   try {
@@ -34,146 +22,84 @@ const load = async (name) => {
   }
 };
 
-const topPlayers = (players, sport, year) =>
-  players
-    .filter((player) => Object.keys(player.seasonAverages?.[year]?.[sport] ?? {}).length > 0)
-    .map((player) => {
-      const stats = player.seasonAverages[year][sport];
-      return {
-        playerName: player.playerName,
-        teamID: playerTeam(player, year),
-        score: rankScore(stats, sport),
-        stats: Object.fromEntries(
-          Object.entries(stats).map(([stat, value]) => [shortStat(stat), parseFloat(value) || 0])
-        ),
-      };
-    })
-    .sort((a, b) => b.score - a.score)
-    .slice(0, 5);
+const Results = ({ games, teams, year }) => {
+  const [showAll, setShowAll] = useState(false);
+  const comingUp = upcomingGames(games).slice(0, 3);
+  const latest = games.filter((game) => winner(game) !== null).reverse().slice(0, 4);
+  const rows = (list) => list.map((game) => <GameRow key={game.id} game={game} teams={teams} />);
 
-/** This month if it has games, otherwise the last month that does. */
-const defaultMonth = (months) => {
-  const thisMonth = new Date().toLocaleString("en-US", { month: "long" });
-  return months.includes(thisMonth) ? thisMonth : months[months.length - 1];
+  return (
+    <>
+      <div className="section-top">
+        <h2 className="heading">{showAll ? `${year} games` : latest.length ? "Latest results" : "Schedule"}</h2>
+        {games.length > 0 && (
+          <button className="text-button" onClick={() => setShowAll(!showAll)}>
+            {showAll ? "Latest results" : `All ${year} games`}
+          </button>
+        )}
+      </div>
+      {games.length === 0 && <p className="empty">No games scheduled yet.</p>}
+      {showAll ? rows(games) : (
+        <>
+          {rows(latest)}
+          {comingUp.length > 0 && latest.length > 0 && <h3 className="subheading">Coming up</h3>}
+          {rows(comingUp)}
+        </>
+      )}
+    </>
+  );
 };
 
 const Home = () => {
   const { seasons, season, pickSeason } = useSeasons();
-  const [pickedMonth, setPickedMonth] = useState(null);
   const [teams, setTeams] = useState(null);
-  const [news, setNews] = useState([]);
   const [allGames, setAllGames] = useState(null);
-  const [players, setPlayers] = useState([]);
+  const [news, setNews] = useState(null);
 
   useEffect(() => {
-    window.scrollTo(0, 0);
     load("teams").then(setTeams);
     load("schedule").then(setAllGames);
-    load("players").then(setPlayers);
-    load("announcements").then((items) =>
-      setNews([...items.sort((a, b) => new Date(b.date) - new Date(a.date)), ...PINNED_NEWS])
-    );
+    load("announcements").then((items) => setNews(items.sort((a, b) => newsDate(b.date) - newsDate(a.date))));
   }, []);
 
-  const loading = !season || !allGames;
-  const games = loading ? [] : gamesInSeason(allGames, season.year);
-  const records = recordsAfterGames(games);
-  const months = monthsWithGames(games);
-  const wholeSeason = `${season?.year} Season`;
-  const selectedMonth = pickedMonth ?? defaultMonth(months) ?? wholeSeason;
-  const filteredSchedule =
-    selectedMonth === wholeSeason ? games : games.filter((game) => game.month === selectedMonth);
+  const ready = Boolean(season && teams && allGames);
 
-  const changeSeason = (year) => {
-    setPickedMonth(null);
-    pickSeason(year);
-  };
+  const games = ready ? gamesInSeason(allGames, season.year) : [];
+  // The banner and trophy are always about the current season, whichever one is picked.
+  const current = seasons.find((item) => item.current) ?? seasons[0];
+  const currentGames = ready ? gamesInSeason(allGames, current.year) : [];
 
   return (
-    <div className="home-container">
-      <div className="home-banner">
-        <h5 className="home-banner-text">We strive to build a fun, welcoming, Christ-like community and create an excuse to hang out and play all summer long.</h5>
-        <img className="home-banner-img desktop" src={HomeBannerDesktop} alt="Home Banner" />
-        <img className="home-banner-img mobile" src={HomeBannerMobile} alt="Home Banner Mobile" />
-        <div className="home-banner-mobile">
-            <h5 className="home-banner-mobile-text">Welcome to</h5>
-            <div className="home-banner-nexus-logo">
-                <img src={Wordmark} alt="The Nexus Footer" />
+    <main>
+      <Banner nextYear={seasonFinished(currentGames) && current.year + 1} />
+      <div className="wrap page">
+        <div className="columns">
+          <section id="schedule" className="wide">
+            {ready ? <Results key={season.year} games={games} teams={teams} year={season.year} /> : <p className="empty">Loading games…</p>}
+          </section>
+          <section id="standings" className="narrow">
+            <div className="section-top">
+              <h2 className="heading">Standings</h2>
+              <SeasonPicker seasons={seasons} season={season} onPick={pickSeason} />
             </div>
-        </div>
-        <div className="home-banner-button-row">
-          <a href="https://forms.gle/z83x9zu8HueUa4Bs6" target="_blank" rel="noopener noreferrer" className="home-banner-button-link">
-            <button className="home-register">REGISTER TODAY</button>
-          </a>
-          <Link to="/about" className="home-banner-button-link">
-            <button className="home-learn-more"><p>LEARN MORE</p></button>
-          </Link>
+            {ready && <Standings games={games} season={season} teams={teams} />}
+            <p className="note"><Link to="/stats">See player stats</Link></p>
+          </section>
         </div>
       </div>
-      <div className="home">
-        <SeasonPicker seasons={seasons} season={season} onPick={changeSeason} />
-        <div className="home-inner">
-          {/* Top Left: News Section */}
-          <div className="news-section">
-            <h2>News</h2>
-            {news.map((item, index) => (
-              <NewsItem
-                key={index}
-                title={item.title}
-                date={item.date}
-                content={item.content}
-                isLastItem={index >= news.length - 2}
-              />
-            ))}
+      {ready && <SeasonEnd games={currentGames} season={current} teams={teams} />}
+      {news && <div className="wrap page"><News items={news} /></div>}
+      <section className="band">
+        <div className="wrap">
+          <div>
+            <h2>Four sports. Four teams. One champion.</h2>
+            <p>Friends, four sports, and a reason to play all summer long.</p>
+            <Link to="/about#rules">See the rules for each sport</Link>
           </div>
-
-          {/* Top Right: Schedule Dropdown */}
-          <div className="schedule-dropdown">
-            <h3>Schedule</h3>
-            <DateDropdown
-              key={`${season?.year}-${loading}`}
-              months={[...months, wholeSeason]}
-              defaultMonth={loading ? "Loading" : selectedMonth}
-              onMonthChange={setPickedMonth}
-            />
-          </div>
-
-          {/* Bottom Right: Schedule Section */}
-          <div className="schedule-section">
-            {filteredSchedule.length > 0 ? (
-              filteredSchedule.map((item) => (
-                <ScheduleItem
-                  key={item.id || item.sport + item.date}
-                  game={item}
-                  teams={teams}
-                  records={records[item.id]}
-                />
-              ))
-            ) : (
-              <p>{loading ? "Loading" : "No games scheduled yet."}</p>
-            )}
-          </div>
-
-          {/* Bottom Right: League Leaders Section */}
-          <div className="league-section">
-            <div className="league-header">
-              <h3>League Leaders:</h3>
-              <Link to="/stats" className="view-all-link">
-                <button className="view-all"> View All </button>
-              </Link>
-            </div>
-            <div className="current-record">
-              {!loading && teams && <Standings games={games} season={season} teams={teams} />}
-            </div>
-            <div className="leaderboard">
-              {["Ultimate Frisbee", "Basketball", "Softball", "Volleyball"].map((sport) => (
-                <LeagueItem key={sport} sport={sport} teams={teams ?? []} topPlayers={topPlayers(players, sport, season?.year)} />
-              ))}
-            </div>
-          </div>
+          <HypeVideo />
         </div>
-      </div>
-    </div>
+      </section>
+    </main>
   );
 };
 

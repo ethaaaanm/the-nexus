@@ -1,10 +1,11 @@
 import React, { useEffect, useState } from "react";
 import { collection, getDocs, addDoc, updateDoc, deleteDoc, doc } from "firebase/firestore";
 import { db } from "../firebaseConfig";
+import "../home/home.css";
 import "./admin.css";
 import { MdDeleteForever } from "react-icons/md";
 import { FaEdit } from "react-icons/fa";
-import { sideTeams, sortGames, winner } from "../league/league";
+import { hasNoTeams, sideTeams, sortGames, sportName, winner } from "../league/league";
 import { sportIcons } from "../league/sportIcons";
 import { useSeasons } from "../league/useSeasons";
 import { logOut } from "../auth/scorekeeper";
@@ -310,7 +311,7 @@ const AdminPage = () => {
                 <div className="row-top">
                   <div className="sport-title-wrapper">
                     <img src={sportIcons[item.sport]} alt={`${item.sport} icon`} className="sport-icon" />
-                    <h3 className="sport-title">{item.sport}</h3>
+                    <h3 className="sport-title">{sportName(item)}</h3>
                   </div>
                   <p className="admin-schedule-date">{item.year} | {item.date}</p>
                 </div>
@@ -321,7 +322,7 @@ const AdminPage = () => {
                   {[item.team1, item.team2].map((team, index) =>
                     team ? (
                       <li key={index}>
-                        Team: {sideTeams(team).map((id) => teams.find((t) => t.id === id)?.name ?? "Unknown").join(" + ")}
+                        Team: {hasNoTeams(item) ? "Mixed" : sideTeams(team).map((id) => teams.find((t) => t.id === id)?.name ?? "Unknown").join(" + ")}
                         {winner(item) === index && " (won)"} <br />
                         Scores: {team.scores?.length ? team.scores.join(" | ") : "No scores yet"}
                         <br /><br />

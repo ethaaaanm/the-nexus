@@ -1,34 +1,36 @@
 import React from "react";
-import { standings } from "../league/league";
-import "../home/home.css";
-import "../league/season.css";
+import { gamePoints, standings } from "../league/league";
+import TeamLogo, { teamColor } from "../league/TeamLogo";
 
 const Standings = ({ games, season, teams }) => {
   const rows = standings(games, season);
-  const top = rows[0]?.points;
-  const usesPoints = rows.some((row) => row.points !== row.wins);
-  const bonus = rows.filter((row) => row.attendancePoint);
-  const nameOf = (id) => teams.find((team) => team.id === id)?.name ?? "Unknown";
+  const top = rows[0]?.points ?? 0;
+  const nameOf = (id) => teams.find((team) => team.id === id)?.name ?? "Unknown team";
+  const bonus = rows.filter((row) => row.attendancePoint).map((row) => nameOf(row.id));
+  const hasBonusGames = games.some((game) => gamePoints(game) > 1);
+  const hasPairs = games.some(({ team1, team2 }) => team1?.ids?.length > 1 || team2?.ids?.length > 1);
 
   return (
-    <div className="current-teams">
+    <>
       {rows.map((row) => (
-        <div key={row.id} className={`team-row ${row.points < top ? "losing-team" : ""}`}>
-          <div className="team-details">
-            <div className="team-info-row">
-              <p className="team-name">{nameOf(row.id)}</p>
-              <p className="team-abbrev">{teams.find((team) => team.id === row.id)?.abbrev}</p>
-            </div>
-            <p className="team-record">{usesPoints ? `${row.points} pts, ${row.record}` : row.record}</p>
+        <div key={row.id} className="standing">
+          <div className="standing-line">
+            <TeamLogo id={row.id} size={36} />
+            <span className="standing-name">{nameOf(row.id)}</span>
+            <span className="standing-record">{row.record.replace(/-0$/, "")}</span>
+            <span className="standing-points">{row.points} {row.points === 1 ? "pt" : "pts"}</span>
+          </div>
+          <div className="standing-bar" aria-hidden="true">
+            <div style={{ width: `${top ? (row.points / top) * 100 : 0}%`, background: teamColor(row.id) }} />
           </div>
         </div>
       ))}
-      {bonus.length > 0 && (
-        <p className="standings-note">
-          Includes 1 bonus point for best attendance: {bonus.map((row) => nameOf(row.id)).join(", ")}.
-        </p>
-      )}
-    </div>
+      <p className="note">
+        A win is 1 point{hasBonusGames && ", or 2 in a bonus game"}.
+        {hasPairs && " Both teams on the winning side score."}
+        {bonus.length > 0 && ` ${bonus.join(" and ")} earned 1 extra point for best attendance.`}
+      </p>
+    </>
   );
 };
 

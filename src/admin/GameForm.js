@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { MONTHS, PHASES, STAT_FIELDS, gameDate, parseScores, sideTeams } from "../league/league";
+import { MONTHS, PHASES, STAT_FIELDS, gameDate, hasNoTeams, parseScores, sideTeams } from "../league/league";
 
 const emptyGame = (year) => ({
   year: String(year),
@@ -52,9 +52,13 @@ const readWinner = (value) => {
   return value === "tie" ? "tie" : Number(value);
 };
 
-const problemWith = ({ sport, date, year, team1, team2 }) => {
+const problemWith = ({ sport, date, year, points, team1, team2 }) => {
   const teams = [...sideTeams(team1), ...sideTeams(team2)];
-  if (!sport || !sideTeams(team1).length || !sideTeams(team2).length) return "Choose a sport and a team for each side.";
+  const mixed = points === 0 && hasNoTeams({ team1, team2 });
+  if (!sport) return "Choose a sport.";
+  if (!mixed && (!sideTeams(team1).length || !sideTeams(team2).length)) {
+    return "Choose a team for each side. Only games worth 0 points can have no teams.";
+  }
   if (new Set(teams).size !== teams.length) return "The same team is listed twice.";
   const day = gameDate({ date, year });
   if (Number.isNaN(day.getTime())) return "Enter the date like 05/02 | 7:00 PM.";
@@ -91,6 +95,9 @@ const GameForm = ({ game, teams, seasons, season, onSave, onCancel }) => {
         <option value="">Select a sport</option>
         {Object.keys(STAT_FIELDS).map((sport) => <option key={sport} value={sport}>{sport}</option>)}
       </select>
+
+      <label htmlFor="game-shown-as">Shown as, if it was something different (optional):</label>
+      <input id="game-shown-as" type="text" placeholder="Kickball" value={draft.shownAs ?? ""} onChange={(e) => set({ shownAs: e.target.value })} />
 
       <label htmlFor="game-date">Date and time:</label>
       <input id="game-date" type="text" placeholder="05/02 | 7:00 PM" value={draft.date} onChange={(e) => set({ date: e.target.value })} />

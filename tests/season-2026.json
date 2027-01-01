@@ -28,6 +28,86 @@
   ],
   "games": [
     {
+      "id": "2026-05-08",
+      "year": "2026",
+      "month": "May",
+      "date": "05/08",
+      "sport": "Volleyball",
+      "phase": "Pre-season",
+      "points": 0,
+      "team1": {
+        "ids": [],
+        "scores": [
+          "3"
+        ]
+      },
+      "team2": {
+        "ids": [],
+        "scores": [
+          "2"
+        ]
+      },
+      "video": "https://youtu.be/VOcR4gEs7A0"
+    },
+    {
+      "id": "2026-05-15",
+      "year": "2026",
+      "month": "May",
+      "date": "05/15",
+      "sport": "Ultimate Frisbee",
+      "phase": "Pre-season",
+      "points": 0,
+      "team1": {
+        "ids": [],
+        "scores": []
+      },
+      "team2": {
+        "ids": [],
+        "scores": []
+      },
+      "video": ""
+    },
+    {
+      "id": "2026-05-22",
+      "year": "2026",
+      "month": "May",
+      "date": "05/22",
+      "sport": "Basketball",
+      "phase": "Pre-season",
+      "points": 0,
+      "team1": {
+        "ids": [],
+        "scores": []
+      },
+      "team2": {
+        "ids": [],
+        "scores": []
+      },
+      "video": ""
+    },
+    {
+      "id": "2026-05-29",
+      "year": "2026",
+      "month": "May",
+      "date": "05/29",
+      "sport": "Softball",
+      "phase": "Pre-season",
+      "points": 0,
+      "team1": {
+        "ids": [],
+        "scores": [
+          "5"
+        ]
+      },
+      "team2": {
+        "ids": [],
+        "scores": [
+          "5"
+        ]
+      },
+      "video": "https://youtu.be/kFaak7oyBY4"
+    },
+    {
       "id": "2026-06-05",
       "year": "2026",
       "month": "June",
@@ -39,15 +119,28 @@
         "ids": [
           "EIK",
           "PIS"
+        ],
+        "scores": [
+          "25",
+          "23",
+          "25",
+          "25"
         ]
       },
       "team2": {
         "ids": [
           "KLE",
           "PRA"
+        ],
+        "scores": [
+          "20",
+          "25",
+          "19",
+          "21"
         ]
       },
-      "winner": 0
+      "winner": 0,
+      "video": "https://youtu.be/xfknkuja5Vg"
     },
     {
       "id": "2026-06-12",
@@ -61,15 +154,22 @@
         "ids": [
           "PIS",
           "PRA"
+        ],
+        "scores": [
+          "16"
         ]
       },
       "team2": {
         "ids": [
           "EIK",
           "KLE"
+        ],
+        "scores": [
+          "7"
         ]
       },
-      "winner": 0
+      "winner": 0,
+      "video": "https://youtu.be/HETxXH4Ym7E"
     },
     {
       "id": "2026-06-19",
@@ -83,15 +183,22 @@
         "ids": [
           "KLE",
           "PRA"
+        ],
+        "scores": [
+          "78"
         ]
       },
       "team2": {
         "ids": [
           "EIK",
           "PIS"
+        ],
+        "scores": [
+          "67"
         ]
       },
-      "winner": 0
+      "winner": 0,
+      "video": "https://youtu.be/Kute29uJx7Q"
     },
     {
       "id": "2026-06-26",
@@ -105,15 +212,31 @@
         "ids": [
           "EIK",
           "PRA"
+        ],
+        "scores": [
+          "21",
+          "20",
+          "21",
+          "8",
+          "21"
         ]
       },
       "team2": {
         "ids": [
           "KLE",
           "PIS"
+        ],
+        "scores": [
+          "17",
+          "22",
+          "14",
+          "21",
+          "18"
         ]
       },
-      "winner": 0
+      "winner": 0,
+      "video": "https://youtu.be/WmnTRt1Yifg",
+      "shownAs": "Grass volleyball"
     },
     {
       "id": "2026-07-03",
@@ -127,15 +250,28 @@
         "ids": [
           "EIK",
           "PRA"
+        ],
+        "scores": [
+          "25",
+          "25",
+          "23",
+          "25"
         ]
       },
       "team2": {
         "ids": [
           "KLE",
           "PIS"
+        ],
+        "scores": [
+          "20",
+          "16",
+          "25",
+          "20"
         ]
       },
-      "winner": 0
+      "winner": 0,
+      "video": "https://youtu.be/V2vDv-wn4u8"
     },
     {
       "id": "2026-07-10",
@@ -149,15 +285,22 @@
         "ids": [
           "EIK",
           "PRA"
+        ],
+        "scores": [
+          "15"
         ]
       },
       "team2": {
         "ids": [
           "KLE",
           "PIS"
+        ],
+        "scores": [
+          "10"
         ]
       },
-      "winner": 0
+      "winner": 0,
+      "video": "https://youtu.be/9Wkk6O2XTDA"
     },
     {
       "id": "2026-07-17",
@@ -171,15 +314,22 @@
         "ids": [
           "KLE",
           "PRA"
+        ],
+        "scores": [
+          "62"
         ]
       },
       "team2": {
         "ids": [
           "EIK",
           "PIS"
+        ],
+        "scores": [
+          "61"
         ]
       },
-      "winner": 0
+      "winner": 0,
+      "video": "https://youtu.be/MxX7POfi-G0"
     },
     {
       "id": "2026-07-24",
@@ -193,15 +343,22 @@
         "ids": [
           "EIK",
           "PIS"
+        ],
+        "scores": [
+          "16"
         ]
       },
       "team2": {
         "ids": [
           "KLE",
           "PRA"
+        ],
+        "scores": [
+          "11"
         ]
       },
-      "winner": 0
+      "winner": 0,
+      "video": ""
     },
     {
       "id": "2026-07-31",
@@ -215,15 +372,28 @@
         "ids": [
           "EIK",
           "KLE"
+        ],
+        "scores": [
+          "21",
+          "25",
+          "31",
+          "25"
         ]
       },
       "team2": {
         "ids": [
           "PIS",
           "PRA"
+        ],
+        "scores": [
+          "25",
+          "19",
+          "29",
+          "21"
         ]
       },
-      "winner": 0
+      "winner": 0,
+      "video": "https://youtu.be/dEWC-nP0D6s"
     },
     {
       "id": "2026-08-07",
@@ -237,15 +407,18 @@
         "ids": [
           "PIS",
           "PRA"
-        ]
+        ],
+        "scores": []
       },
       "team2": {
         "ids": [
           "EIK",
           "KLE"
-        ]
+        ],
+        "scores": []
       },
-      "winner": 0
+      "winner": 0,
+      "video": ""
     },
     {
       "id": "2026-08-14",
@@ -259,15 +432,22 @@
         "ids": [
           "KLE",
           "PIS"
+        ],
+        "scores": [
+          "63"
         ]
       },
       "team2": {
         "ids": [
           "EIK",
           "PRA"
+        ],
+        "scores": [
+          "53"
         ]
       },
-      "winner": 0
+      "winner": 0,
+      "video": "https://youtu.be/xWc9gn6k2Z4"
     },
     {
       "id": "2026-08-21",
@@ -281,15 +461,23 @@
         "ids": [
           "EIK",
           "PRA"
+        ],
+        "scores": [
+          "13"
         ]
       },
       "team2": {
         "ids": [
           "KLE",
           "PIS"
+        ],
+        "scores": [
+          "12"
         ]
       },
-      "winner": 0
+      "winner": 0,
+      "video": "https://youtu.be/pId-CKfPZ_I",
+      "shownAs": "Kickball"
     }
   ],
   "gameUpdates": [
@@ -339,7 +527,15 @@
       "year": 2025,
       "date": "07/25",
       "phase": "Post-shuffle",
-      "points": 1
+      "points": 1,
+      "team2": {
+        "scores": [
+          "17",
+          "25",
+          "11",
+          "10"
+        ]
+      }
     },
     {
       "year": 2025,
