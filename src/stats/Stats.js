@@ -1,30 +1,19 @@
 import React, { useEffect, useState } from "react";
-import { collection, getDocs } from "firebase/firestore";
-import { db } from "../firebaseConfig";
+import { Link } from "react-router-dom";
 import SeasonPicker from "../league/SeasonPicker";
+import { load } from "../league/load";
 import { useSeasons } from "../league/useSeasons";
-import { GAMES_PLAYED, STAT_FIELDS, gameDay, gamesInSeason, hasPlayed, playerTeam, rankScore, shortStat } from "../league/league";
+import { GAMES_PLAYED, SPORTS, STAT_FIELDS, gameDay, gamesInSeason, hasPlayed, playerTeam, rankScore, shortStat } from "../league/league";
 import { sportIcons } from "../league/sportIcons";
 
-const SPORTS = ["Softball", "Basketball", "Ultimate Frisbee", "Volleyball"];
 const SEASON = "season";
-
-const load = async (name) => {
-  try {
-    const snapshot = await getDocs(collection(db, name));
-    return snapshot.docs.map((doc) => ({ ...doc.data(), id: doc.id }));
-  } catch (error) {
-    console.error(`Error fetching ${name}:`, error);
-    return [];
-  }
-};
 
 /** The best value for a stat, and everyone who has it. Null if nobody scored. */
 const leaderFor = (rows, stat) => {
   const best = Math.max(0, ...rows.map(({ stats }) => Number(stats[stat]) || 0));
   if (!best) return null;
-  const names = rows.filter(({ stats }) => Number(stats[stat]) === best).map(({ player }) => player.playerName);
-  return { best, names };
+  const players = rows.filter(({ stats }) => Number(stats[stat]) === best).map(({ player }) => player);
+  return { best, players };
 };
 
 const hasText = (value) => value && value !== "-";
@@ -109,12 +98,12 @@ const Stats = () => {
         <section>
           <div className="section-top"><h2 className="heading">Leaders</h2></div>
           <dl className="leader-list">
-            {leaders.map(([stat, { best, names }]) => (
+            {leaders.map(([stat, { best, players: tied }]) => (
               <div key={stat}>
                 <dt>{stat.replace(/ \(.*/, "")}</dt>
                 <dd className="big">{show(stat, best)}</dd>
-                <dd className="who">{names[0]}</dd>
-                {names.length > 1 && <dd className="tied">tied with {names.length - 1} {names.length === 2 ? "other" : "others"}</dd>}
+                <dd className="who"><Link to={`/players/${tied[0].id}`}>{tied[0].playerName}</Link></dd>
+                {tied.length > 1 && <dd className="tied">tied with {tied.length - 1} {tied.length === 2 ? "other" : "others"}</dd>}
               </div>
             ))}
           </dl>
@@ -137,7 +126,7 @@ const Stats = () => {
                   <tr key={player.id}>
                     <td>{index + 1}</td>
                     <th scope="row">
-                      {player.playerName}
+                      <Link to={`/players/${player.id}`}>{player.playerName}</Link>
                       <span>
                         {[
                           allTeams.find(({ id }) => id === playerTeam(player, year))?.name,

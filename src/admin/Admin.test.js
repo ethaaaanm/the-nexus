@@ -151,7 +151,7 @@ test("asks before losing changes", async () => {
   await openRow(/Jul 3/);
   type("Side 1, set 1", "25");
   window.confirm.mockReturnValue(false);
-  fireEvent.click(screen.getByRole("link", { name: "Players" }));
+  fireEvent.click(within(screen.getByRole("navigation", { name: "Admin" })).getByRole("link", { name: "Players" }));
   fireEvent.click(button(/Jun 19/));
   expect(window.confirm).toHaveBeenCalledTimes(2);
   expect(screen.getByLabelText("Side 1, set 1")).toHaveValue("25");

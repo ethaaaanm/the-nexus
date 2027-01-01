@@ -1,7 +1,5 @@
 import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { collection, getDocs } from "firebase/firestore";
-import { db } from "../firebaseConfig";
 import Banner from "./Banner";
 import SeasonEnd from "./SeasonEnd";
 import GameRow from "./GameRow";
@@ -9,18 +7,9 @@ import HypeVideo from "./HypeVideo";
 import News, { newsDate } from "./News";
 import Standings from "../components/Standings";
 import SeasonPicker from "../league/SeasonPicker";
+import { load } from "../league/load";
 import { useSeasons } from "../league/useSeasons";
 import { gamesInSeason, seasonFinished, upcomingGames, winner } from "../league/league";
-
-const load = async (name) => {
-  try {
-    const snapshot = await getDocs(collection(db, name));
-    return snapshot.docs.map((doc) => ({ ...doc.data(), id: doc.id }));
-  } catch (error) {
-    console.error(`Error fetching ${name}:`, error);
-    return [];
-  }
-};
 
 const Results = ({ games, teams, year }) => {
   const [showAll, setShowAll] = useState(false);

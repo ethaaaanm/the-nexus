@@ -8,6 +8,7 @@ const TopNavBar = () => (
       <Link to="/" className="home-link"><img src={logo} alt="The Nexus home" /></Link>
       <nav aria-label="Main">
         <NavLink to="/">Home</NavLink>
+        <NavLink to="/players">Players</NavLink>
         <NavLink to="/stats">Stats</NavLink>
         <NavLink to="/about">About</NavLink>
       </nav>

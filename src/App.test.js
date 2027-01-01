@@ -105,7 +105,7 @@ test("stats opens on the latest season that has any", async () => {
 test("the menu only lists pages, and the footer links to the socials and legacy mode", () => {
   open("/about");
   const links = (name) => within(screen.getByRole("navigation", { name })).getAllByRole("link").map((link) => link.getAttribute("href"));
-  expect(links("Main")).toEqual(["/", "/stats", "/about"]);
+  expect(links("Main")).toEqual(["/", "/players", "/stats", "/about"]);
   expect(links("Footer")).toEqual(["https://www.instagram.com/thenexusleague/", "https://www.youtube.com/@TheNexus-League", "mailto:contact.thenexusleague@gmail.com"]);
   expect(screen.getByRole("link", { name: "Legacy mode" })).toHaveAttribute("href", "/legacy/");
 });
@@ -165,4 +165,66 @@ test("works with 2025 alone if there is no seasons list yet", async () => {
   expect(await findRow("beat Refined")).toBeInTheDocument();
   expect(screen.queryByLabelText("Season")).not.toBeInTheDocument();
   quiet.mockRestore();
+});
+
+describe("players", () => {
+  const people = [
+    { id: "p1", playerName: "Zed Mover", teams: { 2025: "GEN1", 2026: "PRA" }, Age: "20", Height: "6'0",
+      seasonAverages: { 2025: { Basketball: { [PTS]: "99.0" } } }, Stats: { g1: { sport: "Basketball", [PTS]: 12 } } },
+    { id: "p2", playerName: "Amy Early", teamID: "REF1", Age: "-", Height: "-", Stats: { g1: { sport: "Basketball", [PTS]: null } } },
+  ];
+  beforeEach(() => {
+    const normal = getDocs.getMockImplementation();
+    getDocs.mockImplementation(async (name) => (name === "players"
+      ? { docs: people.map(({ id, ...fields }) => ({ id, data: () => fields })) } : normal(name)));
+  });
+
+  test("lists each team's players for the season, best team first", async () => {
+    const { container } = open("/players");
+    expect(await screen.findByRole("link", { name: "Zed Mover" })).toHaveAttribute("href", "/players/p1");
+    const sections = () => [...container.querySelectorAll(".rosters section")].map((section) => section.textContent);
+    expect(sections()).toEqual(["Genesis1st1-0Zed Mover", "Refined2nd0-1Amy Early"]);
+    fireEvent.change(screen.getByLabelText("Season"), { target: { value: "2026" } });
+    expect(sections()[0]).toBe("Praxis1st1-0Zed Mover");
+    expect(sections()).toContain("Kletos4th0-1No players yet.");
+    expect(window.location.search).toBe("?season=2026");
+  });
+
+  test("lists everyone by name with their team each season", async () => {
+    open("/players?view=everyone");
+    await screen.findByRole("table");
+    const rows = screen.getAllByRole("row").map((row) => row.textContent);
+    expect(rows).toEqual(["Player20262025", "Amy Early–Refined", "Zed MoverPraxisGenesis"]);
+    expect(screen.getByRole("img", { name: "Didn't play" })).toBeInTheDocument();
+  });
+
+  test("a profile shows their teams, and averages that match their games", async () => {
+    const { container } = open("/players/p1");
+    expect(await screen.findByRole("heading", { level: 1, name: "Zed Mover" })).toBeInTheDocument();
+    expect(container.querySelector(".profile-facts")).toHaveTextContent("Praxis20 yrs6'0");
+    expect([...container.querySelectorAll(".season-row")].map((row) => row.textContent)).toEqual(["2026PraxisChampions1-0", "2025GenesisChampions1-0"]);
+    expect(screen.getByRole("heading", { name: "2025 averages" })).toBeInTheDocument();
+    expect(container.querySelector(".averages")).toHaveTextContent("Points12.0"); // not the out-of-date 99.0
+    expect(screen.getByRole("row", { name: /^Jun 13 12/ })).toBeInTheDocument();
+  });
+
+  test("a profile leaves out what it doesn't know", async () => {
+    const { container } = open("/players/p2");
+    await screen.findByRole("heading", { level: 1, name: "Amy Early" });
+    expect(container.querySelector(".profile-facts")).toHaveTextContent(/^Refined$/);
+    expect(screen.queryByText(/averages/)).not.toBeInTheDocument();
+  });
+
+  test("an unknown player says so", async () => {
+    open("/players/nobody");
+    expect(await screen.findByRole("heading", { name: "Player not found" })).toBeInTheDocument();
+  });
+});
+
+test("names on the stats page open profiles", async () => {
+  open("/stats");
+  fireEvent.click(screen.getByRole("button", { name: "Basketball" }));
+  const links = await screen.findAllByRole("link", { name: "First" });
+  expect(links).toHaveLength(3); // points leader, blocks leader, and the table
+  links.forEach((link) => expect(link).toHaveAttribute("href", "/players/First"));
 });

@@ -3,6 +3,8 @@ import { BrowserRouter as Router, Navigate, Routes, Route } from "react-router-d
 import Home from "./home/Home";
 import AdminPage from "./admin/Admin";
 import StatsPage from "./stats/Stats";
+import PlayersPage from "./players/Players";
+import ProfilePage from "./players/Profile";
 import AboutPage from "./about/About";
 import ErrorPage from "./misc/404"
 import SubmittedPage from "./misc/Submitted";
@@ -24,6 +26,8 @@ function App() {
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/admin/*" element={<ScorekeeperGate><AdminPage /></ScorekeeperGate>} />
+        <Route path="/players" element={<PlayersPage />} />
+        <Route path="/players/:playerId" element={<ProfilePage />} />
         <Route path="/stats" element={<StatsPage />} />
         <Route path="/input-stats" element={<Navigate to="/admin" replace />} />
         <Route path="/about" element={<AboutPage />} />

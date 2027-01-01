@@ -1,6 +1,6 @@
 import fs from "fs";
 import path from "path";
-import { attendanceWinners, gameDate, gameDay, gameTime, gamesInSeason, gamePoints, hasPlayed, parseStat, playerTeam, playerTeams, rankScore, recordsAfterGames, seasonAverages, shortStat, seasonFinished, sideTeams, sortGames, standings, upcomingGames, winner } from "./league";
+import { attendanceWinners, formatPlace, placedStandings, gameDate, gameDay, gameTime, gamesInSeason, gamePoints, hasPlayed, parseStat, playerTeam, playerTeams, rankScore, recordsAfterGames, seasonAverages, shortStat, seasonFinished, sideTeams, sortGames, standings, upcomingGames, winner } from "./league";
 
 const game = (sport, a, b) => ({ sport, team1: { scores: a }, team2: { scores: b } });
 
@@ -159,5 +159,20 @@ describe("what to show on the home page", () => {
   test("writes dates and times, and copes with odd ones", () => {
     expect([gameDay(next), gameDay(next, "long"), gameTime(next)]).toEqual(["Aug 21", "Friday, Aug 21", "6:30 PM"]);
     expect([gameDay({ date: "TBD" }), gameTime({ date: "TBD" })]).toEqual(["TBD", ""]);
+  });
+});
+
+describe("places", () => {
+  const season = { teamIds: ["A", "B", "C"] };
+  const beat = (a, b) => ({ sport: "Softball", winner: 0, team1: { id: a }, team2: { id: b } });
+  test("tied teams share a place", () => {
+    const places = placedStandings([beat("A", "C"), beat("B", "C")], season).map(({ id, place }) => [id, place]);
+    expect(places).toEqual([["A", 1], ["B", 1], ["C", 3]]);
+  });
+  test("nobody has a place before the first game", () => {
+    expect(placedStandings([], season).map(({ place }) => place)).toEqual([null, null, null]);
+  });
+  test("reads as 1st, 2nd, 3rd, 4th", () => {
+    expect([1, 2, 3, 4].map(formatPlace)).toEqual(["1st", "2nd", "3rd", "4th"]);
   });
 });

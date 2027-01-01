@@ -169,6 +169,57 @@ html { scroll-padding-top: 88px; font-synthesis: none; }
 .player-table tbody th { font-size: 20px; font-weight: 700; line-height: 1.3; }
 .player-table tbody th span { display: block; font-size: 16px; font-weight: 400; color: var(--quiet); }
 
+.page .player-table tbody th a, .page .leader-list .who a { color: inherit; text-decoration: none; }
+.page .player-table tbody th a:hover, .page .leader-list .who a:hover { color: var(--link); text-decoration: underline; }
+
+/* Players */
+.players-page { gap: 40px; }
+.players-tools { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
+.players-tools .sport-tab { padding: 0 18px; }
+.arrow { flex: none; fill: none; stroke: var(--lime); stroke-width: 2; }
+.rosters { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 56px; }
+.roster-top { display: flex; align-items: center; gap: 16px; min-height: 60px; padding-bottom: 16px; border-bottom: 3px solid; }
+.roster-top .heading { flex: 1; }
+.finish { flex: none; text-align: right; color: var(--soft); font-variant-numeric: tabular-nums; }
+.finish b { display: block; color: var(--text); }
+.finish .champions { color: var(--lime); }
+.page .roster-player { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 60px; border-bottom: 1px solid var(--line); font-size: 20px; font-weight: 700; color: var(--text); text-decoration: none; }
+.everyone, .player-games { width: 100%; border-collapse: collapse; }
+.everyone :is(th, td) { padding: 12px 8px 12px 0; text-align: left; border-bottom: 1px solid var(--line); }
+:is(.everyone, .player-games) thead th { border-bottom: 2px solid var(--text); color: var(--soft); }
+.page .everyone a { display: flex; align-items: center; min-height: 44px; color: var(--text); text-decoration: none; }
+.everyone .team { display: flex; align-items: center; gap: 8px; }
+.everyone .away { color: var(--quiet); }
+
+/* One player */
+.profile-top { position: relative; overflow: hidden; border-bottom: 3px solid var(--line); background: #0E0E0E; font-family: var(--body); font-size: 20px; line-height: 1.5; color: var(--text); }
+.profile-top .wrap { position: relative; padding-top: 20px; padding-bottom: clamp(40px, 6vw, 72px); }
+.profile-logo { position: absolute; top: 50%; right: max(-40px, 50% - 580px); width: clamp(220px, 38vw, 440px); transform: translateY(-50%); opacity: 0.22; }
+.profile-logo .team-logo { display: block; width: 100%; height: auto; }
+.profile-top .back { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; font-size: 18px; font-weight: 700; color: var(--link); text-decoration: none; }
+.profile-top .back:hover { color: var(--text); }
+.profile-top h1 { margin: clamp(32px, 5vw, 64px) 0 0; font: 700 clamp(76px, 13vw, 160px)/0.92 var(--display); letter-spacing: 0.01em; text-transform: uppercase; overflow-wrap: anywhere; }
+.profile-top h1 span { display: block; }
+.profile-facts { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 28px; margin: 24px 0 0; }
+.profile-facts b { display: flex; align-items: center; gap: 10px; }
+.profile-top a:focus-visible { outline: 2px solid #C7E584; outline-offset: 3px; border-radius: 4px; }
+.page .season-row { display: flex; align-items: center; gap: clamp(12px, 2vw, 24px); padding: 20px 0; border-bottom: 1px solid var(--line); color: var(--text); text-decoration: none; }
+.season-year { color: var(--soft); }
+.season-team { flex: 1; min-width: 0; font-size: 22px; font-weight: 700; }
+.page :is(.roster-player, .season-row, .everyone a):hover { color: var(--link); }
+.profile-stats { display: flex; flex-direction: column; gap: 32px; }
+.averages { display: flex; flex-wrap: wrap; gap: 20px clamp(28px, 6vw, 72px); margin: 0; }
+.averages div { display: flex; flex-direction: column-reverse; }
+.averages dt { color: var(--soft); }
+.averages dd { margin: 0; font: 700 72px/1 var(--display); letter-spacing: normal; color: var(--lime); }
+.player-games { font-variant-numeric: tabular-nums; }
+.player-games :is(th, td) { height: 68px; padding: 0 4px; text-align: right; white-space: nowrap; border-bottom: 1px solid var(--line); }
+.player-games thead th { height: 48px; }
+.player-games :is(th, td):first-child { padding-left: 0; text-align: left; }
+.player-games abbr { text-decoration: none; }
+.player-games .play { display: inline-flex; align-items: center; justify-content: flex-end; width: 44px; height: 44px; }
+.player-games .play svg { fill: var(--lime); }
+
 /* About */
 .about-columns { display: flex; flex-wrap: wrap; gap: 24px 56px; }
 .about-columns > :first-child { flex: 2 1 280px; }
@@ -215,9 +266,10 @@ html { scroll-padding-top: 88px; font-synthesis: none; }
 .site-footer p { margin: 0; font-size: 16px; color: var(--quiet); }
 
 /* The league's lettering: names, labels, dates, scores, menus and buttons are spaced capitals. Sentences and typed text stay normal. */
-.page :is(h3, .subheading, .game-main, .game-other, .game-score, .game-when, .watch, .text-button, .standing-line, .standing-more, .news-when, .sport-tab, .leader-list, .player-table, .rules summary, cite, .field, .field select),
-.band a { text-transform: uppercase; letter-spacing: var(--spaced); }
+.page :is(h3, .subheading, .game-main, .game-other, .game-score, .game-when, .watch, .text-button, .standing-line, .standing-more, .news-when, .sport-tab, .leader-list, .player-table, .rules summary, cite, .field, .field select, .finish, .roster-player, .everyone, .season-row, .averages, .player-games),
+.band a, .profile-top .back, .profile-facts { text-transform: uppercase; letter-spacing: var(--spaced); }
 .page .leader-list .big { letter-spacing: normal; }
 
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
-@media (max-width: 480px) { .watch span { display: none; } .page .watch { width: 48px; justify-content: center; } .page .game-main { font-size: 20px; } .game-row .team .team-logo { width: 18px; height: 18px; margin-right: 4px; } .page .game-other, .page .watch { font-size: 16px; } .player-table :is(th, td) { padding: 12px 4px; font-size: 16px; } .player-table :is(th, td):nth-child(2) { min-width: 96px; } .player-table tbody th { font-size: 18px; } .page table.player-table { letter-spacing: 0; } .game-row { gap: 12px; } .page .watch { padding: 0 12px; } .site-header nav a { font-size: 15px; letter-spacing: 2.4px; } }
+@media (max-width: 480px) { .page .sport-tab { gap: 8px; font-size: 15px; } .page .sport-tab:has(img) { padding: 0 12px 0 10px; } .sport-tab img { width: 28px; height: 28px; } .watch span { display: none; } .page .watch { width: 48px; justify-content: center; } .page .game-main { font-size: 20px; } .game-row .team .team-logo { width: 18px; height: 18px; margin-right: 4px; } .page .game-other, .page .watch { font-size: 16px; } .player-table :is(th, td) { padding: 12px 4px; font-size: 16px; } .player-table :is(th, td):nth-child(2) { min-width: 96px; } .player-table tbody th { font-size: 18px; } .page table:is(.player-table, .player-games) { letter-spacing: 0; } .page table.everyone { font-size: 15px; letter-spacing: 0.8px; } .player-games { font-size: 16px; } .game-row { gap: 12px; } .page .watch { padding: 0 12px; } .site-header nav { gap: clamp(12px, 5.5vw, 24px); } .site-header nav a { font-size: 14px; letter-spacing: 1.4px; } }
+@media (max-width: 360px) { .site-header nav { gap: 10px; } .site-header nav a { font-size: 13px; letter-spacing: 0.4px; } .page .season-row { gap: 8px; font-size: 15px; letter-spacing: 0.4px; } .season-row .season-team { font-size: 17px; } .season-row .team-logo { width: 30px; height: 30px; } .page table.everyone { letter-spacing: 0; } }

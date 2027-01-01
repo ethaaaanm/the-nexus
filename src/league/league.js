@@ -5,6 +5,8 @@ export const FALLBACK_SEASON = { year: 2025, teamIds: ["GEN1", "REF1"], current:
 export const MONTHS = ["May", "June", "July", "August"];
 export const PHASES = ["Regular season", "Bonus", "Pre-season", "Pre-shuffle", "Post-shuffle"];
 
+export const SPORTS = ["Softball", "Basketball", "Ultimate Frisbee", "Volleyball"];
+
 /** Saved games say "Bonus"; everyone sees "Playoffs". */
 export const phaseName = (phase) => (phase === "Bonus" ? "Playoffs" : phase);
 
@@ -133,11 +135,27 @@ export const standings = (games, { teamIds = [], attendance } = {}) => {
     .sort((a, b) => b.points - a.points || b.wins - a.wins || a.losses - b.losses);
 };
 
-/** Players can change teams between seasons. Older players have one `teamID`. */
-export const playerTeam = ({ teams, teamID }, year) => (teams ? teams[year] : teamID);
+const sameResult = (a, b) => a.points === b.points && a.wins === b.wins && a.losses === b.losses;
 
-/** Every season's team: { 2025: "GEN1", 2026: "PRA" }. That one `teamID` was for 2025. */
+/** The season table with each team's place. Tied teams share one; there is none until a game is played. */
+export const placedStandings = (games, season) => {
+  const rows = standings(games, season);
+  const started = rows.some(({ wins, losses, ties }) => wins + losses + ties > 0);
+  return rows.map((row) => ({
+    ...row,
+    place: started ? rows.findIndex((other) => sameResult(other, row)) + 1 : null,
+    shortRecord: row.record.replace(/-0$/, ""),
+  }));
+};
+
+/** 1 -> "1st" */
+export const formatPlace = (place) => ["1st", "2nd", "3rd"][place - 1] ?? `${place}th`;
+
+/** Every season's team: { 2025: "GEN1", 2026: "PRA" }. Older players have one `teamID`, which was for 2025. */
 export const playerTeams = ({ teams, teamID }) => teams ?? (teamID ? { 2025: teamID } : {});
+
+/** Players can change teams between seasons, or miss one. */
+export const playerTeam = (player, year) => playerTeams(player)[year];
 
 const isNumber = (value) => typeof value === "number" && !Number.isNaN(value);
 
