@@ -1,0 +1,2051 @@
+[
+  {
+    "id": "player_1747976065763",
+    "playerName": "Ethan Mah",
+    "teamID": "REF1",
+    "Age": "23",
+    "Height": "5'9\"",
+    "Stats": {
+      "BYrPIKq2pvZbls00lmWS": {
+        "sport": "Volleyball"
+      },
+      "QdyzFqIqn8MWkK20t2Ww": {
+        "sport": "Softball"
+      },
+      "JnAxbDRHzOfXtY2yaXQo": {
+        "sport": "Volleyball"
+      },
+      "CB9OqpEPFHctFa4pGrLr": {
+        "Serves (SRV)": 1,
+        "sport": "Volleyball"
+      },
+      "gCUjSs0uNv0MjjJnZ3VZ": {
+        "sport": "Ultimate Frisbee"
+      },
+      "16qtkZ1Wpww4wdMd0MBh": {
+        "Runs (R)": 3,
+        "Runs Batted In (RBI)": 2,
+        "Hits (H)": 4,
+        "sport": "Softball",
+        "At Bats (AB)": 4
+      },
+      "WmlNVkBtCiRbvo40TQKG": {
+        "Points (PTS)": 6,
+        "Assists (AST)": 2,
+        "Blocks (BLK)": 0,
+        "Rebounds (REB)": 15,
+        "Steals (STL)": 3,
+        "sport": "Basketball"
+      },
+      "6TbBa7wV302ndRtRXUsI": {
+        "Blocks (BLK)": 1,
+        "sport": "Ultimate Frisbee",
+        "Points (PTS)": 4,
+        "Assists (AST)": 0
+      },
+      "3lcBEons6JzyXbUvHAnx": {
+        "sport": "Basketball"
+      },
+      "MFsOe0QpGuiSe5J9875P": {
+        "sport": "Softball"
+      },
+      "9F0fvwDRWQZ16RIr704W": {
+        "Points (PTS)": 6,
+        "sport": "Basketball",
+        "Blocks (BLK)": 0,
+        "Rebounds (REB)": 18,
+        "Steals (STL)": 5,
+        "Assists (AST)": 2
+      },
+      "w8lkWNlWaSiBCi8cgYxo": {
+        "Assists (AST)": 1,
+        "Points (PTS)": 5,
+        "Blocks (BLK)": 4,
+        "sport": "Ultimate Frisbee"
+      }
+    },
+    "seasonAverages": {
+      "2025": {
+        "Basketball": {
+          "Games Played (GP)": 2,
+          "Points (PTS)": "6.0",
+          "Blocks (BLK)": "0.0",
+          "Steals (STL)": "4.0",
+          "Assists (AST)": "2.0",
+          "Rebounds (REB)": "16.5"
+        },
+        "Ultimate Frisbee": {
+          "Points (PTS)": "4.5",
+          "Games Played (GP)": 2,
+          "Blocks (BLK)": "2.5",
+          "Assists (AST)": "0.5"
+        },
+        "Softball": {
+          "At Bats (AB)": "4.0",
+          "Hits (H)": "4.0",
+          "Runs (R)": "3.0",
+          "Runs Batted In (RBI)": "2.0",
+          "Games Played (GP)": 1
+        },
+        "Volleyball": {
+          "Serves (SRV)": "1.0",
+          "Games Played (GP)": 1
+        }
+      }
+    }
+  },
+  {
+    "id": "player_1747978026359",
+    "playerName": "Evan Chak",
+    "teamID": "GEN1",
+    "Age": "19",
+    "Height": "5'10\"",
+    "Stats": {
+      "BYrPIKq2pvZbls00lmWS": {
+        "sport": "Volleyball",
+        "Losses (L)": 0,
+        "Serves (SRV)": 5,
+        "Wins (W)": 0
+      },
+      "QdyzFqIqn8MWkK20t2Ww": {
+        "sport": "Softball"
+      },
+      "JnAxbDRHzOfXtY2yaXQo": {
+        "sport": "Volleyball"
+      },
+      "gCUjSs0uNv0MjjJnZ3VZ": {
+        "sport": "Ultimate Frisbee"
+      },
+      "CB9OqpEPFHctFa4pGrLr": {
+        "Serves (SRV)": 6,
+        "sport": "Volleyball"
+      },
+      "WmlNVkBtCiRbvo40TQKG": {
+        "Blocks (BLK)": 0,
+        "Rebounds (REB)": 12,
+        "Points (PTS)": 18,
+        "sport": "Basketball",
+        "Assists (AST)": 2,
+        "Steals (STL)": 6
+      },
+      "16qtkZ1Wpww4wdMd0MBh": {
+        "Runs Batted In (RBI)": 0,
+        "Runs (R)": 0,
+        "Hits (H)": 2,
+        "sport": "Softball",
+        "At Bats (AB)": 5
+      },
+      "6TbBa7wV302ndRtRXUsI": {
+        "sport": "Ultimate Frisbee",
+        "Blocks (BLK)": 4,
+        "Assists (AST)": 5,
+        "Points (PTS)": 0
+      },
+      "3lcBEons6JzyXbUvHAnx": {
+        "Steals (STL)": 4,
+        "sport": "Basketball",
+        "Points (PTS)": 4,
+        "Blocks (BLK)": 0,
+        "Assists (AST)": 3,
+        "Rebounds (REB)": 12
+      },
+      "MFsOe0QpGuiSe5J9875P": {
+        "Hits (H)": 4,
+        "Runs (R)": 3,
+        "At Bats (AB)": 4,
+        "sport": "Softball",
+        "Runs Batted In (RBI)": 3
+      },
+      "9F0fvwDRWQZ16RIr704W": {
+        "Rebounds (REB)": 17,
+        "Points (PTS)": 18,
+        "Assists (AST)": 3,
+        "Blocks (BLK)": 5,
+        "sport": "Basketball",
+        "Steals (STL)": 2
+      },
+      "w8lkWNlWaSiBCi8cgYxo": {
+        "Blocks (BLK)": 10,
+        "sport": "Ultimate Frisbee",
+        "Points (PTS)": 1,
+        "Assists (AST)": 5
+      }
+    },
+    "seasonAverages": {
+      "2025": {
+        "Basketball": {
+          "Points (PTS)": "13.3",
+          "Blocks (BLK)": "1.7",
+          "Games Played (GP)": 3,
+          "Rebounds (REB)": "13.7",
+          "Steals (STL)": "4.0",
+          "Assists (AST)": "2.7"
+        },
+        "Ultimate Frisbee": {
+          "Points (PTS)": "0.5",
+          "Assists (AST)": "5.0",
+          "Games Played (GP)": 2,
+          "Blocks (BLK)": "7.0"
+        },
+        "Softball": {
+          "At Bats (AB)": "4.5",
+          "Runs (R)": "1.5",
+          "Hits (H)": "3.0",
+          "Games Played (GP)": 2,
+          "Runs Batted In (RBI)": "1.5"
+        },
+        "Volleyball": {
+          "Wins (W)": "0.0",
+          "Losses (L)": "0.0",
+          "Serves (SRV)": "5.5",
+          "Games Played (GP)": 2
+        }
+      }
+    }
+  },
+  {
+    "id": "player_1748449499481",
+    "playerName": "Liana Wang",
+    "teamID": "GEN1",
+    "Age": "19",
+    "Height": "5'2\"",
+    "Stats": {
+      "gCUjSs0uNv0MjjJnZ3VZ": {
+        "sport": "Ultimate Frisbee"
+      },
+      "CB9OqpEPFHctFa4pGrLr": {
+        "sport": "Volleyball",
+        "Serves (SRV)": 5
+      },
+      "BYrPIKq2pvZbls00lmWS": {
+        "sport": "Volleyball"
+      },
+      "QdyzFqIqn8MWkK20t2Ww": {
+        "sport": "Softball"
+      },
+      "JnAxbDRHzOfXtY2yaXQo": {
+        "sport": "Volleyball"
+      },
+      "MFsOe0QpGuiSe5J9875P": {
+        "Runs Batted In (RBI)": 3,
+        "Runs (R)": 3,
+        "Hits (H)": 4,
+        "sport": "Softball",
+        "At Bats (AB)": 6
+      },
+      "9F0fvwDRWQZ16RIr704W": {
+        "sport": "Basketball"
+      },
+      "w8lkWNlWaSiBCi8cgYxo": {
+        "Blocks (BLK)": 1,
+        "sport": "Ultimate Frisbee",
+        "Assists (AST)": 0,
+        "Points (PTS)": 0
+      },
+      "WmlNVkBtCiRbvo40TQKG": {
+        "sport": "Basketball"
+      },
+      "16qtkZ1Wpww4wdMd0MBh": {
+        "At Bats (AB)": 5,
+        "Runs Batted In (RBI)": 1,
+        "sport": "Softball",
+        "Hits (H)": 2,
+        "Runs (R)": 1
+      },
+      "6TbBa7wV302ndRtRXUsI": {
+        "Points (PTS)": 0,
+        "Assists (AST)": 1,
+        "Blocks (BLK)": 2,
+        "sport": "Ultimate Frisbee"
+      },
+      "3lcBEons6JzyXbUvHAnx": {
+        "sport": "Basketball"
+      }
+    },
+    "seasonAverages": {
+      "2025": {
+        "Softball": {
+          "Hits (H)": "3.0",
+          "Runs (R)": "2.0",
+          "Games Played (GP)": 2,
+          "Runs Batted In (RBI)": "2.0",
+          "At Bats (AB)": "5.5"
+        },
+        "Basketball": {
+          "Games Played (GP)": 0
+        },
+        "Ultimate Frisbee": {
+          "Blocks (BLK)": "1.5",
+          "Points (PTS)": "0.0",
+          "Assists (AST)": "0.5",
+          "Games Played (GP)": 2
+        },
+        "Volleyball": {
+          "Games Played (GP)": 1,
+          "Serves (SRV)": "5.0"
+        }
+      }
+    }
+  },
+  {
+    "id": "player_1748451714455",
+    "playerName": "Russell Lam",
+    "teamID": "GEN1",
+    "Age": "22",
+    "Height": "5'8\"",
+    "Stats": {
+      "w8lkWNlWaSiBCi8cgYxo": {
+        "sport": "Ultimate Frisbee",
+        "Points (PTS)": 4,
+        "Blocks (BLK)": 2,
+        "Assists (AST)": 0
+      },
+      "9F0fvwDRWQZ16RIr704W": {
+        "Steals (STL)": 2,
+        "Assists (AST)": 2,
+        "Points (PTS)": 2,
+        "Rebounds (REB)": 4,
+        "Blocks (BLK)": 0,
+        "sport": "Basketball"
+      },
+      "MFsOe0QpGuiSe5J9875P": {
+        "Hits (H)": 3,
+        "At Bats (AB)": 4,
+        "Runs (R)": 3,
+        "sport": "Softball",
+        "Runs Batted In (RBI)": 2
+      },
+      "3lcBEons6JzyXbUvHAnx": {
+        "sport": "Basketball",
+        "Steals (STL)": 0,
+        "Rebounds (REB)": 7,
+        "Blocks (BLK)": 0,
+        "Assists (AST)": 0,
+        "Points (PTS)": 0
+      },
+      "6TbBa7wV302ndRtRXUsI": {
+        "Blocks (BLK)": 0,
+        "sport": "Ultimate Frisbee",
+        "Assists (AST)": 1,
+        "Points (PTS)": 4
+      },
+      "WmlNVkBtCiRbvo40TQKG": {
+        "sport": "Basketball"
+      },
+      "16qtkZ1Wpww4wdMd0MBh": {
+        "sport": "Softball"
+      },
+      "gCUjSs0uNv0MjjJnZ3VZ": {
+        "sport": "Ultimate Frisbee"
+      },
+      "CB9OqpEPFHctFa4pGrLr": {
+        "sport": "Volleyball"
+      },
+      "JnAxbDRHzOfXtY2yaXQo": {
+        "sport": "Volleyball"
+      },
+      "QdyzFqIqn8MWkK20t2Ww": {
+        "sport": "Softball"
+      },
+      "BYrPIKq2pvZbls00lmWS": {
+        "sport": "Volleyball",
+        "Losses (L)": 0,
+        "Serves (SRV)": 11,
+        "Wins (W)": 0
+      }
+    },
+    "seasonAverages": {
+      "2025": {
+        "Softball": {
+          "Runs Batted In (RBI)": "2.0",
+          "At Bats (AB)": "4.0",
+          "Games Played (GP)": 1,
+          "Hits (H)": "3.0",
+          "Runs (R)": "3.0"
+        },
+        "Volleyball": {
+          "Serves (SRV)": "11.0",
+          "Losses (L)": "0.0",
+          "Games Played (GP)": 1,
+          "Wins (W)": "0.0"
+        },
+        "Ultimate Frisbee": {
+          "Games Played (GP)": 2,
+          "Points (PTS)": "4.0",
+          "Blocks (BLK)": "1.0",
+          "Assists (AST)": "0.5"
+        },
+        "Basketball": {
+          "Rebounds (REB)": "5.5",
+          "Games Played (GP)": 2,
+          "Assists (AST)": "1.0",
+          "Steals (STL)": "1.0",
+          "Blocks (BLK)": "0.0",
+          "Points (PTS)": "1.0"
+        }
+      }
+    }
+  },
+  {
+    "id": "player_1748451743005",
+    "playerName": "Tyson Dang",
+    "teamID": "REF1",
+    "Age": "14",
+    "Height": "5'9\"",
+    "Stats": {
+      "CB9OqpEPFHctFa4pGrLr": {
+        "sport": "Volleyball",
+        "Serves (SRV)": 4
+      },
+      "gCUjSs0uNv0MjjJnZ3VZ": {
+        "sport": "Ultimate Frisbee"
+      },
+      "QdyzFqIqn8MWkK20t2Ww": {
+        "sport": "Softball"
+      },
+      "BYrPIKq2pvZbls00lmWS": {
+        "sport": "Volleyball",
+        "Serves (SRV)": 13,
+        "Losses (L)": 0,
+        "Wins (W)": 0
+      },
+      "JnAxbDRHzOfXtY2yaXQo": {
+        "sport": "Volleyball"
+      },
+      "MFsOe0QpGuiSe5J9875P": {
+        "Hits (H)": 3,
+        "Runs (R)": 2,
+        "At Bats (AB)": 5,
+        "Runs Batted In (RBI)": 0,
+        "sport": "Softball"
+      },
+      "w8lkWNlWaSiBCi8cgYxo": {
+        "sport": "Ultimate Frisbee"
+      },
+      "9F0fvwDRWQZ16RIr704W": {
+        "Steals (STL)": 2,
+        "Assists (AST)": 1,
+        "Points (PTS)": 13,
+        "sport": "Basketball",
+        "Rebounds (REB)": 9,
+        "Blocks (BLK)": 1
+      },
+      "6TbBa7wV302ndRtRXUsI": {
+        "Points (PTS)": 1,
+        "Blocks (BLK)": 1,
+        "sport": "Ultimate Frisbee"
+      },
+      "WmlNVkBtCiRbvo40TQKG": {
+        "Steals (STL)": 1,
+        "Assists (AST)": 4,
+        "sport": "Basketball",
+        "Blocks (BLK)": 1,
+        "Rebounds (REB)": 13,
+        "Points (PTS)": 30
+      },
+      "16qtkZ1Wpww4wdMd0MBh": {
+        "Runs (R)": 1,
+        "Hits (H)": 4,
+        "At Bats (AB)": 5,
+        "sport": "Softball",
+        "Runs Batted In (RBI)": 1
+      },
+      "3lcBEons6JzyXbUvHAnx": {
+        "Rebounds (REB)": 7,
+        "Points (PTS)": 17,
+        "Blocks (BLK)": 0,
+        "sport": "Basketball",
+        "Steals (STL)": 2,
+        "Assists (AST)": 5
+      }
+    },
+    "seasonAverages": {
+      "2025": {
+        "Softball": {
+          "Runs Batted In (RBI)": "0.5",
+          "Games Played (GP)": 2,
+          "At Bats (AB)": "5.0",
+          "Runs (R)": "1.5",
+          "Hits (H)": "3.5"
+        },
+        "Basketball": {
+          "Rebounds (REB)": "9.7",
+          "Points (PTS)": "20.0",
+          "Games Played (GP)": 3,
+          "Blocks (BLK)": "0.7",
+          "Assists (AST)": "3.3",
+          "Steals (STL)": "1.7"
+        },
+        "Ultimate Frisbee": {
+          "Points (PTS)": "1.0",
+          "Games Played (GP)": 1,
+          "Blocks (BLK)": "1.0"
+        },
+        "Volleyball": {
+          "Serves (SRV)": "8.5",
+          "Wins (W)": "0.0",
+          "Losses (L)": "0.0",
+          "Games Played (GP)": 2
+        }
+      }
+    }
+  },
+  {
+    "id": "player_1748451996276",
+    "playerName": "Nathan Chak",
+    "teamID": "REF1",
+    "Age": "22",
+    "Height": "5'2\"",
+    "Stats": {
+      "MFsOe0QpGuiSe5J9875P": {
+        "At Bats (AB)": 5,
+        "Runs (R)": 2,
+        "Hits (H)": 4,
+        "Runs Batted In (RBI)": 1,
+        "sport": "Softball"
+      },
+      "9F0fvwDRWQZ16RIr704W": {
+        "Steals (STL)": 4,
+        "Blocks (BLK)": 0,
+        "Assists (AST)": 3,
+        "Rebounds (REB)": 3,
+        "sport": "Basketball",
+        "Points (PTS)": 16
+      },
+      "w8lkWNlWaSiBCi8cgYxo": {
+        "Blocks (BLK)": 1,
+        "sport": "Ultimate Frisbee",
+        "Assists (AST)": 5,
+        "Points (PTS)": 1
+      },
+      "16qtkZ1Wpww4wdMd0MBh": {
+        "Runs (R)": 1,
+        "Hits (H)": 2,
+        "Runs Batted In (RBI)": 2,
+        "sport": "Softball",
+        "At Bats (AB)": 5
+      },
+      "WmlNVkBtCiRbvo40TQKG": {
+        "Points (PTS)": 6,
+        "Rebounds (REB)": 13,
+        "Blocks (BLK)": 0,
+        "sport": "Basketball",
+        "Steals (STL)": 4,
+        "Assists (AST)": 2
+      },
+      "6TbBa7wV302ndRtRXUsI": {
+        "Points (PTS)": 1,
+        "sport": "Ultimate Frisbee",
+        "Assists (AST)": 1,
+        "Blocks (BLK)": 1
+      },
+      "3lcBEons6JzyXbUvHAnx": {
+        "Points (PTS)": 20,
+        "Blocks (BLK)": 1,
+        "Assists (AST)": 5,
+        "Rebounds (REB)": 12,
+        "Steals (STL)": 5,
+        "sport": "Basketball"
+      },
+      "CB9OqpEPFHctFa4pGrLr": {
+        "sport": "Volleyball"
+      },
+      "gCUjSs0uNv0MjjJnZ3VZ": {
+        "sport": "Ultimate Frisbee"
+      },
+      "BYrPIKq2pvZbls00lmWS": {
+        "sport": "Volleyball",
+        "Wins (W)": 0,
+        "Losses (L)": 0,
+        "Serves (SRV)": 17
+      },
+      "QdyzFqIqn8MWkK20t2Ww": {
+        "sport": "Softball"
+      },
+      "JnAxbDRHzOfXtY2yaXQo": {
+        "sport": "Volleyball"
+      }
+    },
+    "seasonAverages": {
+      "2025": {
+        "Ultimate Frisbee": {
+          "Points (PTS)": "1.0",
+          "Assists (AST)": "3.0",
+          "Blocks (BLK)": "1.0",
+          "Games Played (GP)": 2
+        },
+        "Volleyball": {
+          "Games Played (GP)": 1,
+          "Wins (W)": "0.0",
+          "Serves (SRV)": "17.0",
+          "Losses (L)": "0.0"
+        },
+        "Softball": {
+          "Hits (H)": "3.0",
+          "Runs (R)": "1.5",
+          "At Bats (AB)": "5.0",
+          "Runs Batted In (RBI)": "1.5",
+          "Games Played (GP)": 2
+        },
+        "Basketball": {
+          "Points (PTS)": "14.0",
+          "Games Played (GP)": 3,
+          "Blocks (BLK)": "0.3",
+          "Assists (AST)": "3.3",
+          "Steals (STL)": "4.3",
+          "Rebounds (REB)": "9.3"
+        }
+      }
+    }
+  },
+  {
+    "id": "player_1748460226273",
+    "playerName": "Lucas Lam",
+    "teamID": "GEN1",
+    "Age": "17",
+    "Height": "6'6\"",
+    "Stats": {
+      "16qtkZ1Wpww4wdMd0MBh": {
+        "sport": "Softball"
+      },
+      "WmlNVkBtCiRbvo40TQKG": {
+        "Points (PTS)": 8,
+        "Blocks (BLK)": 0,
+        "Assists (AST)": 1,
+        "Rebounds (REB)": 11,
+        "sport": "Basketball",
+        "Steals (STL)": 2
+      },
+      "6TbBa7wV302ndRtRXUsI": {
+        "Points (PTS)": 2,
+        "sport": "Ultimate Frisbee",
+        "Blocks (BLK)": 2
+      },
+      "3lcBEons6JzyXbUvHAnx": {
+        "Points (PTS)": 10,
+        "Assists (AST)": 2,
+        "Blocks (BLK)": 0,
+        "sport": "Basketball",
+        "Rebounds (REB)": 14,
+        "Steals (STL)": 2
+      },
+      "MFsOe0QpGuiSe5J9875P": {
+        "Hits (H)": 3,
+        "Runs (R)": 1,
+        "Runs Batted In (RBI)": 0,
+        "At Bats (AB)": 5,
+        "sport": "Softball"
+      },
+      "9F0fvwDRWQZ16RIr704W": {
+        "sport": "Basketball",
+        "Assists (AST)": 1,
+        "Rebounds (REB)": 7,
+        "Steals (STL)": 0,
+        "Points (PTS)": 4,
+        "Blocks (BLK)": 0
+      },
+      "w8lkWNlWaSiBCi8cgYxo": {
+        "sport": "Ultimate Frisbee",
+        "Assists (AST)": 0,
+        "Blocks (BLK)": 0,
+        "Points (PTS)": 0
+      },
+      "BYrPIKq2pvZbls00lmWS": {
+        "sport": "Volleyball",
+        "Losses (L)": 0,
+        "Wins (W)": 0,
+        "Serves (SRV)": 5
+      },
+      "QdyzFqIqn8MWkK20t2Ww": {
+        "sport": "Softball"
+      },
+      "JnAxbDRHzOfXtY2yaXQo": {
+        "sport": "Volleyball"
+      },
+      "CB9OqpEPFHctFa4pGrLr": {
+        "sport": "Volleyball",
+        "Serves (SRV)": 4
+      },
+      "gCUjSs0uNv0MjjJnZ3VZ": {
+        "sport": "Ultimate Frisbee"
+      }
+    },
+    "seasonAverages": {
+      "2025": {
+        "Volleyball": {
+          "Games Played (GP)": 2,
+          "Serves (SRV)": "4.5",
+          "Wins (W)": "0.0",
+          "Losses (L)": "0.0"
+        },
+        "Basketball": {
+          "Points (PTS)": "7.3",
+          "Blocks (BLK)": "0.0",
+          "Rebounds (REB)": "10.7",
+          "Games Played (GP)": 3,
+          "Steals (STL)": "1.3",
+          "Assists (AST)": "1.3"
+        },
+        "Softball": {
+          "Games Played (GP)": 1,
+          "Runs Batted In (RBI)": "0.0",
+          "Hits (H)": "3.0",
+          "Runs (R)": "1.0",
+          "At Bats (AB)": "5.0"
+        },
+        "Ultimate Frisbee": {
+          "Blocks (BLK)": "1.0",
+          "Assists (AST)": "0.0",
+          "Points (PTS)": "1.0",
+          "Games Played (GP)": 1
+        }
+      }
+    }
+  },
+  {
+    "id": "player_1748467645347",
+    "playerName": "Timothy Chang",
+    "teamID": "REF1",
+    "Age": "22",
+    "Height": "5'9\"",
+    "Stats": {
+      "gCUjSs0uNv0MjjJnZ3VZ": {
+        "sport": "Ultimate Frisbee"
+      },
+      "CB9OqpEPFHctFa4pGrLr": {
+        "Serves (SRV)": 3,
+        "sport": "Volleyball"
+      },
+      "JnAxbDRHzOfXtY2yaXQo": {
+        "sport": "Volleyball"
+      },
+      "BYrPIKq2pvZbls00lmWS": {
+        "Losses (L)": 0,
+        "Serves (SRV)": 14,
+        "sport": "Volleyball",
+        "Wins (W)": 0
+      },
+      "QdyzFqIqn8MWkK20t2Ww": {
+        "sport": "Softball"
+      },
+      "9F0fvwDRWQZ16RIr704W": {
+        "sport": "Basketball"
+      },
+      "w8lkWNlWaSiBCi8cgYxo": {
+        "Blocks (BLK)": 2,
+        "sport": "Ultimate Frisbee",
+        "Assists (AST)": 0,
+        "Points (PTS)": 0
+      },
+      "MFsOe0QpGuiSe5J9875P": {
+        "Runs Batted In (RBI)": 0,
+        "At Bats (AB)": 6,
+        "Runs (R)": 2,
+        "Hits (H)": 2,
+        "sport": "Softball"
+      },
+      "3lcBEons6JzyXbUvHAnx": {
+        "Rebounds (REB)": 5,
+        "Assists (AST)": 0,
+        "Steals (STL)": 2,
+        "Blocks (BLK)": 0,
+        "sport": "Basketball",
+        "Points (PTS)": 6
+      },
+      "16qtkZ1Wpww4wdMd0MBh": {
+        "At Bats (AB)": 5,
+        "Runs (R)": 1,
+        "Hits (H)": 2,
+        "sport": "Softball",
+        "Runs Batted In (RBI)": 1
+      },
+      "WmlNVkBtCiRbvo40TQKG": {
+        "Blocks (BLK)": 0,
+        "Points (PTS)": 3,
+        "Steals (STL)": 0,
+        "Rebounds (REB)": 3,
+        "Assists (AST)": 5,
+        "sport": "Basketball"
+      },
+      "6TbBa7wV302ndRtRXUsI": {
+        "sport": "Ultimate Frisbee",
+        "Blocks (BLK)": 2,
+        "Assists (AST)": 1,
+        "Points (PTS)": 0
+      }
+    },
+    "seasonAverages": {
+      "2025": {
+        "Basketball": {
+          "Points (PTS)": "4.5",
+          "Blocks (BLK)": "0.0",
+          "Assists (AST)": "2.5",
+          "Games Played (GP)": 2,
+          "Steals (STL)": "1.0",
+          "Rebounds (REB)": "4.0"
+        },
+        "Volleyball": {
+          "Wins (W)": "0.0",
+          "Serves (SRV)": "8.5",
+          "Losses (L)": "0.0",
+          "Games Played (GP)": 2
+        },
+        "Softball": {
+          "Hits (H)": "2.0",
+          "Runs (R)": "1.5",
+          "Games Played (GP)": 2,
+          "Runs Batted In (RBI)": "0.5",
+          "At Bats (AB)": "5.5"
+        },
+        "Ultimate Frisbee": {
+          "Points (PTS)": "0.0",
+          "Games Played (GP)": 2,
+          "Assists (AST)": "0.5",
+          "Blocks (BLK)": "2.0"
+        }
+      }
+    }
+  },
+  {
+    "id": "player_1748480620110",
+    "playerName": "Alexander Wong",
+    "teamID": "GEN1",
+    "Age": "18",
+    "Height": "5'7''",
+    "Stats": {
+      "w8lkWNlWaSiBCi8cgYxo": {
+        "sport": "Ultimate Frisbee"
+      },
+      "9F0fvwDRWQZ16RIr704W": {
+        "Rebounds (REB)": 6,
+        "Points (PTS)": 4,
+        "Assists (AST)": 0,
+        "Blocks (BLK)": 0,
+        "Steals (STL)": 0,
+        "sport": "Basketball"
+      },
+      "MFsOe0QpGuiSe5J9875P": {
+        "At Bats (AB)": 2,
+        "Hits (H)": 1,
+        "Runs (R)": 0,
+        "sport": "Softball",
+        "Runs Batted In (RBI)": 0
+      },
+      "3lcBEons6JzyXbUvHAnx": {
+        "Steals (STL)": 1,
+        "Rebounds (REB)": 8,
+        "Assists (AST)": 0,
+        "Points (PTS)": 0,
+        "sport": "Basketball",
+        "Blocks (BLK)": 0
+      },
+      "6TbBa7wV302ndRtRXUsI": {
+        "Points (PTS)": 1,
+        "sport": "Ultimate Frisbee"
+      },
+      "WmlNVkBtCiRbvo40TQKG": {
+        "sport": "Basketball"
+      },
+      "16qtkZ1Wpww4wdMd0MBh": {
+        "sport": "Softball"
+      },
+      "CB9OqpEPFHctFa4pGrLr": {
+        "Serves (SRV)": 4,
+        "sport": "Volleyball"
+      },
+      "gCUjSs0uNv0MjjJnZ3VZ": {
+        "sport": "Ultimate Frisbee"
+      },
+      "JnAxbDRHzOfXtY2yaXQo": {
+        "sport": "Volleyball"
+      },
+      "QdyzFqIqn8MWkK20t2Ww": {
+        "sport": "Softball"
+      },
+      "BYrPIKq2pvZbls00lmWS": {
+        "Wins (W)": 0,
+        "Serves (SRV)": 10,
+        "sport": "Volleyball",
+        "Losses (L)": 0
+      }
+    },
+    "seasonAverages": {
+      "2025": {
+        "Ultimate Frisbee": {
+          "Points (PTS)": "1.0",
+          "Games Played (GP)": 1
+        },
+        "Volleyball": {
+          "Serves (SRV)": "7.0",
+          "Losses (L)": "0.0",
+          "Wins (W)": "0.0",
+          "Games Played (GP)": 2
+        },
+        "Softball": {
+          "Hits (H)": "1.0",
+          "Runs (R)": "0.0",
+          "Games Played (GP)": 1,
+          "At Bats (AB)": "2.0",
+          "Runs Batted In (RBI)": "0.0"
+        },
+        "Basketball": {
+          "Games Played (GP)": 2,
+          "Rebounds (REB)": "7.0",
+          "Steals (STL)": "0.5",
+          "Assists (AST)": "0.0",
+          "Points (PTS)": "2.0",
+          "Blocks (BLK)": "0.0"
+        }
+      }
+    }
+  },
+  {
+    "id": "player_1748722743260",
+    "playerName": "Nicholas Fung",
+    "teamID": "GEN1",
+    "Age": "18",
+    "Height": "5'9\"",
+    "Stats": {
+      "6TbBa7wV302ndRtRXUsI": {
+        "Blocks (BLK)": 2,
+        "Points (PTS)": 2,
+        "sport": "Ultimate Frisbee",
+        "Assists (AST)": 1
+      },
+      "16qtkZ1Wpww4wdMd0MBh": {
+        "sport": "Softball"
+      },
+      "WmlNVkBtCiRbvo40TQKG": {
+        "Blocks (BLK)": 0,
+        "Rebounds (REB)": 13,
+        "sport": "Basketball",
+        "Points (PTS)": 24,
+        "Assists (AST)": 1,
+        "Steals (STL)": 6
+      },
+      "3lcBEons6JzyXbUvHAnx": {
+        "Blocks (BLK)": 0,
+        "Rebounds (REB)": 9,
+        "Points (PTS)": 12,
+        "Assists (AST)": 0,
+        "Steals (STL)": 3,
+        "sport": "Basketball"
+      },
+      "MFsOe0QpGuiSe5J9875P": {
+        "sport": "Softball"
+      },
+      "w8lkWNlWaSiBCi8cgYxo": {
+        "Points (PTS)": 2,
+        "sport": "Ultimate Frisbee",
+        "Assists (AST)": 1,
+        "Blocks (BLK)": 1
+      },
+      "9F0fvwDRWQZ16RIr704W": {
+        "Rebounds (REB)": 8,
+        "Steals (STL)": 3,
+        "sport": "Basketball",
+        "Blocks (BLK)": 0,
+        "Assists (AST)": 3,
+        "Points (PTS)": 18
+      },
+      "QdyzFqIqn8MWkK20t2Ww": {
+        "sport": "Softball"
+      },
+      "BYrPIKq2pvZbls00lmWS": {
+        "sport": "Volleyball",
+        "Serves (SRV)": 11,
+        "Wins (W)": 0,
+        "Losses (L)": 0
+      },
+      "JnAxbDRHzOfXtY2yaXQo": {
+        "sport": "Volleyball"
+      },
+      "CB9OqpEPFHctFa4pGrLr": {
+        "Serves (SRV)": 2,
+        "sport": "Volleyball"
+      },
+      "gCUjSs0uNv0MjjJnZ3VZ": {
+        "sport": "Ultimate Frisbee"
+      }
+    },
+    "seasonAverages": {
+      "2025": {
+        "Basketball": {
+          "Assists (AST)": "1.3",
+          "Steals (STL)": "4.0",
+          "Rebounds (REB)": "10.0",
+          "Games Played (GP)": 3,
+          "Blocks (BLK)": "0.0",
+          "Points (PTS)": "18.0"
+        },
+        "Softball": {
+          "Games Played (GP)": 0
+        },
+        "Ultimate Frisbee": {
+          "Assists (AST)": "1.0",
+          "Games Played (GP)": 2,
+          "Blocks (BLK)": "1.5",
+          "Points (PTS)": "2.0"
+        },
+        "Volleyball": {
+          "Games Played (GP)": 2,
+          "Losses (L)": "0.0",
+          "Serves (SRV)": "6.5",
+          "Wins (W)": "0.0"
+        }
+      }
+    }
+  },
+  {
+    "id": "player_1748838652830",
+    "playerName": "Sophia Fung",
+    "teamID": "REF1",
+    "Age": "23",
+    "Height": "5'3\"",
+    "Stats": {
+      "JnAxbDRHzOfXtY2yaXQo": {
+        "sport": "Volleyball"
+      },
+      "BYrPIKq2pvZbls00lmWS": {
+        "sport": "Volleyball",
+        "Losses (L)": 0,
+        "Serves (SRV)": 4,
+        "Wins (W)": 0
+      },
+      "QdyzFqIqn8MWkK20t2Ww": {
+        "sport": "Softball"
+      },
+      "gCUjSs0uNv0MjjJnZ3VZ": {
+        "sport": "Ultimate Frisbee"
+      },
+      "CB9OqpEPFHctFa4pGrLr": {
+        "sport": "Volleyball"
+      },
+      "3lcBEons6JzyXbUvHAnx": {
+        "sport": "Basketball"
+      },
+      "WmlNVkBtCiRbvo40TQKG": {
+        "sport": "Basketball"
+      },
+      "16qtkZ1Wpww4wdMd0MBh": {
+        "sport": "Softball"
+      },
+      "6TbBa7wV302ndRtRXUsI": {
+        "sport": "Ultimate Frisbee",
+        "Blocks (BLK)": 1,
+        "Points (PTS)": 3,
+        "Assists (AST)": 2
+      },
+      "9F0fvwDRWQZ16RIr704W": {
+        "sport": "Basketball"
+      },
+      "w8lkWNlWaSiBCi8cgYxo": {
+        "sport": "Ultimate Frisbee",
+        "Assists (AST)": 0,
+        "Blocks (BLK)": 0,
+        "Points (PTS)": 0
+      },
+      "MFsOe0QpGuiSe5J9875P": {
+        "Hits (H)": 2,
+        "Runs (R)": 1,
+        "At Bats (AB)": 5,
+        "Runs Batted In (RBI)": 0,
+        "sport": "Softball"
+      }
+    },
+    "seasonAverages": {
+      "2025": {
+        "Softball": {
+          "Games Played (GP)": 1,
+          "Runs Batted In (RBI)": "0.0",
+          "At Bats (AB)": "5.0",
+          "Runs (R)": "1.0",
+          "Hits (H)": "2.0"
+        },
+        "Volleyball": {
+          "Losses (L)": "0.0",
+          "Wins (W)": "0.0",
+          "Games Played (GP)": 1,
+          "Serves (SRV)": "4.0"
+        },
+        "Ultimate Frisbee": {
+          "Points (PTS)": "1.5",
+          "Games Played (GP)": 1,
+          "Blocks (BLK)": "0.5",
+          "Assists (AST)": "1.0"
+        },
+        "Basketball": {
+          "Games Played (GP)": 0
+        }
+      }
+    }
+  },
+  {
+    "id": "player_1749148989351",
+    "playerName": "Dylan Chak",
+    "teamID": "REF1",
+    "Age": "15",
+    "Height": "5'9\"",
+    "Stats": {
+      "CB9OqpEPFHctFa4pGrLr": {
+        "Serves (SRV)": 24,
+        "sport": "Volleyball"
+      },
+      "gCUjSs0uNv0MjjJnZ3VZ": {
+        "sport": "Ultimate Frisbee"
+      },
+      "QdyzFqIqn8MWkK20t2Ww": {
+        "sport": "Softball"
+      },
+      "BYrPIKq2pvZbls00lmWS": {
+        "Losses (L)": 0,
+        "Serves (SRV)": 9,
+        "sport": "Volleyball",
+        "Wins (W)": 0
+      },
+      "JnAxbDRHzOfXtY2yaXQo": {
+        "sport": "Volleyball"
+      },
+      "MFsOe0QpGuiSe5J9875P": {
+        "At Bats (AB)": 5,
+        "Runs Batted In (RBI)": 1,
+        "Hits (H)": 1,
+        "Runs (R)": 0,
+        "sport": "Softball"
+      },
+      "w8lkWNlWaSiBCi8cgYxo": {
+        "Blocks (BLK)": 4,
+        "Assists (AST)": 1,
+        "sport": "Ultimate Frisbee",
+        "Points (PTS)": 1
+      },
+      "9F0fvwDRWQZ16RIr704W": {
+        "sport": "Basketball"
+      },
+      "6TbBa7wV302ndRtRXUsI": {
+        "sport": "Ultimate Frisbee"
+      },
+      "WmlNVkBtCiRbvo40TQKG": {
+        "sport": "Basketball"
+      },
+      "16qtkZ1Wpww4wdMd0MBh": {
+        "Runs Batted In (RBI)": 0,
+        "At Bats (AB)": 4,
+        "sport": "Softball",
+        "Hits (H)": 2,
+        "Runs (R)": 1
+      },
+      "3lcBEons6JzyXbUvHAnx": {
+        "sport": "Basketball",
+        "Blocks (BLK)": 0,
+        "Points (PTS)": 2,
+        "Assists (AST)": 0,
+        "Rebounds (REB)": 4,
+        "Steals (STL)": 3
+      }
+    },
+    "seasonAverages": {
+      "2025": {
+        "Softball": {
+          "Games Played (GP)": 2,
+          "Runs (R)": "0.5",
+          "Hits (H)": "1.5",
+          "At Bats (AB)": "4.5",
+          "Runs Batted In (RBI)": "0.5"
+        },
+        "Volleyball": {
+          "Losses (L)": "0.0",
+          "Games Played (GP)": 2,
+          "Serves (SRV)": "16.5",
+          "Wins (W)": "0.0"
+        },
+        "Ultimate Frisbee": {
+          "Blocks (BLK)": "4.0",
+          "Games Played (GP)": 1,
+          "Assists (AST)": "1.0",
+          "Points (PTS)": "1.0"
+        },
+        "Basketball": {
+          "Assists (AST)": "0.0",
+          "Rebounds (REB)": "4.0",
+          "Steals (STL)": "3.0",
+          "Games Played (GP)": 1,
+          "Points (PTS)": "2.0",
+          "Blocks (BLK)": "0.0"
+        }
+      }
+    }
+  },
+  {
+    "id": "player_1749477842273",
+    "playerName": "Sennett Pang",
+    "teamID": "GEN1",
+    "Age": "19",
+    "Height": "5'10\"",
+    "Stats": {
+      "w8lkWNlWaSiBCi8cgYxo": {
+        "Assists (AST)": 1,
+        "Points (PTS)": 2,
+        "sport": "Ultimate Frisbee",
+        "Blocks (BLK)": 2
+      },
+      "9F0fvwDRWQZ16RIr704W": {
+        "sport": "Basketball"
+      },
+      "MFsOe0QpGuiSe5J9875P": {
+        "Hits (H)": 2,
+        "Runs (R)": 2,
+        "Runs Batted In (RBI)": 0,
+        "At Bats (AB)": 5,
+        "sport": "Softball"
+      },
+      "3lcBEons6JzyXbUvHAnx": {
+        "sport": "Basketball"
+      },
+      "6TbBa7wV302ndRtRXUsI": {
+        "Blocks (BLK)": 3,
+        "sport": "Ultimate Frisbee",
+        "Assists (AST)": 3
+      },
+      "16qtkZ1Wpww4wdMd0MBh": {
+        "At Bats (AB)": 5,
+        "Hits (H)": 4,
+        "Runs (R)": 0,
+        "sport": "Softball",
+        "Runs Batted In (RBI)": 1
+      },
+      "WmlNVkBtCiRbvo40TQKG": {
+        "sport": "Basketball"
+      },
+      "CB9OqpEPFHctFa4pGrLr": {
+        "sport": "Volleyball",
+        "Serves (SRV)": 5
+      },
+      "gCUjSs0uNv0MjjJnZ3VZ": {
+        "sport": "Ultimate Frisbee"
+      },
+      "JnAxbDRHzOfXtY2yaXQo": {
+        "sport": "Volleyball"
+      },
+      "QdyzFqIqn8MWkK20t2Ww": {
+        "sport": "Softball"
+      },
+      "BYrPIKq2pvZbls00lmWS": {
+        "Wins (W)": 0,
+        "Losses (L)": 0,
+        "sport": "Volleyball",
+        "Serves (SRV)": 6
+      }
+    },
+    "seasonAverages": {
+      "2025": {
+        "Basketball": {
+          "Games Played (GP)": 0
+        },
+        "Volleyball": {
+          "Games Played (GP)": 2,
+          "Serves (SRV)": "5.5",
+          "Losses (L)": "0.0",
+          "Wins (W)": "0.0"
+        },
+        "Ultimate Frisbee": {
+          "Blocks (BLK)": "2.5",
+          "Games Played (GP)": 2,
+          "Assists (AST)": "2.0",
+          "Points (PTS)": "2.0"
+        },
+        "Softball": {
+          "At Bats (AB)": "5.0",
+          "Hits (H)": "3.0",
+          "Runs (R)": "1.0",
+          "Runs Batted In (RBI)": "0.5",
+          "Games Played (GP)": 2
+        }
+      }
+    }
+  },
+  {
+    "id": "player_1749768584739",
+    "playerName": "Carter Dang",
+    "teamID": "REF1",
+    "Age": "18",
+    "Height": "5'9\"",
+    "Stats": {
+      "JnAxbDRHzOfXtY2yaXQo": {
+        "sport": "Volleyball"
+      },
+      "BYrPIKq2pvZbls00lmWS": {
+        "sport": "Volleyball"
+      },
+      "QdyzFqIqn8MWkK20t2Ww": {
+        "sport": "Softball"
+      },
+      "CB9OqpEPFHctFa4pGrLr": {
+        "sport": "Volleyball"
+      },
+      "gCUjSs0uNv0MjjJnZ3VZ": {
+        "sport": "Ultimate Frisbee"
+      },
+      "3lcBEons6JzyXbUvHAnx": {
+        "Steals (STL)": 6,
+        "sport": "Basketball",
+        "Assists (AST)": 8,
+        "Points (PTS)": 12,
+        "Blocks (BLK)": 5,
+        "Rebounds (REB)": 11
+      },
+      "WmlNVkBtCiRbvo40TQKG": {
+        "Steals (STL)": 7,
+        "sport": "Basketball",
+        "Assists (AST)": 5,
+        "Points (PTS)": 6,
+        "Blocks (BLK)": 0,
+        "Rebounds (REB)": 4
+      },
+      "16qtkZ1Wpww4wdMd0MBh": {
+        "Runs (R)": 2,
+        "Hits (H)": 3,
+        "Runs Batted In (RBI)": 3,
+        "At Bats (AB)": 5,
+        "sport": "Softball"
+      },
+      "6TbBa7wV302ndRtRXUsI": {
+        "sport": "Ultimate Frisbee"
+      },
+      "9F0fvwDRWQZ16RIr704W": {
+        "sport": "Basketball",
+        "Blocks (BLK)": 1,
+        "Rebounds (REB)": 5,
+        "Points (PTS)": 12,
+        "Assists (AST)": 1,
+        "Steals (STL)": 2
+      },
+      "w8lkWNlWaSiBCi8cgYxo": {
+        "sport": "Ultimate Frisbee"
+      },
+      "MFsOe0QpGuiSe5J9875P": {
+        "Runs Batted In (RBI)": 3,
+        "sport": "Softball",
+        "At Bats (AB)": 5,
+        "Hits (H)": 3,
+        "Runs (R)": 2
+      }
+    },
+    "seasonAverages": {
+      "2025": {
+        "Basketball": {
+          "Steals (STL)": "5.0",
+          "Blocks (BLK)": "2.0",
+          "Assists (AST)": "4.7",
+          "Games Played (GP)": 3,
+          "Rebounds (REB)": "6.7",
+          "Points (PTS)": "10.0"
+        },
+        "Softball": {
+          "At Bats (AB)": "5.0",
+          "Games Played (GP)": 2,
+          "Runs Batted In (RBI)": "3.0",
+          "Hits (H)": "3.0",
+          "Runs (R)": "2.0"
+        },
+        "Ultimate Frisbee": {
+          "Games Played (GP)": 0
+        },
+        "Volleyball": {
+          "Games Played (GP)": 0
+        }
+      }
+    }
+  },
+  {
+    "id": "player_1749875345276",
+    "playerName": "Jordan Lam",
+    "teamID": "REF1",
+    "Age": "19",
+    "Height": "5'6",
+    "Stats": {
+      "16qtkZ1Wpww4wdMd0MBh": {
+        "sport": "Softball"
+      },
+      "WmlNVkBtCiRbvo40TQKG": {
+        "sport": "Basketball",
+        "Assists (AST)": 10,
+        "Rebounds (REB)": 9,
+        "Steals (STL)": 5,
+        "Blocks (BLK)": 2,
+        "Points (PTS)": 2
+      },
+      "6TbBa7wV302ndRtRXUsI": {
+        "Assists (AST)": 3,
+        "sport": "Ultimate Frisbee",
+        "Blocks (BLK)": 1
+      },
+      "3lcBEons6JzyXbUvHAnx": {
+        "sport": "Basketball",
+        "Assists (AST)": 6,
+        "Steals (STL)": 4,
+        "Blocks (BLK)": 1,
+        "Rebounds (REB)": 7,
+        "Points (PTS)": 4
+      },
+      "MFsOe0QpGuiSe5J9875P": {
+        "At Bats (AB)": 4,
+        "sport": "Softball",
+        "Runs (R)": 3,
+        "Runs Batted In (RBI)": 1,
+        "Hits (H)": 4
+      },
+      "9F0fvwDRWQZ16RIr704W": {
+        "Points (PTS)": 6,
+        "Assists (AST)": 3,
+        "Blocks (BLK)": 0,
+        "sport": "Basketball",
+        "Steals (STL)": 4,
+        "Rebounds (REB)": 6
+      },
+      "w8lkWNlWaSiBCi8cgYxo": {
+        "Assists (AST)": 3,
+        "sport": "Ultimate Frisbee",
+        "Points (PTS)": 2,
+        "Blocks (BLK)": 4
+      },
+      "BYrPIKq2pvZbls00lmWS": {
+        "Wins (W)": 0,
+        "Serves (SRV)": 12,
+        "sport": "Volleyball",
+        "Losses (L)": 0
+      },
+      "QdyzFqIqn8MWkK20t2Ww": {
+        "sport": "Softball"
+      },
+      "JnAxbDRHzOfXtY2yaXQo": {
+        "sport": "Volleyball"
+      },
+      "CB9OqpEPFHctFa4pGrLr": {
+        "sport": "Volleyball"
+      },
+      "gCUjSs0uNv0MjjJnZ3VZ": {
+        "sport": "Ultimate Frisbee"
+      }
+    },
+    "seasonAverages": {
+      "2025": {
+        "Basketball": {
+          "Blocks (BLK)": "1.0",
+          "Assists (AST)": "6.3",
+          "Points (PTS)": "4.0",
+          "Rebounds (REB)": "7.3",
+          "Games Played (GP)": 3,
+          "Steals (STL)": "4.3"
+        },
+        "Ultimate Frisbee": {
+          "Points (PTS)": "2.0",
+          "Assists (AST)": "3.0",
+          "Games Played (GP)": 2,
+          "Blocks (BLK)": "2.5"
+        },
+        "Softball": {
+          "Runs Batted In (RBI)": "1.0",
+          "Runs (R)": "3.0",
+          "Hits (H)": "4.0",
+          "At Bats (AB)": "4.0",
+          "Games Played (GP)": 1
+        },
+        "Volleyball": {
+          "Games Played (GP)": 1,
+          "Serves (SRV)": "12.0",
+          "Wins (W)": "0.0",
+          "Losses (L)": "0.0"
+        }
+      }
+    }
+  },
+  {
+    "id": "player_1750108806702",
+    "playerName": "Eric Mah",
+    "teamID": "REF1",
+    "Age": "old",
+    "Height": "5'7\"",
+    "Stats": {
+      "gCUjSs0uNv0MjjJnZ3VZ": {
+        "sport": "Ultimate Frisbee"
+      },
+      "CB9OqpEPFHctFa4pGrLr": {
+        "sport": "Volleyball"
+      },
+      "JnAxbDRHzOfXtY2yaXQo": {
+        "sport": "Volleyball"
+      },
+      "QdyzFqIqn8MWkK20t2Ww": {
+        "sport": "Softball"
+      },
+      "BYrPIKq2pvZbls00lmWS": {
+        "sport": "Volleyball"
+      },
+      "w8lkWNlWaSiBCi8cgYxo": {
+        "Points (PTS)": 2,
+        "Assists (AST)": 1,
+        "sport": "Ultimate Frisbee"
+      },
+      "9F0fvwDRWQZ16RIr704W": {
+        "Blocks (BLK)": 0,
+        "Points (PTS)": 4,
+        "sport": "Basketball",
+        "Assists (AST)": 1,
+        "Rebounds (REB)": 6,
+        "Steals (STL)": 0
+      },
+      "MFsOe0QpGuiSe5J9875P": {
+        "sport": "Softball"
+      },
+      "3lcBEons6JzyXbUvHAnx": {
+        "sport": "Basketball"
+      },
+      "6TbBa7wV302ndRtRXUsI": {
+        "Assists (AST)": 0,
+        "Points (PTS)": 0,
+        "sport": "Ultimate Frisbee",
+        "Blocks (BLK)": 1
+      },
+      "16qtkZ1Wpww4wdMd0MBh": {
+        "sport": "Softball"
+      },
+      "WmlNVkBtCiRbvo40TQKG": {
+        "sport": "Basketball"
+      }
+    },
+    "seasonAverages": {
+      "2025": {
+        "Softball": {
+          "Games Played (GP)": 0
+        },
+        "Basketball": {
+          "Blocks (BLK)": "0.0",
+          "Games Played (GP)": 1,
+          "Points (PTS)": "4.0",
+          "Assists (AST)": "1.0",
+          "Rebounds (REB)": "6.0",
+          "Steals (STL)": "0.0"
+        },
+        "Ultimate Frisbee": {
+          "Games Played (GP)": 2,
+          "Points (PTS)": "1.0",
+          "Blocks (BLK)": "1.0",
+          "Assists (AST)": "0.5"
+        },
+        "Volleyball": {
+          "Games Played (GP)": 0
+        }
+      }
+    }
+  },
+  {
+    "id": "player_1751596608555",
+    "playerName": "Ryan Wong",
+    "teamID": "GEN1",
+    "Age": "-",
+    "Height": "-",
+    "Stats": {
+      "CB9OqpEPFHctFa4pGrLr": {
+        "Serves (SRV)": 7,
+        "sport": "Volleyball"
+      },
+      "gCUjSs0uNv0MjjJnZ3VZ": {
+        "sport": "Ultimate Frisbee"
+      },
+      "QdyzFqIqn8MWkK20t2Ww": {
+        "sport": "Softball"
+      },
+      "BYrPIKq2pvZbls00lmWS": {
+        "Serves (SRV)": 11,
+        "sport": "Volleyball",
+        "Losses (L)": 0,
+        "Wins (W)": 0
+      },
+      "JnAxbDRHzOfXtY2yaXQo": {
+        "sport": "Volleyball"
+      },
+      "MFsOe0QpGuiSe5J9875P": {
+        "sport": "Softball"
+      },
+      "w8lkWNlWaSiBCi8cgYxo": {
+        "Assists (AST)": 2,
+        "sport": "Ultimate Frisbee",
+        "Points (PTS)": 0,
+        "Blocks (BLK)": 2
+      },
+      "9F0fvwDRWQZ16RIr704W": {
+        "Points (PTS)": 9,
+        "Assists (AST)": 2,
+        "sport": "Basketball",
+        "Blocks (BLK)": 1,
+        "Steals (STL)": 3,
+        "Rebounds (REB)": 7
+      },
+      "6TbBa7wV302ndRtRXUsI": {
+        "Points (PTS)": 1,
+        "sport": "Ultimate Frisbee",
+        "Assists (AST)": 2,
+        "Blocks (BLK)": 2
+      },
+      "16qtkZ1Wpww4wdMd0MBh": {
+        "sport": "Softball"
+      },
+      "WmlNVkBtCiRbvo40TQKG": {
+        "sport": "Basketball"
+      },
+      "3lcBEons6JzyXbUvHAnx": {
+        "Points (PTS)": 5,
+        "sport": "Basketball",
+        "Rebounds (REB)": 9,
+        "Blocks (BLK)": 0,
+        "Steals (STL)": 4,
+        "Assists (AST)": 1
+      }
+    },
+    "seasonAverages": {
+      "2025": {
+        "Basketball": {
+          "Points (PTS)": "7.0",
+          "Blocks (BLK)": "0.5",
+          "Games Played (GP)": 2,
+          "Steals (STL)": "3.5",
+          "Assists (AST)": "1.5",
+          "Rebounds (REB)": "8.0"
+        },
+        "Softball": {
+          "Games Played (GP)": 0
+        },
+        "Volleyball": {
+          "Losses (L)": "0.0",
+          "Wins (W)": "0.0",
+          "Games Played (GP)": 2,
+          "Serves (SRV)": "9.0"
+        },
+        "Ultimate Frisbee": {
+          "Blocks (BLK)": "2.0",
+          "Assists (AST)": "2.0",
+          "Points (PTS)": "0.5",
+          "Games Played (GP)": 2
+        }
+      }
+    }
+  },
+  {
+    "id": "player_1751596836153",
+    "playerName": "Codey Chang",
+    "teamID": "GEN1",
+    "Age": "-",
+    "Height": "-",
+    "Stats": {
+      "MFsOe0QpGuiSe5J9875P": {
+        "At Bats (AB)": 5,
+        "Hits (H)": 5,
+        "Runs (R)": 4,
+        "sport": "Softball",
+        "Runs Batted In (RBI)": 3
+      },
+      "9F0fvwDRWQZ16RIr704W": {
+        "sport": "Basketball"
+      },
+      "w8lkWNlWaSiBCi8cgYxo": {
+        "sport": "Ultimate Frisbee"
+      },
+      "16qtkZ1Wpww4wdMd0MBh": {
+        "sport": "Softball"
+      },
+      "WmlNVkBtCiRbvo40TQKG": {
+        "sport": "Basketball"
+      },
+      "6TbBa7wV302ndRtRXUsI": {
+        "sport": "Ultimate Frisbee"
+      },
+      "3lcBEons6JzyXbUvHAnx": {
+        "sport": "Basketball"
+      },
+      "gCUjSs0uNv0MjjJnZ3VZ": {
+        "sport": "Ultimate Frisbee"
+      },
+      "CB9OqpEPFHctFa4pGrLr": {
+        "sport": "Volleyball"
+      },
+      "BYrPIKq2pvZbls00lmWS": {
+        "sport": "Volleyball"
+      },
+      "QdyzFqIqn8MWkK20t2Ww": {
+        "sport": "Softball"
+      },
+      "JnAxbDRHzOfXtY2yaXQo": {
+        "sport": "Volleyball"
+      }
+    },
+    "seasonAverages": {
+      "2025": {
+        "Softball": {
+          "Runs (R)": "4.0",
+          "Hits (H)": "5.0",
+          "At Bats (AB)": "5.0",
+          "Runs Batted In (RBI)": "3.0",
+          "Games Played (GP)": 1
+        },
+        "Volleyball": {
+          "Games Played (GP)": 0
+        },
+        "Basketball": {
+          "Games Played (GP)": 0
+        },
+        "Ultimate Frisbee": {
+          "Games Played (GP)": 0
+        }
+      }
+    }
+  },
+  {
+    "id": "player_1751596857056",
+    "playerName": "Kenny Wong",
+    "teamID": "REF1",
+    "Age": "22",
+    "Height": "4'11\"",
+    "Stats": {
+      "JnAxbDRHzOfXtY2yaXQo": {
+        "sport": "Volleyball"
+      },
+      "BYrPIKq2pvZbls00lmWS": {
+        "sport": "Volleyball"
+      },
+      "QdyzFqIqn8MWkK20t2Ww": {
+        "sport": "Softball"
+      },
+      "CB9OqpEPFHctFa4pGrLr": {
+        "sport": "Volleyball",
+        "Serves (SRV)": 3
+      },
+      "gCUjSs0uNv0MjjJnZ3VZ": {
+        "sport": "Ultimate Frisbee"
+      },
+      "3lcBEons6JzyXbUvHAnx": {
+        "sport": "Basketball"
+      },
+      "WmlNVkBtCiRbvo40TQKG": {
+        "sport": "Basketball",
+        "Steals (STL)": 0,
+        "Rebounds (REB)": 13,
+        "Blocks (BLK)": 0,
+        "Points (PTS)": 8,
+        "Assists (AST)": 2
+      },
+      "16qtkZ1Wpww4wdMd0MBh": {
+        "sport": "Softball"
+      },
+      "6TbBa7wV302ndRtRXUsI": {
+        "Blocks (BLK)": 1,
+        "sport": "Ultimate Frisbee",
+        "Points (PTS)": 2,
+        "Assists (AST)": 1
+      },
+      "9F0fvwDRWQZ16RIr704W": {
+        "sport": "Basketball"
+      },
+      "w8lkWNlWaSiBCi8cgYxo": {
+        "Points (PTS)": 2,
+        "Assists (AST)": 1,
+        "sport": "Ultimate Frisbee",
+        "Blocks (BLK)": 2
+      },
+      "MFsOe0QpGuiSe5J9875P": {
+        "Hits (H)": 2,
+        "Runs (R)": 0,
+        "Runs Batted In (RBI)": 0,
+        "sport": "Softball",
+        "At Bats (AB)": 5
+      }
+    },
+    "seasonAverages": {
+      "2025": {
+        "Volleyball": {
+          "Serves (SRV)": "3.0",
+          "Games Played (GP)": 1
+        },
+        "Softball": {
+          "At Bats (AB)": "5.0",
+          "Hits (H)": "2.0",
+          "Runs (R)": "0.0",
+          "Games Played (GP)": 1,
+          "Runs Batted In (RBI)": "0.0"
+        },
+        "Ultimate Frisbee": {
+          "Games Played (GP)": 2,
+          "Blocks (BLK)": "1.5",
+          "Points (PTS)": "2.0",
+          "Assists (AST)": "1.0"
+        },
+        "Basketball": {
+          "Steals (STL)": "0.0",
+          "Points (PTS)": "8.0",
+          "Assists (AST)": "2.0",
+          "Rebounds (REB)": "13.0",
+          "Games Played (GP)": 1,
+          "Blocks (BLK)": "0.0"
+        }
+      }
+    }
+  },
+  {
+    "id": "player_1751596873665",
+    "playerName": "James Wong",
+    "teamID": "GEN1",
+    "Age": "21",
+    "Height": "5'4\"",
+    "Stats": {
+      "MFsOe0QpGuiSe5J9875P": {
+        "Runs (R)": 0,
+        "Hits (H)": 1,
+        "Runs Batted In (RBI)": 0,
+        "sport": "Softball",
+        "At Bats (AB)": 4
+      },
+      "w8lkWNlWaSiBCi8cgYxo": {
+        "sport": "Ultimate Frisbee"
+      },
+      "9F0fvwDRWQZ16RIr704W": {
+        "sport": "Basketball"
+      },
+      "6TbBa7wV302ndRtRXUsI": {
+        "Assists (AST)": 1,
+        "Blocks (BLK)": 4,
+        "sport": "Ultimate Frisbee"
+      },
+      "16qtkZ1Wpww4wdMd0MBh": {
+        "sport": "Softball"
+      },
+      "WmlNVkBtCiRbvo40TQKG": {
+        "Blocks (BLK)": 0,
+        "Points (PTS)": 11,
+        "Rebounds (REB)": 10,
+        "Steals (STL)": 3,
+        "sport": "Basketball",
+        "Assists (AST)": 2
+      },
+      "3lcBEons6JzyXbUvHAnx": {
+        "Steals (STL)": 2,
+        "sport": "Basketball",
+        "Rebounds (REB)": 12,
+        "Assists (AST)": 0,
+        "Blocks (BLK)": 0,
+        "Points (PTS)": 21
+      },
+      "CB9OqpEPFHctFa4pGrLr": {
+        "sport": "Volleyball",
+        "Serves (SRV)": 3
+      },
+      "gCUjSs0uNv0MjjJnZ3VZ": {
+        "sport": "Ultimate Frisbee"
+      },
+      "QdyzFqIqn8MWkK20t2Ww": {
+        "sport": "Softball"
+      },
+      "BYrPIKq2pvZbls00lmWS": {
+        "Wins (W)": 0,
+        "sport": "Volleyball",
+        "Losses (L)": 0,
+        "Serves (SRV)": 6
+      },
+      "JnAxbDRHzOfXtY2yaXQo": {
+        "sport": "Volleyball"
+      }
+    },
+    "seasonAverages": {
+      "2025": {
+        "Volleyball": {
+          "Serves (SRV)": "4.5",
+          "Wins (W)": "0.0",
+          "Losses (L)": "0.0",
+          "Games Played (GP)": 2
+        },
+        "Softball": {
+          "Runs (R)": "0.0",
+          "Hits (H)": "1.0",
+          "Runs Batted In (RBI)": "0.0",
+          "Games Played (GP)": 1,
+          "At Bats (AB)": "4.0"
+        },
+        "Ultimate Frisbee": {
+          "Blocks (BLK)": "4.0",
+          "Assists (AST)": "1.0",
+          "Games Played (GP)": 1
+        },
+        "Basketball": {
+          "Blocks (BLK)": "0.0",
+          "Assists (AST)": "1.0",
+          "Points (PTS)": "16.0",
+          "Games Played (GP)": 2,
+          "Steals (STL)": "2.5",
+          "Rebounds (REB)": "11.0"
+        }
+      }
+    }
+  },
+  {
+    "id": "player_1751596900092",
+    "playerName": "Josh Tan",
+    "teamID": "GEN1",
+    "Age": "-",
+    "Height": "-",
+    "Stats": {
+      "MFsOe0QpGuiSe5J9875P": {
+        "Runs Batted In (RBI)": 0,
+        "Runs (R)": 1,
+        "Hits (H)": 2,
+        "At Bats (AB)": 5,
+        "sport": "Softball"
+      },
+      "9F0fvwDRWQZ16RIr704W": {
+        "Blocks (BLK)": 0,
+        "Rebounds (REB)": 11,
+        "sport": "Basketball",
+        "Points (PTS)": 14,
+        "Assists (AST)": 7,
+        "Steals (STL)": 5
+      },
+      "w8lkWNlWaSiBCi8cgYxo": {
+        "sport": "Ultimate Frisbee"
+      },
+      "WmlNVkBtCiRbvo40TQKG": {
+        "sport": "Basketball"
+      },
+      "16qtkZ1Wpww4wdMd0MBh": {
+        "sport": "Softball"
+      },
+      "6TbBa7wV302ndRtRXUsI": {
+        "sport": "Ultimate Frisbee"
+      },
+      "3lcBEons6JzyXbUvHAnx": {
+        "sport": "Basketball"
+      },
+      "CB9OqpEPFHctFa4pGrLr": {
+        "sport": "Volleyball"
+      },
+      "gCUjSs0uNv0MjjJnZ3VZ": {
+        "sport": "Ultimate Frisbee"
+      },
+      "BYrPIKq2pvZbls00lmWS": {
+        "sport": "Volleyball"
+      },
+      "QdyzFqIqn8MWkK20t2Ww": {
+        "sport": "Softball"
+      },
+      "JnAxbDRHzOfXtY2yaXQo": {
+        "sport": "Volleyball"
+      }
+    },
+    "seasonAverages": {
+      "2025": {
+        "Ultimate Frisbee": {
+          "Games Played (GP)": 0
+        },
+        "Basketball": {
+          "Games Played (GP)": 1,
+          "Steals (STL)": "5.0",
+          "Blocks (BLK)": "0.0",
+          "Points (PTS)": "14.0",
+          "Assists (AST)": "7.0",
+          "Rebounds (REB)": "11.0"
+        },
+        "Softball": {
+          "Runs (R)": "1.0",
+          "Hits (H)": "2.0",
+          "Runs Batted In (RBI)": "0.0",
+          "Games Played (GP)": 1,
+          "At Bats (AB)": "5.0"
+        },
+        "Volleyball": {
+          "Games Played (GP)": 0
+        }
+      }
+    }
+  },
+  {
+    "id": "player_1751596924326",
+    "playerName": "Nicholas Yip",
+    "teamID": "REF1",
+    "Age": "-",
+    "Height": "-",
+    "Stats": {
+      "9F0fvwDRWQZ16RIr704W": {
+        "Blocks (BLK)": 0,
+        "sport": "Basketball",
+        "Rebounds (REB)": 10,
+        "Points (PTS)": 16,
+        "Steals (STL)": 3,
+        "Assists (AST)": 5
+      },
+      "w8lkWNlWaSiBCi8cgYxo": {
+        "sport": "Ultimate Frisbee"
+      },
+      "MFsOe0QpGuiSe5J9875P": {
+        "Runs Batted In (RBI)": 0,
+        "At Bats (AB)": 4,
+        "Hits (H)": 4,
+        "Runs (R)": 3,
+        "sport": "Softball"
+      },
+      "3lcBEons6JzyXbUvHAnx": {
+        "sport": "Basketball"
+      },
+      "16qtkZ1Wpww4wdMd0MBh": {
+        "sport": "Softball"
+      },
+      "WmlNVkBtCiRbvo40TQKG": {
+        "Assists (AST)": 4,
+        "sport": "Basketball",
+        "Steals (STL)": 3,
+        "Blocks (BLK)": 0,
+        "Points (PTS)": 2,
+        "Rebounds (REB)": 19
+      },
+      "6TbBa7wV302ndRtRXUsI": {
+        "sport": "Ultimate Frisbee"
+      },
+      "CB9OqpEPFHctFa4pGrLr": {
+        "sport": "Volleyball"
+      },
+      "gCUjSs0uNv0MjjJnZ3VZ": {
+        "sport": "Ultimate Frisbee"
+      },
+      "JnAxbDRHzOfXtY2yaXQo": {
+        "sport": "Volleyball"
+      },
+      "BYrPIKq2pvZbls00lmWS": {
+        "sport": "Volleyball"
+      },
+      "QdyzFqIqn8MWkK20t2Ww": {
+        "sport": "Softball"
+      }
+    },
+    "seasonAverages": {
+      "2025": {
+        "Ultimate Frisbee": {
+          "Games Played (GP)": 0
+        },
+        "Basketball": {
+          "Assists (AST)": "4.5",
+          "Steals (STL)": "3.0",
+          "Games Played (GP)": 2,
+          "Points (PTS)": "9.0",
+          "Rebounds (REB)": "14.5",
+          "Blocks (BLK)": "0.0"
+        },
+        "Volleyball": {
+          "Games Played (GP)": 0
+        },
+        "Softball": {
+          "At Bats (AB)": "4.0",
+          "Runs Batted In (RBI)": "0.0",
+          "Games Played (GP)": 1,
+          "Runs (R)": "3.0",
+          "Hits (H)": "4.0"
+        }
+      }
+    }
+  }
+]
