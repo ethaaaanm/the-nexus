@@ -28,12 +28,14 @@ const Footer = () => {
                 </div>
                 <h5 className="lil-msg">
                     Building a Christ-centered community through sport.
-                    <br /> © 2025 The Nexus League
+                    <br /> © {new Date().getFullYear()} The Nexus League
+                    <br /> <a className="legacy-link" href="/legacy/">View the original site</a>
                 </h5>
             </div>
             <div className="copyright-section">
                 <div className="divider" />
-                <h5 className="copyright-msg">© 2025 The Nexus League</h5>
+                <h5 className="copyright-msg">© {new Date().getFullYear()} The Nexus League</h5>
+                <a className="legacy-link" href="/legacy/">View the original site</a>
             </div>
         </header>
     );

@@ -1,17 +1,8 @@
-import React, { useEffect, useState } from "react";
-import { db } from "../firebaseConfig";
-import { collection, getDocs } from "firebase/firestore";
-import Refined from "../res/images/team_refined.svg";
-import Genesis from "../res/images/team_genesis.svg";
+import React from "react";
 
 import "../home/home.css";
 
-const teamIcons = {
-  genesis: Genesis,
-  refined: Refined,
-};
-
-const parseRecord = (record) => {
+const parseRecord = (record = "") => {
   const [wins, losses, ties] = record.split("-").map(Number);
   return { wins, losses, ties };
 };
@@ -32,26 +23,7 @@ const findLosingTeam = (teams) => {
   return null; // If records are identical
 };
 
-const CurrentTeams = () => {
-  const [teams, setTeams] = useState([]);
-
-  useEffect(() => {
-    const fetchTeams = async () => {
-      try {
-        const querySnapshot = await getDocs(collection(db, "teams"));
-        const fetchedTeams = querySnapshot.docs.map((doc) => ({
-          id: doc.id,
-          ...doc.data(),
-        }));
-        setTeams(fetchedTeams);
-      } catch (error) {
-        console.error("Error fetching teams:", error);
-      }
-    };
-
-    fetchTeams();
-  }, []);
-
+const CurrentTeams = ({ teams }) => {
   const losingTeamId = findLosingTeam(teams);
 
   return (
@@ -61,11 +33,6 @@ const CurrentTeams = () => {
           key={team.id}
           className={`team-row ${team.id === losingTeamId ? "losing-team" : ""}`}
         >
-          {/* <img
-            src={teamIcons[team.name.toLowerCase()] || "default-icon.png"}
-            alt={`${team.name} logo`}
-            className="team-icon"
-          /> */}
           <div className="team-details">
             <div className="team-info-row">
               <p className="team-name">{team.name}</p>

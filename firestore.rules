@@ -1,0 +1,34 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // The UID of the one shared scorekeeper account
+    // (Firebase console > Authentication > Users). A UID isn't a secret.
+    function isScorekeeper() {
+      return request.auth != null
+        && request.auth.uid == 'VSzxA1KAdVTY0VSOipLjMSCoWc02';
+    }
+
+    match /teams/{id} {
+      allow read: if true;
+      allow write: if isScorekeeper();
+    }
+    match /schedule/{id} {
+      allow read: if true;
+      allow write: if isScorekeeper();
+    }
+    match /announcements/{id} {
+      allow read: if true;
+      allow write: if isScorekeeper();
+    }
+    match /players/{id} {
+      // Change to "if true" only after scripts/remove-passwords.mjs has
+      // deleted the old passwords. Until then, they would be public.
+      allow read: if isScorekeeper();
+      // A password can never be saved on a player again.
+      allow create, update: if isScorekeeper()
+        && !('password' in request.resource.data);
+      allow delete: if isScorekeeper();
+    }
+    // Everything else is blocked.
+  }
+}

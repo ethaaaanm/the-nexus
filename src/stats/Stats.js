@@ -5,6 +5,7 @@ import { db } from "../firebaseConfig";
 
 import TeamDropdown from "./TeamDropdown";
 import GameDropdown from "./GameDropdown";
+import { CURRENT_SEASON, GAMES_PLAYED, STAT_FIELDS, gamesInSeason, hasPlayed, rankScore, shortStat } from "../league/league";
 import UltimateIcon from "../res/images/ic_ultimate.svg";
 import UltimateActive from "../res/images/ic_ultimate_active.svg"
 import UltimateHover from "../res/images/ic_ultimate_hover.svg"
@@ -20,23 +21,14 @@ import VolleyballHover from "../res/images/ic_volleyball_hover.svg"
 
 import "./stats.css";
 
-/***  Remaining Changes:
- * 1. Sorting Players by Stats:
- * - Basketball/Ultimate highest total
- * - Softball: Highest total hits + RBI
- * - Volleyball: Most Serves
- *   ***/
-
 const Stats = () => {
-    const [selectedSchedule, setSelectedSchedule] = useState({ id: "season", name: "2025 Season" });
-    const [selectedYear, setSelectedYear] = useState(2025);
+    const [selectedSchedule, setSelectedSchedule] = useState({ id: "season", name: `${CURRENT_SEASON} Season` });
+    const selectedYear = CURRENT_SEASON;
     const [hoveredSport, setHoveredSport] = useState(null);
     const [players, setPlayers] = useState([]);
     const [teams, setTeams] = useState([]);
     const [schedules, setSchedules] = useState([]);
     const [selectedTeam, setSelectedTeam] = useState("ALL");
-    const [loading, setLoading] = useState(true);
-    const [displayedStats, setDisplayedStats] = useState([]);
     const location = useLocation();
     const [selectedSport, setSelectedSport] = useState(() => {
         return location.state?.selectedSport || "Softball";
@@ -49,31 +41,12 @@ const Stats = () => {
         { id: "Volleyball", defaultIcon: VolleyballIcon, hoverIcon: VolleyballHover, activeIcon: VolleyballActive, alt: "Volleyball Button" },
     ];
 
-    const getStatFields = (sport, isSeason) => {
-        const baseStats = {
-            Basketball: ["Points (PTS)", "Rebounds (REB)", "Assists (AST)", "Blocks (BLK)", "Steals (STL)"],
-            Volleyball: ["Serves (SRV)"],
-            Softball: ["Hits (H)", "Runs (R)", "At Bats (AB)", "Runs Batted In (RBI)"],
-            "Ultimate Frisbee": ["Points (PTS)", "Assists (AST)", "Blocks (BLK)"]
-        };
-
-        const stats = [...baseStats[sport]];
-        if (isSeason) {
-            stats.unshift("Games Played (GP)");
-        }
-
-        return stats;
-    };
+    const getStatFields = (sport, isSeason) =>
+        isSeason ? [GAMES_PLAYED, ...STAT_FIELDS[sport]] : STAT_FIELDS[sport];
 
     useEffect(() => {
         window.scrollTo(0, 0);
     }, []);
-
-    useEffect(() => {
-        fetchPlayers();
-        fetchSchedules();
-        fetchTeams();
-    }, [selectedSport]);
 
     const fetchPlayers = async () => {
         try {
@@ -83,7 +56,6 @@ const Stats = () => {
                 ...doc.data(),
             }));
             setPlayers(playerList);
-            setLoading(false);
 
         } catch (error) {
             console.error("Error fetching players:", error);
@@ -93,22 +65,8 @@ const Stats = () => {
     const fetchSchedules = async () => {
         try {
             const querySnapshot = await getDocs(collection(db, "schedule"));
-            const fetchedSchedule = querySnapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
-
-            fetchedSchedule.sort((a, b) => {
-                const parseDate = (dateString) => {
-                    const [datePart, timePart] = dateString.split(" | ");
-                    const [month, day] = datePart.split("/").map(Number);
-                    const year = a.year;
-                    return new Date(`${year}-${month}-${day} ${timePart}`);
-                };
-
-                return parseDate(a.date) - parseDate(b.date);  // Sort by ascending date
-            });
-
-            setSchedules(fetchedSchedule);
-            setLoading(false);
-
+            const games = querySnapshot.docs.map(doc => ({ ...doc.data(), id: doc.id }));
+            setSchedules(gamesInSeason(games, selectedYear));
         } catch (error) {
             console.error("Error fetching schedule:", error);
         }
@@ -120,9 +78,15 @@ const Stats = () => {
         setTeams(teamList);
     };
 
+    useEffect(() => {
+        fetchPlayers();
+        fetchSchedules();
+        fetchTeams();
+        // eslint-disable-next-line react-hooks/exhaustive-deps -- load once
+    }, []);
+
     const handleTeamChange = (teamID) => {
         setSelectedTeam(teamID === "select" ? "ALL" : teamID);
-        updateDisplayedStats()
     };
 
     const handleGameChange = (game) => {
@@ -132,7 +96,6 @@ const Stats = () => {
             setSelectedSport(game.sport);
         }
 
-        updateDisplayedStats()
     };
 
     useEffect(() => {
@@ -143,10 +106,6 @@ const Stats = () => {
             return prev;
         });
     }, [selectedYear, selectedSport]);
-
-    useEffect(() => {
-        updateDisplayedStats();
-    }, [players, selectedTeam, selectedSchedule, selectedSport, selectedYear]);
 
 
     const getLeagueLeaders = (players, sport) => {
@@ -161,7 +120,7 @@ const Stats = () => {
                             ? player.seasonAverages?.[selectedYear]?.[sport]
                             : player.Stats?.[selectedSchedule?.id];
 
-                        return matchesTeam && stats && stats[stat] !== undefined;
+                        return matchesTeam && stats && stats[stat] != null;
                     })
                     .reduce((best, player) => {
                         const playerStatValue = Number(
@@ -204,54 +163,12 @@ const Stats = () => {
         return stats || {};
     };
 
-    const updateDisplayedStats = () => {
-    const filtered = players.filter(player => {
-        const matchesTeam = !selectedTeam || selectedTeam === "ALL" || player.teamID === selectedTeam;
-        const hasStats = selectedSchedule?.id === "season"
-            ? player.seasonAverages?.[selectedYear]?.[selectedSport]
-            : player.Stats?.[selectedSchedule.id];
-
-        return matchesTeam && hasStats;
-    });
-
-    const updatedStats = filtered.map(player => {
-        const playerStats = selectedSchedule?.id === "season"
-            ? player.seasonAverages?.[selectedYear]?.[selectedSport] || {}
-            : player.Stats?.[selectedSchedule.id] || {};
-        return { ...player, stats: playerStats };
-    });
-
-    const getTotal = (player) => {
-        const stats = player.stats || {};
-        if (selectedSport === "Basketball") {
-            return (
-                Number(stats["Points (PTS)"] || 0) +
-                Number(stats["Rebounds (REB)"] || 0) +
-                Number(stats["Assists (AST)"] || 0) +
-                Number(stats["Blocks (BLK)"] || 0) +
-                Number(stats["Steals (STL)"] || 0)
-            );
-        } else if (selectedSport === "Ultimate Frisbee") {
-            return (
-                Number(stats["Points (PTS)"] || 0) +
-                Number(stats["Assists (AST)"] || 0) +
-                Number(stats["Blocks (BLK)"] || 0)
-            );
-        } else if (selectedSport === "Softball") {
-            return (
-                Number(stats["Hits (H)"] || 0) +
-                Number(stats["Runs Batted In (RBI)"] || 0)
-            );
-        } else if (selectedSport === "Volleyball") {
-            return Number(stats["Serves (SRV)"] || 0);
-        }
-        return 0;
-    };
-
-    updatedStats.sort((a, b) => getTotal(b) - getTotal(a));
-
-    setDisplayedStats(updatedStats);
-};
+    const displayedStats = players
+        .filter(player => selectedTeam === "ALL" || player.teamID === selectedTeam)
+        .filter(player => selectedSchedule.id === "season"
+            ? Object.keys(getPlayerStats(player)).length > 0
+            : hasPlayed(getPlayerStats(player)))
+        .sort((a, b) => rankScore(getPlayerStats(b), selectedSport) - rankScore(getPlayerStats(a), selectedSport));
 
     useEffect(() => {
         if (location.state?.selectedSport) {
@@ -280,12 +197,7 @@ const Stats = () => {
                                     alt={sport.alt}
                                     onClick={() => {
                                         setSelectedSport(sport.id);
-                                        setSelectedSchedule(() => {
-                                            const newSchedule = { id: "season", name: `${selectedYear} Season` };
-                                            handleGameChange(newSchedule);
-                                            updateDisplayedStats()
-                                            return newSchedule;
-                                        });
+                                        setSelectedSchedule({ id: "season", name: `${selectedYear} Season` });
                                     }}
                                     onMouseEnter={() => setHoveredSport(sport.id)}
                                     onMouseLeave={() => setHoveredSport(null)}
@@ -335,11 +247,7 @@ const Stats = () => {
                                         alt={sport.alt}
                                         onClick={() => {
                                             setSelectedSport(sport.id);
-                                            setSelectedSchedule(() => {
-                                                const newSchedule = { id: "season", name: `${selectedYear} Season` };
-                                                handleGameChange(newSchedule);
-                                                return newSchedule;
-                                            });
+                                            setSelectedSchedule({ id: "season", name: `${selectedYear} Season` });
                                         }}
                                         onMouseEnter={() => setHoveredSport(sport.id)}
                                         onMouseLeave={() => setHoveredSport(null)}
@@ -390,12 +298,12 @@ const Stats = () => {
                                                                 const value = stats[key] ?? 0;
                                                                 const numericValue = Number(value) || 0;
                                                                 const displayValue = selectedSchedule.id === "season"
-                                                                    ? stat === "Games Played (GP)"
+                                                                    ? stat === GAMES_PLAYED
                                                                         ? Math.round(numericValue)
                                                                         : numericValue.toFixed(1)
                                                                     : Math.round(numericValue);
 
-                                                                return `${displayValue} ${key.match(/\((.*?)\)/)?.[1] || stat}`;
+                                                                return `${displayValue} ${shortStat(key)}`;
                                                             })
                                                             .join(", ")
                                                         }

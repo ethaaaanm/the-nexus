@@ -18,8 +18,6 @@ const TeamSelector = ({ teams, onTeamChange, defaultTeamId }) => {
     };
 
     useEffect(() => {
-        const defaultTeam = teams.find(team => team.id === defaultTeamId);
-
         const handleOutsideClick = (e) => {
             if (dropdownRef.current && !dropdownRef.current.contains(e.target)) {
                 setIsOpen(false);
@@ -40,7 +38,7 @@ const TeamSelector = ({ teams, onTeamChange, defaultTeamId }) => {
             </button>
             {isOpen && (
                 <ul className="stats-selector-menu">
-                    {defaultTeamId != "SELECT TEAM" ? (
+                    {defaultTeamId !== "SELECT TEAM" ? (
                     <li
                         key="all-teams"
                         className="stats-dropdown-item"

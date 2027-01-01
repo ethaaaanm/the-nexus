@@ -8,8 +8,6 @@ const ContactForm = () => {
     message: "",
   });
 
-  const [status, setStatus] = useState(""); 
-
   const handleChange = (e) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
   };
@@ -22,7 +20,7 @@ const ContactForm = () => {
       <form className="about-connect-form" target="_blank" action="https://formsubmit.co/contact.thenexusleague@gmail.com" method="POST">
       <input type="hidden" name="_blacklist" value="spammy pattern, banned term, phrase"/>
       <input type="hidden" name="_captcha" value="false"/>
-      <input type="hidden" name="_next" value="https://ethaaaanm.github.io/the-nexus/submitted" />
+      <input type="hidden" name="_next" value="https://thenexusleague.ca/submitted" />
       <div className="about-personal-info-row">
         <input
             type="text"
@@ -62,7 +60,6 @@ const ContactForm = () => {
         />
         <button type="submit" className="contact-submit-button">Send</button>
       </form>
-      {status && <p className="status-message">{status}</p>}
     </div>
   );
 };

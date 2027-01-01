@@ -7,6 +7,7 @@ import InputStatsPage from "./stats/InputStats";
 import AboutPage from "./about/About";
 import ErrorPage from "./misc/404"
 import SubmittedPage from "./misc/Submitted";
+import ScorekeeperGate from "./auth/ScorekeeperGate";
 import TopNavBar from "./components/TopNavBar";
 import Footer from "./components/Footer";
 
@@ -19,9 +20,9 @@ function App() {
       <TopNavBar />
       <Routes>
         <Route path="/" element={<Home />} />
-        <Route path="/admin" element={<AdminPage />} />
+        <Route path="/admin" element={<ScorekeeperGate><AdminPage /></ScorekeeperGate>} />
         <Route path="/stats" element={<StatsPage />} />
-        <Route path="/input-stats" element={<InputStatsPage/>}/>
+        <Route path="/input-stats" element={<ScorekeeperGate><InputStatsPage /></ScorekeeperGate>}/>
         <Route path="/about" element={<AboutPage />} />
         <Route path="/submitted" element={<SubmittedPage />} />
         <Route path="*" element={<ErrorPage />} />

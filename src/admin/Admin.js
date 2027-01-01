@@ -4,17 +4,34 @@ import { db } from "../firebaseConfig";
 import "./admin.css";
 import { MdDeleteForever } from "react-icons/md";
 import { FaEdit } from "react-icons/fa";
-import UltimateIcon from "../res/images/ic_ultimate.svg";
-import SoftballIcon from "../res/images/ic_softball.svg";
-import BasketballIcon from "../res/images/ic_basketball.svg";
-import VolleyballIcon from "../res/images/ic_volleyball.svg";
+import { CURRENT_SEASON, MONTHS, parseScores, sortGames } from "../league/league";
+import { sportIcons } from "../league/sportIcons";
+import { logOut } from "../auth/scorekeeper";
 
+const emptyGame = () => ({
+  year: String(CURRENT_SEASON),
+  month: "",
+  sport: "",
+  date: "",
+  video: "",
+  team1: { id: "", scores: [], recordAtTime: "" },
+  team2: { id: "", scores: [], recordAtTime: "" },
+});
 
-const sportIcons = {
-  "Ultimate Frisbee": UltimateIcon,
-  Softball: SoftballIcon,
-  Basketball: BasketballIcon,
-  Volleyball: VolleyballIcon,
+/** Keeps what was typed, so commas can be added and deleted freely. */
+const ScoresInput = ({ id, scores, onChange }) => {
+  const [text, setText] = useState((scores || []).join(", "));
+  return (
+    <input
+      id={id}
+      type="text"
+      value={text}
+      onChange={(e) => {
+        setText(e.target.value);
+        onChange(parseScores(e.target.value));
+      }}
+    />
+  );
 };
 
 const AdminPage = () => {
@@ -82,6 +99,7 @@ const AdminPage = () => {
       window.location.reload();
     } catch (error) {
       console.error("Error adding announcement:", error);
+      alert("The announcement wasn't added. Try again.");
     }
   };
 
@@ -127,15 +145,7 @@ const AdminPage = () => {
   /**** Start of Schedule Functions ****/
   const [schedule, setSchedule] = useState([]);
   const [editingSchedule, setEditingSchedule] = useState(null);
-  const [newSchedule, setNewSchedule] = useState({
-    year: "2025",
-    month: "",
-    sport: "",
-    date: "",
-    video: "",
-    team1: { id: "", scores: [], recordAtTime: "" },
-    team2: { id: "", scores: [], recordAtTime: "" }
-  });
+  const [newSchedule, setNewSchedule] = useState(emptyGame);
 
   useEffect(() => {
     fetchSchedule();
@@ -144,18 +154,7 @@ const AdminPage = () => {
   const fetchSchedule = async () => {
     try {
       const scheduleSnapshot = await getDocs(collection(db, "schedule"));
-      const fetchedSchedule = scheduleSnapshot.docs.map((doc) => ({ id: doc.id, ...doc.data() }));
-
-      const parseScheduleDate = (item) => {
-        const [datePart] = item.date.split(" | "); 
-        const [month, day] = datePart.split("/").map(Number);
-        const year = Number(item.year || "2025");
-        return new Date(year, month - 1, day);
-      };
-
-      fetchedSchedule.sort((a, b) => parseScheduleDate(a) - parseScheduleDate(b));
-
-      setSchedule(fetchedSchedule);
+      setSchedule(sortGames(scheduleSnapshot.docs.map((doc) => ({ ...doc.data(), id: doc.id }))));
     } catch (error) {
       console.error("Error fetching schedule:", error);
     }
@@ -174,42 +173,30 @@ const AdminPage = () => {
       const docRef = await addDoc(collection(db, "schedule"), newSchedule);
       await updateDoc(doc(db, "schedule", docRef.id), { id: docRef.id });
 
-      setNewSchedule({
-        year: "2025",
-        month: "",
-        sport: "",
-        date: "",
-        video: "",
-        team1: { id: "", scores: [], recordAtTime: "" },
-        team2: { id: "", scores: [], recordAtTime: "" },
-      });
+      setNewSchedule(emptyGame());
 
       alert("Schedule added successfully!");
       fetchSchedule();
     } catch (error) {
       console.error("Error adding schedule:", error);
+      alert("The game wasn't added. Try again.");
     }
   };
 
   const handleUpdateSchedule = async () => {
     if (!editingSchedule) return;
 
-    const updatedSchedule = {
-      ...editingSchedule
-    };
+    const isConfirmed = window.confirm("Are you sure you want to update this game?");
+    if (!isConfirmed) return;
 
-    await handleEditSchedule(editingSchedule.id, updatedSchedule);
-    setEditingSchedule(null);
-    setNewSchedule({
-      year: "2025",
-      month: "",
-      sport: "",
-      date: "",
-      video: "",
-      team1: { id: "", scores: [], recordAtTime: "" },
-      team2: { id: "", scores: [], recordAtTime: "" },
-    });
-
+    try {
+      await updateDoc(doc(db, "schedule", editingSchedule.id), editingSchedule);
+    } catch (error) {
+      console.error("Error updating schedule:", error);
+      alert("The game wasn't updated. Try again.");
+      return;
+    }
+    cancelEditing();
     alert("Schedule updated successfully!");
     fetchSchedule();
   };
@@ -217,43 +204,24 @@ const AdminPage = () => {
   const startEditingSchedule = (scheduleItem) => {
     setEditingSchedule(scheduleItem);
 
-    setNewSchedule({
-      year: scheduleItem.year || "2025",
-      month: scheduleItem.month || "",
-      sport: scheduleItem.sport || "",
-      date: scheduleItem.date || "",
-      video: scheduleItem.video || "",
-      team1: scheduleItem.team1 || "",
-      team2: scheduleItem.team2 || ""
-    });
   };
 
   const cancelEditing = () => {
     setEditingSchedule(null);
-    setNewSchedule({
-      year: "2025",
-      month: "",
-      sport: "",
-      date: "",
-      video: "",
-      team1: { id: "", scores: [], recordAtTime: "" },
-      team2: { id: "", scores: [], recordAtTime: "" },
-    });
-  };
-
-  const handleEditSchedule = async (id, updatedItem) => {
-    const isConfirmed = window.confirm("Are you sure you want to update this game?");
-    if (!isConfirmed) return;
-
-    await updateDoc(doc(db, "schedule", id), updatedItem);
-    setSchedule(schedule.map((item) => (item.id === id ? updatedItem : item)));
+    setNewSchedule(emptyGame());
   };
 
   const handleDeleteSchedule = async (id) => {
     const isConfirmed = window.confirm("Are you sure you want to delete this game?");
     if (!isConfirmed) return;
 
-    await deleteDoc(doc(db, "schedule", id));
+    try {
+      await deleteDoc(doc(db, "schedule", id));
+    } catch (error) {
+      console.error("Error deleting game:", error);
+      alert("The game wasn't deleted. Try again.");
+      return;
+    }
     setSchedule(schedule.filter((item) => item.id !== id));
   };
   /**** End of Schedule Functions ****/
@@ -290,6 +258,7 @@ const AdminPage = () => {
     <div className="admin-container">
       <div className="admin">
         <h1 className="admin-title">Admin Panel</h1>
+        <button className="user-auth-login-button" onClick={logOut}>Log Out</button>
         <div className="team-section">
           {/* Team Display Section */}
           <div className="team-display">
@@ -457,6 +426,17 @@ const AdminPage = () => {
                 </select>
               </label>
             </div>
+            <label htmlFor="season">Season:</label>
+            <input
+              id="season"
+              type="number"
+              value={(editingSchedule || newSchedule).year || ""}
+              onChange={(e) =>
+                editingSchedule
+                  ? setEditingSchedule({ ...editingSchedule, year: e.target.value })
+                  : setNewSchedule({ ...newSchedule, year: e.target.value })
+              }
+            />
             <label>Select Month:</label>
             <select
               value={editingSchedule ? editingSchedule.month : newSchedule.month}
@@ -467,7 +447,7 @@ const AdminPage = () => {
               }
             >
               <option value="">Select a Month</option>
-              {["June", "July", "August"].map((month) => (
+              {MONTHS.map((month) => (
                 <option key={month} value={month}>
                   {month}
                 </option>
@@ -508,21 +488,12 @@ const AdminPage = () => {
             {editingSchedule && (
               <>
                 <label>Team 1 Scores (comma separated):</label>
-                <input
-                  type="text"
-                  value={editingSchedule ? (editingSchedule.team1.scores || []).join(", ") : (newSchedule.team1.scores || []).join(", ")}
-                  onChange={(e) => {
-                    const scores = e.target.value.split(",").map((score) => score.trim());
-                    editingSchedule
-                      ? setEditingSchedule({
-                        ...editingSchedule,
-                        team1: { ...editingSchedule.team1, scores },
-                      })
-                      : setNewSchedule({
-                        ...newSchedule,
-                        team1: { ...newSchedule.team1, scores },
-                      });
-                  }}
+                <ScoresInput
+                  key={`scores1-${editingSchedule.id}`}
+                  scores={editingSchedule.team1.scores}
+                  onChange={(scores) =>
+                    setEditingSchedule((prev) => ({ ...prev, team1: { ...prev.team1, scores } }))
+                  }
                 />
 
                 <label>Team 1 Record at Time: (1-0-0)</label>
@@ -561,21 +532,12 @@ const AdminPage = () => {
             {editingSchedule && (
               <>
                 <label>Team 2 Scores (comma separated):</label>
-                <input
-                  type="text"
-                  value={editingSchedule ? (editingSchedule.team2.scores || []).join(", ") : (newSchedule.team2.scores || []).join(", ")}
-                  onChange={(e) => {
-                    const scores = e.target.value.split(",").map((score) => score.trim());
-                    editingSchedule
-                      ? setEditingSchedule({
-                        ...editingSchedule,
-                        team2: { ...editingSchedule.team2, scores },
-                      })
-                      : setNewSchedule({
-                        ...newSchedule,
-                        team2: { ...newSchedule.team2, scores },
-                      });
-                  }}
+                <ScoresInput
+                  key={`scores2-${editingSchedule.id}`}
+                  scores={editingSchedule.team2.scores}
+                  onChange={(scores) =>
+                    setEditingSchedule((prev) => ({ ...prev, team2: { ...prev.team2, scores } }))
+                  }
                 />
 
                 <label>Team 2 Record at Time: (0-1-0)</label>

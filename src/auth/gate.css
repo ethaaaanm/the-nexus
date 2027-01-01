@@ -1,0 +1,9 @@
+.gate { display: flex; justify-content: center; align-items: center; min-height: 60vh; padding: 40px 20px; box-sizing: border-box; background-color: #050505; color: #F2F2F2; font-family: "Proxima Nova", sans-serif; }
+.gate-form { display: flex; flex-direction: column; gap: 12px; width: 100%; max-width: 360px; }
+.gate-form h1 { margin: 0 0 12px; font-family: "Proxima Nova", sans-serif; font-size: 32px; line-height: 40px; letter-spacing: normal; color: #F2F2F2; }
+.gate-form label { font-size: 16px; line-height: 24px; color: #F2F2F2; }
+.gate-form input { padding: 14px 16px; font: inherit; font-size: 16px; color: #F2F2F2; background: #1C1C1C; border: 1px solid #5C5C5C; border-radius: 12px; }
+.gate-form button { padding: 14px 16px; font: inherit; font-size: 16px; font-weight: 700; color: #050505; background: #9ECB3B; border: 0; border-radius: 12px; cursor: pointer; }
+.gate-form button:disabled { opacity: 0.6; cursor: default; }
+.gate-form input:focus-visible, .gate-form button:focus-visible { outline: 2px solid #C7E584; outline-offset: 2px; }
+.gate-error { margin: 0; line-height: 24px; color: #FF8FA3; }

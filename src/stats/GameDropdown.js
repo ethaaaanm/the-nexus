@@ -29,7 +29,7 @@ const GameDropdown = ({ games, onGameChange, defaultGame }) => {
     return (
         <div ref={dropdownRef} className="dropdown-container">
             <button className={`dropdown-button ${isOpen ? "active" : ""}`} onClick={handleToggle}>
-                {selectedGame?.id === "season" ? `${new Date().getFullYear()} Season` : selectedGame?.date}
+                {selectedGame?.id === "season" ? selectedGame.name : selectedGame?.date}
                 <span className={`dropdown-arrow ${isOpen ? "open" : ""}`}>
                     <BiSolidDownArrow className="downarrow-icon" />
                 </span>
@@ -38,7 +38,7 @@ const GameDropdown = ({ games, onGameChange, defaultGame }) => {
                 <ul className="dropdown-menu">
                 {games.map((game) => (
                     <li key={game.id} className="dropdown-item" onClick={() => handleSelect(game)}>
-                        {game.id === "season" ? `${new Date().getFullYear()} Season` : `${game.date} - ${game.sport}`}
+                        {game.id === "season" ? game.name : `${game.date} - ${game.sport}`}
                     </li>
                 ))}
             </ul>

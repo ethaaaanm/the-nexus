@@ -1,0 +1,270 @@
+[
+  {
+    "team2": {
+      "recordAtTime": "1-0-0",
+      "scores": [
+        "10"
+      ],
+      "id": "REF1"
+    },
+    "id": "16qtkZ1Wpww4wdMd0MBh",
+    "date": "06/06 | 6:30 PM",
+    "sport": "Softball",
+    "video": "https://www.youtube.com/watch?v=j1xsZnx7zbo",
+    "team1": {
+      "id": "GEN1",
+      "scores": [
+        "7"
+      ],
+      "recordAtTime": "0-1-0"
+    },
+    "month": "June",
+    "year": "2025"
+  },
+  {
+    "sport": "Basketball",
+    "team1": {
+      "id": "REF1",
+      "recordAtTime": "3-1-0",
+      "scores": [
+        "61"
+      ]
+    },
+    "video": "",
+    "month": "August",
+    "date": "08/08 | 7:00 PM",
+    "team2": {
+      "scores": [
+        "54"
+      ],
+      "recordAtTime": "1-3-0",
+      "id": "GEN1"
+    },
+    "year": "2025",
+    "id": "3lcBEons6JzyXbUvHAnx"
+  },
+  {
+    "year": "2025",
+    "id": "6TbBa7wV302ndRtRXUsI",
+    "month": "June",
+    "sport": "Ultimate Frisbee",
+    "team1": {
+      "scores": [
+        "16"
+      ],
+      "id": "GEN1",
+      "recordAtTime": "2-1-0"
+    },
+    "video": "https://www.youtube.com/watch?v=pG79gY2kItQ",
+    "date": "06/20 | 6:30 PM",
+    "team2": {
+      "id": "REF1",
+      "recordAtTime": "1-2-0",
+      "scores": [
+        "9"
+      ]
+    }
+  },
+  {
+    "team2": {
+      "id": "GEN1",
+      "scores": [
+        "68"
+      ],
+      "recordAtTime": "4-2-0"
+    },
+    "id": "9F0fvwDRWQZ16RIr704W",
+    "date": "07/11 | 7:00 PM",
+    "team1": {
+      "recordAtTime": "2-4-0",
+      "scores": [
+        "78"
+      ],
+      "id": "REF1"
+    },
+    "video": "https://www.youtube.com/watch?v=HQaYG7w9uYE",
+    "sport": "Basketball",
+    "month": "July",
+    "year": "2025"
+  },
+  {
+    "team2": {
+      "scores": [
+        "25",
+        "20",
+        "25",
+        "26"
+      ],
+      "id": "GEN1",
+      "recordAtTime": "3-1-0"
+    },
+    "date": "06/27 | 7:00 PM",
+    "id": "BYrPIKq2pvZbls00lmWS",
+    "month": "June",
+    "year": "2025",
+    "team1": {
+      "scores": [
+        "19",
+        "25",
+        "15",
+        "24"
+      ],
+      "id": "REF1",
+      "recordAtTime": "1-3-0"
+    },
+    "video": "https://www.youtube.com/watch?v=bRt-_JzRwg0",
+    "sport": "Volleyball"
+  },
+  {
+    "month": "July",
+    "sport": "Volleyball",
+    "team1": {
+      "recordAtTime": "2-0-0",
+      "scores": [
+        "25",
+        "20",
+        "25",
+        "25"
+      ],
+      "id": "REF1"
+    },
+    "video": "https://youtu.be/hjNlLtkhjaM",
+    "date": "07/25 | 7:00 PM",
+    "team2": {
+      "id": "GEN1",
+      "recordAtTime": "0-2-0",
+      "scores": [
+        "17",
+        "25",
+        "11",
+        "1"
+      ]
+    },
+    "year": "2025",
+    "id": "CB9OqpEPFHctFa4pGrLr"
+  },
+  {
+    "year": "2025",
+    "month": "August",
+    "sport": "Volleyball",
+    "video": "",
+    "team1": {
+      "id": "REF1",
+      "recordAtTime": "",
+      "scores": []
+    },
+    "id": "JnAxbDRHzOfXtY2yaXQo",
+    "date": "08/22 | 7:00 PM",
+    "team2": {
+      "scores": [],
+      "recordAtTime": "",
+      "id": "GEN1"
+    }
+  },
+  {
+    "year": "2025",
+    "team2": {
+      "recordAtTime": "1-4-0",
+      "id": "REF1",
+      "scores": [
+        "13"
+      ]
+    },
+    "id": "MFsOe0QpGuiSe5J9875P",
+    "sport": "Softball",
+    "video": "https://youtu.be/X29BiXrLl0I",
+    "team1": {
+      "id": "GEN1",
+      "scores": [
+        "19"
+      ],
+      "recordAtTime": "4-1-0"
+    },
+    "date": "07/04 | 6:30 PM",
+    "month": "July"
+  },
+  {
+    "id": "QdyzFqIqn8MWkK20t2Ww",
+    "year": "2025",
+    "team2": {
+      "id": "REF1",
+      "recordAtTime": "2-1-0",
+      "scores": [
+        "10"
+      ]
+    },
+    "sport": "Softball",
+    "video": "",
+    "team1": {
+      "scores": [
+        "12"
+      ],
+      "id": "GEN1",
+      "recordAtTime": "1-2-0"
+    },
+    "date": "08/01 | 6:30 PM",
+    "month": "August"
+  },
+  {
+    "year": "2025",
+    "id": "WmlNVkBtCiRbvo40TQKG",
+    "month": "June",
+    "sport": "Basketball",
+    "video": "https://youtu.be/q9A9E0AK7iM",
+    "team1": {
+      "recordAtTime": "1-1-0",
+      "scores": [
+        "60"
+      ],
+      "id": "REF1"
+    },
+    "date": "06/13 | 7:00 PM",
+    "team2": {
+      "scores": [
+        "73"
+      ],
+      "id": "GEN1",
+      "recordAtTime": "1-1-0"
+    }
+  },
+  {
+    "team1": {
+      "recordAtTime": "",
+      "scores": [],
+      "id": "GEN1"
+    },
+    "video": "",
+    "sport": "Ultimate Frisbee",
+    "year": "2025",
+    "month": "August",
+    "team2": {
+      "scores": [],
+      "recordAtTime": "",
+      "id": "REF1"
+    },
+    "id": "gCUjSs0uNv0MjjJnZ3VZ",
+    "date": "08/15 | 6:30 PM"
+  },
+  {
+    "year": "2025",
+    "team2": {
+      "id": "REF1",
+      "recordAtTime": "1-0-0",
+      "scores": [
+        "12"
+      ]
+    },
+    "id": "w8lkWNlWaSiBCi8cgYxo",
+    "date": "07/18 | 6:30 PM",
+    "month": "July",
+    "sport": "Ultimate Frisbee",
+    "video": "https://www.youtube.com/watch?v=qFEUVg7Nkb4",
+    "team1": {
+      "recordAtTime": "0-1-0",
+      "scores": [
+        "9"
+      ],
+      "id": "GEN1"
+    }
+  }
+]
