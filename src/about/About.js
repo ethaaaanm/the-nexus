@@ -47,6 +47,7 @@ const About = () => (
               <a key={name} href={url} aria-label={`${name}: ${handle}`}><Icon aria-hidden="true" />{handle}</a>
             ))}
           </div>
+          <p className="note">We count visits to this site without using cookies or tracking who you are.</p>
         </div>
         <ContactForm />
       </section>
