@@ -1,5 +1,5 @@
 import React from "react";
-import { gameDay, gamePoints, gameSides, gameTime, hasNoTeams, sideTeams, sportName, winner } from "../league/league";
+import { gameDay, gamePoints, gameSides, gameTime, hasNoTeams, phaseName, sideTeams, sportName, winner } from "../league/league";
 import { sportIcons } from "../league/sportIcons";
 import TeamLogo from "../league/TeamLogo";
 
@@ -19,11 +19,7 @@ const Side = ({ side, teams, logos = true }) => {
 const scorePairs = (mine, theirs) =>
   (mine?.scores ?? []).map((score, index) => `${score}-${theirs?.scores?.[index] ?? "?"}`);
 
-const label = (game) => {
-  if (gamePoints(game) === 0) return `${game.phase || "Practice"}, doesn't count`;
-  if (gamePoints(game) > 1) return `Bonus, ${gamePoints(game)} points`;
-  return game.phase && game.phase !== "Regular season" ? game.phase : "";
-};
+const label = ({ phase }) => (phase === "Regular season" ? "" : phaseName(phase));
 
 const GameRow = ({ game, teams }) => {
   const { sport, video } = game;
@@ -34,6 +30,7 @@ const GameRow = ({ game, teams }) => {
   const scores = scorePairs(main, other);
   const mixed = gamePoints(game) === 0 && hasNoTeams(game);
   const name = sportName(game);
+  // Each part stays on one line, so a long line breaks between them.
   const when = [name, [gameDay(game), result === null && gameTime(game)].filter(Boolean).join(" at "), label(game)];
 
   return (
@@ -49,11 +46,11 @@ const GameRow = ({ game, teams }) => {
             ))}
           </p>
         )}
-        <p className="game-when">{when.filter(Boolean).join(" · ")}</p>
+        <p className="game-when">{when.filter(Boolean).map((part) => part.replace(/ /g, "\u00a0")).join(" · ")}</p>
       </div>
       {video && (
         <a className="watch" href={video} aria-label={`Watch ${name}, ${gameDay(game)}`}>
-          <svg width="12" height="14" viewBox="0 0 12 14" aria-hidden="true"><path d="M0 0L12 7L0 14Z" /></svg>Watch
+          <svg width="12" height="14" viewBox="0 0 12 14" aria-hidden="true"><path d="M0 0L12 7L0 14Z" /></svg><span>Watch</span>
         </a>
       )}
     </div>

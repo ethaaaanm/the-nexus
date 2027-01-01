@@ -2,7 +2,8 @@
 .page.admin { gap: 24px; padding-top: 40px; }
 .admin-top { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
 .page.admin h1 { font-size: clamp(48px, 6vw, 72px); }
-.admin button { width: auto; margin: 0; font-family: var(--body); letter-spacing: normal; text-transform: none; box-shadow: none; }
+.admin button { width: auto; margin: 0; font-family: var(--body); letter-spacing: var(--spaced); text-transform: uppercase; box-shadow: none; }
+.page.admin :is(h2, .admin-bar nav a, legend, .score-boxes span, .result, .check, .stats-grid th) { letter-spacing: var(--spaced); text-transform: uppercase; }
 .admin-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; border-bottom: 1px solid var(--line); }
 .admin-bar nav { display: flex; gap: 28px; overflow-x: auto; }
 .page .admin-bar nav a { padding: 12px 0; border-bottom: 3px solid transparent; color: var(--soft); font-weight: 700; text-decoration: none; white-space: nowrap; }
@@ -30,18 +31,19 @@
 .admin .edit-row-top:hover { background: #151515; border-radius: 0; }
 .admin .edit-row.open .edit-row-top { padding: 10px 16px; border-radius: 16px 16px 0 0; }
 .edit-row-top img { width: 36px; height: 36px; flex: none; }
-.row-when { flex: none; width: 64px; color: var(--soft); }
+.row-when { flex: none; width: 100px; white-space: nowrap; color: var(--soft); }
 .row-main { flex: 1; min-width: 0; }
 .row-main strong { display: block; font-weight: 700; }
 .row-main span { font-size: 16px; color: var(--quiet); }
 .row-side { flex: none; color: var(--soft); text-align: right; font-variant-numeric: tabular-nums; }
+.row-side .pair { white-space: nowrap; }
 .row-team { display: inline-flex; align-items: center; gap: 8px; }
 .chevron { flex: none; width: 10px; height: 10px; margin: -6px 6px 0; border: solid var(--lime); border-width: 0 2px 2px 0; transform: rotate(45deg); }
 .open .chevron { margin-top: 6px; transform: rotate(-135deg); }
 .edit-row-body { padding: 8px 16px 16px; }
 
 .parts { display: inline-flex; gap: 4px; margin-bottom: 20px; padding: 4px; border-radius: 12px; background: var(--surface); }
-.admin .parts button { min-height: 44px; padding: 0 16px; border: none; border-radius: 9px; background: none; color: var(--soft); font-size: 16px; font-weight: 600; cursor: pointer; }
+.admin .parts button { line-height: 1.2; min-height: 44px; padding: 0 16px; border: none; border-radius: 9px; background: none; color: var(--soft); font-size: 16px; font-weight: 600; cursor: pointer; }
 .admin .parts button[aria-pressed="true"] { background: var(--text); color: var(--bg); }
 
 .admin-form { display: flex; flex-direction: column; gap: 20px; padding-top: 4px; }
@@ -55,7 +57,7 @@
 .side { flex: 1 1 320px; min-width: 0; margin: 0; padding: 12px 16px 16px; border: 1px solid var(--line); border-radius: 12px; }
 .side legend { padding: 0 6px; color: var(--soft); }
 .team-choices { display: flex; flex-wrap: wrap; gap: 8px; }
-.admin .team-choices button { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px 0 10px; border: 1px solid var(--control); border-radius: 12px; background: none; color: var(--text); font-size: 16px; font-weight: 600; cursor: pointer; }
+.admin .team-choices button { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 10px 0 8px; letter-spacing: 1.6px; border: 1px solid var(--control); border-radius: 12px; background: none; color: var(--text); font-size: 16px; font-weight: 600; cursor: pointer; }
 .admin .team-choices button:hover { border-color: var(--text); background: none; }
 .admin .team-choices button[aria-pressed="true"] { border-color: var(--lime); background: #26310F; }
 .admin .team-choices .taken { opacity: 0.45; }
@@ -83,7 +85,7 @@
 .team-line { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px 16px; padding: 16px 0; border-bottom: 1px solid var(--line); }
 .team-line:first-child { padding-top: 0; }
 .team-line-logo { width: 32px; height: 44px; display: grid; place-items: center; }
-.team-line .field { flex: 0 1 130px; }
+.team-line .field { flex: 0 1 150px; white-space: nowrap; }
 .team-line .field.grow { flex: 1 1 200px; }
 
 .admin-notice { position: fixed; left: 50%; bottom: 24px; z-index: 50; transform: translateX(-50%); }
@@ -91,15 +93,23 @@
 .page .admin-notice .failed { background: #FF8FA3; }
 
 @media (max-width: 600px) {
-  .admin-bar nav { width: 100%; gap: 20px; }
+  .admin-bar nav { width: 100%; justify-content: space-between; gap: 12px; }
+  .page .admin-bar nav a { font-size: 16px; }
   .admin .edit-row-top { flex-wrap: wrap; gap: 2px 12px; position: relative; padding-right: 32px; }
   .admin .edit-row.open .edit-row-top { padding-right: 40px; }
   .edit-row-top .chevron { position: absolute; right: 4px; top: 50%; }
   .edit-row.open .chevron { right: 14px; }
-  .row-main { flex: 1 1 calc(100% - 130px); }
-  .edit-row-top img ~ .row-side { flex-basis: 100%; padding-left: 120px; text-align: left; }
-  .row-when { width: 60px; }
+  .row-main { flex: 1 1 60%; }
+  /* A game's date and score go under its teams */
+  .admin .edit-row-top:has(.row-when) { display: grid; grid-template-columns: 36px auto 1fr; }
+  .edit-row-top:has(.row-when) .row-main { grid-column: 2 / 4; }
+  .edit-row-top > .row-when { order: 1; grid-column: 2; width: auto; }
+  .row-when ~ .row-side { order: 2; text-align: left; align-self: start; }
+  .edit-row-top > .row-when { align-self: start; }
   .edit-row-body, .new-item { padding-left: 12px; padding-right: 12px; }
+  .team-line .field { flex-basis: 130px; }
+  .form-end button { white-space: nowrap; }
+  .admin .form-end .main-button { padding: 0 16px; }
   .score-boxes input { flex: 1; max-width: 64px; }
   .stats-grid td { width: 48px; padding: 3px 2px; }
   .stats-grid input { width: 44px; }

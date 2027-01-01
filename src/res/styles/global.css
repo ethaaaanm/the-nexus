@@ -104,16 +104,7 @@ button {
   transition: background-color 0.3s ease;
 }
 
+/* Hovering only changes colour, never the lettering or shape. */
 button:hover {
-  font-family: "Proxima Nova";
-  font-weight: 500;
-  text-transform: uppercase;
-  letter-spacing: 3.2px;
-  line-height: 16px;
-  background: #9ECB3B; 
-  border-radius: 20px; 
-  justify-content: center; 
-  align-items: center; 
-  gap: 4px; 
-  display: flex;
+  background: #9ECB3B;
 }

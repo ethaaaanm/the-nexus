@@ -62,8 +62,7 @@ const Stats = () => {
     .filter(({ stats }) => (isSeason ? Object.keys(stats).length > 0 : hasPlayed(stats)))
     .sort((a, b) => rankScore(b.stats, sport) - rankScore(a.stats, sport));
 
-  const openedOnOlder = ready && !picked && Boolean(latestWithStats);
-  const otherYear = openedOnOlder ? undefined : latestWithStats?.year;
+  const otherYear = picked ? latestWithStats?.year : undefined;
   const leaders = STAT_FIELDS[sport].map((stat) => [stat, leaderFor(rows, stat)]).filter(([, leader]) => leader);
 
   const show = (stat, value) => {
@@ -99,9 +98,6 @@ const Stats = () => {
         </label>
       </div>
 
-      {openedOnOlder && (
-        <p className="empty">Player stats weren't kept for {current.year}, so these are from {year}.</p>
-      )}
       {!ready && <p className="empty">Loading stats…</p>}
       {ready && rows.length === 0 && (
         <p className="empty">

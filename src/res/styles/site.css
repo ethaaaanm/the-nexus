@@ -5,7 +5,9 @@
   --lime: #9ECB3B; --link: #B4E05F;
   --body: "Proxima Nova", system-ui, sans-serif;
   --display: "Manuka", Impact, sans-serif;
+  --spaced: 3.2px;
 }
+@media (max-width: 600px) { :root { --spaced: 1.6px; } }
 html { scroll-padding-top: 88px; font-synthesis: none; }
 .wrap { width: 100%; max-width: 1120px; margin: 0 auto; padding-left: 20px; padding-right: 20px; }
 .page { padding-top: clamp(40px, 6vw, 72px); padding-bottom: clamp(56px, 7vw, 88px); display: flex; flex-direction: column; gap: clamp(48px, 7vw, 80px); }
@@ -204,12 +206,18 @@ html { scroll-padding-top: 88px; font-synthesis: none; }
 .site-footer .wrap { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 16px 32px; padding-top: 40px; padding-bottom: 40px; }
 .site-footer img { width: 180px; height: auto; display: block; }
 .site-footer nav { display: flex; flex-wrap: wrap; gap: 0 24px; }
-.site-footer nav a { padding: 10px 0; color: var(--text); }
-.site-footer .social-icon { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; }
+.site-footer nav a { padding: 10px 0; font-size: 16px; color: var(--quiet); }
+.site-footer .social-icon { color: var(--text); display: grid; place-items: center; width: 44px; height: 44px; padding: 0; }
 .social-icon svg { width: 28px; height: 28px; }
 .site-footer nav:first-of-type { gap: 8px; justify-self: end; margin-right: -8px; }
 @media (max-width: 700px) { .site-footer .wrap { grid-template-columns: 1fr; } .site-footer nav:first-of-type { justify-self: start; margin-left: -8px; } }
 .site-footer nav a:hover { color: var(--link); }
 .site-footer p { margin: 0; font-size: 16px; color: var(--quiet); }
+
+/* The league's lettering: names, labels, dates, scores, menus and buttons are spaced capitals. Sentences and typed text stay normal. */
+.page :is(h3, .subheading, .game-main, .game-other, .game-score, .game-when, .watch, .text-button, .standing-line, .standing-more, .news-when, .sport-tab, .leader-list, .player-table, .rules summary, cite, .field, .field select),
+.band a { text-transform: uppercase; letter-spacing: var(--spaced); }
+.page .leader-list .big { letter-spacing: normal; }
+
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
-@media (max-width: 480px) { .page .game-main { font-size: 20px; } .game-row .team .team-logo { width: 18px; height: 18px; margin-right: 4px; } .page .game-other, .page .watch { font-size: 16px; } .player-table :is(th, td) { padding: 12px 4px; font-size: 16px; } .player-table :is(th, td):nth-child(2) { min-width: 96px; } .player-table tbody th { font-size: 18px; } .game-row { gap: 12px; } .page .watch { padding: 0 12px; } .site-header nav a { font-size: 15px; letter-spacing: 2.4px; } }
+@media (max-width: 480px) { .watch span { display: none; } .page .watch { width: 48px; justify-content: center; } .page .game-main { font-size: 20px; } .game-row .team .team-logo { width: 18px; height: 18px; margin-right: 4px; } .page .game-other, .page .watch { font-size: 16px; } .player-table :is(th, td) { padding: 12px 4px; font-size: 16px; } .player-table :is(th, td):nth-child(2) { min-width: 96px; } .player-table tbody th { font-size: 18px; } .page table.player-table { letter-spacing: 0; } .game-row { gap: 12px; } .page .watch { padding: 0 12px; } .site-header nav a { font-size: 15px; letter-spacing: 2.4px; } }

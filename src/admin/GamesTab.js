@@ -14,7 +14,7 @@ const GameSummary = ({ game, teams }) => {
   const result = winner(game);
   const [main, other] = result === 1 ? [...gameSides(game)].reverse() : gameSides(game);
   const verb = result === null ? "vs" : result === "tie" ? "tied" : "beat";
-  const scores = (main?.scores ?? []).map((score, index) => `${score}-${other?.scores?.[index] ?? "?"}`).join(", ");
+  const scores = (main?.scores ?? []).map((score, index) => `${score}-${other?.scores?.[index] ?? "?"}`);
   return (
     <>
       <img src={sportIcons[game.sport]} alt="" />
@@ -23,7 +23,10 @@ const GameSummary = ({ game, teams }) => {
         <strong>{hasNoTeams(game) ? "Mixed teams" : `${names(main)} ${verb} ${names(other)}`}</strong>
         <span>{sportName(game)}</span>
       </span>
-      <span className="row-side">{scores || (result === null && gamePoints(game) > 0 ? "No result" : "No score")}</span>
+      <span className="row-side">
+        {scores.map((pair, index) => <React.Fragment key={index}>{index > 0 && ", "}<span className="pair">{pair}</span></React.Fragment>)}
+        {!scores.length && (result === null && gamePoints(game) > 0 ? "No result" : "No score")}
+      </span>
     </>
   );
 };

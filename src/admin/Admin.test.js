@@ -98,6 +98,7 @@ test("adds a game, and fills in the other side", async () => {
   submit();
   expect(screen.getByRole("alert")).toHaveTextContent("Choose a team for each side.");
   fireEvent.click(side.getByRole("button", { name: "Eikon" }));
+  expect(screen.getByRole("option", { name: "Playoffs" })).toHaveValue("Bonus");
   type("Part of the season", "Bonus");
   type(/^Winner/, "0");
   submit();

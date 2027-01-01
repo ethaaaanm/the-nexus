@@ -5,6 +5,9 @@ export const FALLBACK_SEASON = { year: 2025, teamIds: ["GEN1", "REF1"], current:
 export const MONTHS = ["May", "June", "July", "August"];
 export const PHASES = ["Regular season", "Bonus", "Pre-season", "Pre-shuffle", "Post-shuffle"];
 
+/** Saved games say "Bonus"; everyone sees "Playoffs". */
+export const phaseName = (phase) => (phase === "Bonus" ? "Playoffs" : phase);
+
 export const STAT_FIELDS = {
   Basketball: ["Points (PTS)", "Rebounds (REB)", "Assists (AST)", "Blocks (BLK)", "Steals (STL)"],
   Volleyball: ["Serves (SRV)"],

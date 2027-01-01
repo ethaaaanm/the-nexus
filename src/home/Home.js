@@ -83,7 +83,7 @@ const Home = () => {
               <SeasonPicker seasons={seasons} season={season} onPick={pickSeason} />
             </div>
             {ready && <Standings games={games} season={season} teams={teams} />}
-            <p className="note"><Link to="/stats">See player stats</Link></p>
+            <p className="note"><Link className="text-button" to="/stats">See player stats</Link></p>
           </section>
         </div>
       </div>

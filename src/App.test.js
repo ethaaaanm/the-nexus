@@ -96,8 +96,8 @@ test("stats opens on the latest season that has any", async () => {
   getDocs.mockImplementation(async (name) => (name === "seasons"
     ? { docs: seasons.map(({ id, ...fields }) => ({ id, data: () => fields })) } : normal(name)));
   open("/stats");
-  expect(await screen.findByText("Player stats weren't kept for 2026, so these are from 2025.")).toBeInTheDocument();
-  expect(screen.getByLabelText("Season")).toHaveValue("2025");
+  expect(await screen.findByLabelText("Season")).toHaveValue("2025");
+  expect(screen.queryByText(/weren't kept/)).not.toBeInTheDocument();
   expect(screen.getByText("No stats recorded here yet.")).toBeInTheDocument(); // softball, in the test data
   expect(screen.queryByRole("button", { name: "See 2025 stats" })).not.toBeInTheDocument();
 });
@@ -134,12 +134,11 @@ test("switching to 2026 shows combined teams, points and the attendance bonus", 
   fireEvent.change(await screen.findByLabelText("Season"), { target: { value: "2026" } });
   expect(await findRow("beat Pistis + Kletos")).toBeInTheDocument();
   expect(queryRow("beat Pistis + Kletos")).toHaveTextContent("Praxis + Eikonbeat Pistis + Kletos");
-  expect(queryRow("beat Pistis + Kletos")).toHaveTextContent("Bonus, 2 points");
+  expect(queryRow("beat Pistis + Kletos")).toHaveTextContent(/ · Playoffs$/);
   expect(queryRow("beat Refined")).toBeUndefined();
   const table = [...container.querySelectorAll(".standing")].map((row) => row.textContent);
   expect(table[0]).toContain("1-02 pts");
   expect(table.find((row) => row.includes("Pistis"))).toContain("0-11 pt");
-  expect(screen.getByText(/Pistis earned 1 extra point/)).toBeInTheDocument();
 });
 
 test("shows swapped sports by name, and pre-season games without teams", async () => {
@@ -155,7 +154,7 @@ test("shows swapped sports by name, and pre-season games without teams", async (
   });
   open("/");
   expect(await screen.findByText("Kickball · May 29")).toBeInTheDocument();
-  expect(queryRow("Mixed teams")).toHaveTextContent(/^Mixed teams5-5Softball · May 8 · Pre-season, doesn't count$/);
+  expect(queryRow("Mixed teams")).toHaveTextContent(/^Mixed teams5-5Softball · May 8 · Pre-season$/);
 });
 
 test("works with 2025 alone if there is no seasons list yet", async () => {

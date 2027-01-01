@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { MONTHS, PHASES, STAT_FIELDS, gameDate, hasNoTeams, sideTeams, winner } from "../league/league";
+import { MONTHS, PHASES, STAT_FIELDS, gameDate, hasNoTeams, phaseName, sideTeams, winner } from "../league/league";
 import TeamLogo from "../league/TeamLogo";
 
 const VOLLEYBALL_SETS = 5;
@@ -158,7 +158,7 @@ const GameForm = ({ game, teams, seasons, season, onSave, onDelete, setUnsaved }
       <div className="form-line">
         <label className="field">Part of the season
           <select value={draft.phase ?? PHASES[0]} onChange={({ target: { value } }) => set({ phase: value, points: POINTS_FOR[value] ?? 1 })}>
-            {PHASES.map((phase) => <option key={phase} value={phase}>{phase}</option>)}
+            {PHASES.map((phase) => <option key={phase} value={phase}>{phaseName(phase)}</option>)}
           </select>
         </label>
         <label className="field">Points for a win
