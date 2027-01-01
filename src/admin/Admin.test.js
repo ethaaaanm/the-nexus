@@ -173,9 +173,10 @@ test("finds, edits and adds players", async () => {
   open("players");
   await openRow(/Ana/);
   type("2026 team", "KLE");
+  fireEvent.click(screen.getByLabelText("2026 captain"));
   fireEvent.click(button("Save player"));
   await screen.findByText("Player saved.");
-  expect(updateDoc).toHaveBeenCalledWith("players/Ana", { playerName: "Ana", Age: "20", Height: "6'0", teams: { 2026: "KLE" } });
+  expect(updateDoc).toHaveBeenCalledWith("players/Ana", { playerName: "Ana", Age: "20", Height: "6'0", teams: { 2026: "KLE" }, captain: { 2026: true } });
   type("Search", "be");
   expect(screen.queryByText("Ana")).not.toBeInTheDocument();
   fireEvent.click(button("Add player"));

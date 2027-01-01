@@ -169,7 +169,7 @@ test("works with 2025 alone if there is no seasons list yet", async () => {
 
 describe("players", () => {
   const people = [
-    { id: "p1", playerName: "Zed Mover", teams: { 2025: "GEN1", 2026: "PRA" }, Age: "20", Height: "6'0",
+    { id: "p1", playerName: "Zed Mover", teams: { 2025: "GEN1", 2026: "PRA" }, captain: { 2026: true }, Age: "20", Height: "6'0",
       seasonAverages: { 2025: { Basketball: { [PTS]: "99.0" } } }, Stats: { g1: { sport: "Basketball", [PTS]: 12 } } },
     { id: "p2", playerName: "Amy Early", teamID: "REF1", Age: "-", Height: "-", Stats: { g1: { sport: "Basketball", [PTS]: null } } },
   ];
@@ -185,7 +185,7 @@ describe("players", () => {
     const sections = () => [...container.querySelectorAll(".rosters section")].map((section) => section.textContent);
     expect(sections()).toEqual(["Genesis1st1-0Zed Mover", "Refined2nd0-1Amy Early"]);
     fireEvent.change(screen.getByLabelText("Season"), { target: { value: "2026" } });
-    expect(sections()[0]).toBe("Praxis1st1-0Zed Mover");
+    expect(sections()[0]).toBe("Praxis1st1-0Zed Mover (C)");
     expect(sections()).toContain("Kletos4th0-1No players yet.");
     expect(window.location.search).toBe("?season=2026");
   });
@@ -202,7 +202,7 @@ describe("players", () => {
     const { container } = open("/players/p1");
     expect(await screen.findByRole("heading", { level: 1, name: "Zed Mover" })).toBeInTheDocument();
     expect(container.querySelector(".profile-facts")).toHaveTextContent("Praxis20 yrs6'0");
-    expect([...container.querySelectorAll(".season-row")].map((row) => row.textContent)).toEqual(["2026PraxisChampions1-0", "2025GenesisChampions1-0"]);
+    expect([...container.querySelectorAll(".season-row")].map((row) => row.textContent)).toEqual(["2026Praxis (C)Champions1-0", "2025GenesisChampions1-0"]);
     expect(screen.getByRole("heading", { name: "2025 averages" })).toBeInTheDocument();
     expect(container.querySelector(".averages")).toHaveTextContent("Points12.0"); // not the out-of-date 99.0
     expect(screen.getByRole("row", { name: /^Jun 13 12/ })).toBeInTheDocument();

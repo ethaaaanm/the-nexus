@@ -1,6 +1,6 @@
 import fs from "fs";
 import path from "path";
-import { attendanceWinners, formatPlace, placedStandings, gameDate, gameDay, gameTime, gamesInSeason, gamePoints, hasPlayed, parseStat, playerTeam, playerTeams, rankScore, recordsAfterGames, seasonAverages, shortStat, seasonFinished, sideTeams, sortGames, standings, upcomingGames, winner } from "./league";
+import { attendanceWinners, formatPlace, placedStandings, gameDate, gameDay, gameTime, gamesInSeason, gamePoints, hasPlayed, isCaptain, parseStat, playerTeam, playerTeams, rankScore, recordsAfterGames, seasonAverages, shortStat, seasonFinished, sideTeams, sortGames, standings, upcomingGames, winner } from "./league";
 
 const game = (sport, a, b) => ({ sport, team1: { scores: a }, team2: { scores: b } });
 
@@ -175,4 +175,10 @@ describe("places", () => {
   test("reads as 1st, 2nd, 3rd, 4th", () => {
     expect([1, 2, 3, 4].map(formatPlace)).toEqual(["1st", "2nd", "3rd", "4th"]);
   });
+});
+
+test("captains only count in a season they had a team", () => {
+  const player = { teams: { 2025: "GEN1", 2026: "" }, captain: { 2025: true, 2026: true } };
+  expect([2025, 2026, 2027].map((year) => isCaptain(player, year))).toEqual([true, false, false]);
+  expect(isCaptain({ teamID: "GEN1" }, 2025)).toBe(false);
 });

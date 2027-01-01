@@ -157,6 +157,9 @@ export const playerTeams = ({ teams, teamID }) => teams ?? (teamID ? { 2025: tea
 /** Players can change teams between seasons, or miss one. */
 export const playerTeam = (player, year) => playerTeams(player)[year];
 
+/** Captains are saved by season: { 2026: true }. Only counts if they had a team that year. */
+export const isCaptain = (player, year) => Boolean(player.captain?.[year] && playerTeam(player, year));
+
 const isNumber = (value) => typeof value === "number" && !Number.isNaN(value);
 
 /** A blank stat means "didn't play". A 0 means "played but didn't score". */

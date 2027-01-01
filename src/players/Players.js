@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
+import CaptainMark from "../league/CaptainMark";
 import SeasonPicker from "../league/SeasonPicker";
 import TeamLogo, { teamColor } from "../league/TeamLogo";
 import { formatPlace, gamesInSeason, placedStandings, playerTeam } from "../league/league";
@@ -23,7 +24,7 @@ const TeamRosters = ({ players, teams, games, season }) => (
           </div>
           {roster.length === 0 && <p className="empty">No players yet.</p>}
           {roster.map((player) => (
-            <Link key={player.id} className="roster-player" to={`/players/${player.id}`}>{player.playerName}<Arrow /></Link>
+            <Link key={player.id} className="roster-player" to={`/players/${player.id}`}><span>{player.playerName}<CaptainMark player={player} year={season.year} /></span><Arrow /></Link>
           ))}
         </section>
       );

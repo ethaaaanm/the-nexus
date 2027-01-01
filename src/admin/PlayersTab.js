@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { deleteDoc, doc, setDoc, updateDoc } from "firebase/firestore";
 import { db } from "../firebaseConfig";
 import { playerTeam, playerTeams } from "../league/league";
+import CaptainMark from "../league/CaptainMark";
 import TeamLogo from "../league/TeamLogo";
 import EditRow, { useOpenRow } from "./EditRow";
 
@@ -11,6 +12,7 @@ const PlayerForm = ({ player, seasons, season, teams, defaultTeam, onSave, onDel
   const [draft, setDraft] = useState({
     playerName: player?.playerName ?? "", Age: player?.Age ?? "", Height: player?.Height ?? "",
     teams: player ? playerTeams(player) : { [season.year]: defaultTeam },
+    captain: player?.captain ?? {},
   });
   const [problem, setProblem] = useState("");
   const [busy, setBusy] = useState(false);
@@ -34,12 +36,20 @@ const PlayerForm = ({ player, seasons, season, teams, defaultTeam, onSave, onDel
       </div>
       <div className="form-line">
         {seasons.map(({ year, teamIds }) => (
-          <label key={year} className="field">{year} team
-            <select value={draft.teams[year] ?? ""} onChange={(event) => set({ teams: { ...draft.teams, [year]: event.target.value } })}>
-              <option value="">Didn't play</option>
-              {teams.filter(({ id }) => teamIds?.includes(id)).map(({ id, name }) => <option key={id} value={id}>{name}</option>)}
-            </select>
-          </label>
+          <div key={year} className="season-team-choice">
+            <label className="field">{year} team
+              <select value={draft.teams[year] ?? ""} onChange={(event) => set({ teams: { ...draft.teams, [year]: event.target.value } })}>
+                <option value="">Didn't play</option>
+                {teams.filter(({ id }) => teamIds?.includes(id)).map(({ id, name }) => <option key={id} value={id}>{name}</option>)}
+              </select>
+            </label>
+            {draft.teams[year] && (
+              <label className="check">
+                <input type="checkbox" checked={Boolean(draft.captain[year])} onChange={(event) => set({ captain: { ...draft.captain, [year]: event.target.checked } })} />
+                {year} captain
+              </label>
+            )}
+          </div>
         ))}
       </div>
       {problem && <p className="problem" role="alert">{problem}</p>}
@@ -98,7 +108,7 @@ const PlayersTab = ({ players, teams, seasons, season, save, setUnsaved, canLeav
           return (
             <EditRow
               key={player.id} open={openId === player.id} onToggle={() => toggle(player.id)}
-              summary={<><span className="row-main"><strong>{player.playerName}</strong></span><span className="row-side row-team">{team ? <><TeamLogo id={team.id} size={22} />{team.name}</> : `Not in ${season.year}`}</span></>}
+              summary={<><span className="row-main"><strong>{player.playerName}<CaptainMark player={player} year={season.year} /></strong></span><span className="row-side row-team">{team ? <><TeamLogo id={team.id} size={22} />{team.name}</> : `Not in ${season.year}`}</span></>}
             >
               <PlayerForm {...form} player={player} onSave={(fields) => savePlayer(player, fields)} onDelete={() => deletePlayer(player)} />
             </EditRow>

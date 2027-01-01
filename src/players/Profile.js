@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
+import CaptainMark from "../league/CaptainMark";
 import SeasonPicker from "../league/SeasonPicker";
 import TeamLogo, { teamColor } from "../league/TeamLogo";
 import { SPORTS, STAT_FIELDS, formatPlace, gameDay, gamesInSeason, hasPlayed, placedStandings, playerTeam, seasonAverages, seasonFinished, shortStat } from "../league/league";
@@ -10,7 +11,7 @@ import { useSeasons } from "../league/useSeasons";
 const hasText = (value) => value && value !== "-";
 const fullStat = (stat) => stat.replace(/ \(.*/, "");
 
-const SeasonRow = ({ year, team, games, season }) => {
+const SeasonRow = ({ player, year, team, games, season }) => {
   const seasonGames = gamesInSeason(games, year);
   const { place, shortRecord } = placedStandings(seasonGames, season).find(({ id }) => id === team.id) ?? {};
   const champions = place === 1 && seasonFinished(seasonGames);
@@ -18,7 +19,7 @@ const SeasonRow = ({ year, team, games, season }) => {
     <Link className="season-row" to={`/players?season=${year}`}>
       <span className="season-year">{year}</span>
       <TeamLogo id={team.id} size={44} />
-      <span className="season-team">{team.name}</span>
+      <span className="season-team">{team.name}<CaptainMark player={player} year={year} /></span>
       {place && <span className="finish"><b className={champions ? "champions" : undefined}>{champions ? "Champions" : formatPlace(place)}</b>{shortRecord}</span>}
     </Link>
   );
@@ -143,7 +144,7 @@ const Profile = () => {
         {history.length > 0 && (
           <section>
             <div className="section-top"><h2 className="heading">Teams</h2></div>
-            {history.map((entry) => <SeasonRow key={entry.year} {...entry} games={games} />)}
+            {history.map((entry) => <SeasonRow key={entry.year} {...entry} player={player} games={games} />)}
           </section>
         )}
         <PlayerStats key={player.id} player={player} games={games} />
