@@ -1,139 +1,185 @@
 import React, { useState } from "react";
-import { MONTHS, PHASES, STAT_FIELDS, gameDate, hasNoTeams, parseScores, sideTeams } from "../league/league";
+import { MONTHS, PHASES, STAT_FIELDS, gameDate, hasNoTeams, sideTeams, winner } from "../league/league";
+import TeamLogo from "../league/TeamLogo";
 
-const emptyGame = (year) => ({
-  year: String(year),
-  sport: "",
-  date: "",
-  video: "",
-  phase: PHASES[0],
-  points: 1,
-  team1: { ids: [], scores: [] },
-  team2: { ids: [], scores: [] },
-});
+const VOLLEYBALL_SETS = 5;
+const POINTS_FOR = { Bonus: 2, "Pre-season": 0, "Pre-shuffle": 0 };
+const emptyGame = { sport: "", phase: PHASES[0], points: 1, video: "", team1: { ids: [], scores: [] }, team2: { ids: [], scores: [] } };
 
-/** One side of a game: a team, and optionally a second team playing with it. */
-const SideFields = ({ name, side, teams, onChange }) => {
-  const ids = sideTeams(side);
-  // Kept as typed, so commas can be added and deleted freely.
-  const [scores, setScores] = useState((side.scores ?? []).join(", "));
-  const pick = (index, id) => {
-    const next = [...ids];
-    next[index] = id;
-    onChange({ ids: next.filter(Boolean), scores: side.scores ?? [] });
+const two = (number) => String(number).padStart(2, "0");
+
+/** "06/13 | 7:00 PM" in 2026 -> { day: "2026-06-13", time: "19:00" }, for the date and time boxes. */
+export const splitDate = (game) => {
+  const date = gameDate(game);
+  if (Number.isNaN(date.getTime())) return { day: "", time: "" };
+  return {
+    day: `${date.getFullYear()}-${two(date.getMonth() + 1)}-${two(date.getDate())}`,
+    time: /[ap]m/i.test(game.date) ? `${two(date.getHours())}:${two(date.getMinutes())}` : "",
   };
-  return (
-    <>
-      {[0, 1].map((index) => (
-        <React.Fragment key={index}>
-          <label htmlFor={`${name}-${index}`}>{index ? `${name} partner (optional):` : `${name}:`}</label>
-          <select id={`${name}-${index}`} value={ids[index] ?? ""} onChange={(e) => pick(index, e.target.value)}>
-            <option value="">{index ? "No partner" : "Select a team"}</option>
-            {teams.map((team) => <option key={team.id} value={team.id}>{team.name}</option>)}
-          </select>
-        </React.Fragment>
-      ))}
-      <label htmlFor={`${name}-scores`}>{name} score (for volleyball, each set: 25, 20, 15):</label>
-      <input
-        id={`${name}-scores`}
-        type="text"
-        value={scores}
-        onChange={(e) => {
-          setScores(e.target.value);
-          onChange({ ids, scores: parseScores(e.target.value) });
-        }}
-      />
-    </>
-  );
 };
 
-const readWinner = (value) => {
-  if (value === "") return null;
-  return value === "tie" ? "tie" : Number(value);
+/** The reverse, as games are stored. */
+export const joinDate = (day, time) => {
+  const [, month, date] = day.split("-");
+  const [hours, minutes] = time.split(":");
+  const clock = time ? ` | ${Number(hours) % 12 || 12}:${minutes} ${Number(hours) < 12 ? "AM" : "PM"}` : "";
+  return `${month}/${date}${clock}`;
 };
 
-const problemWith = ({ sport, date, year, points, team1, team2 }) => {
-  const teams = [...sideTeams(team1), ...sideTeams(team2)];
-  const mixed = points === 0 && hasNoTeams({ team1, team2 });
+const trimEnd = (scores) => scores.slice(0, scores.reduce((last, score, index) => (score.trim() ? index + 1 : last), 0));
+
+const problemWith = (game, hasSeason) => {
+  const { sport, year, points, team1, team2 } = game;
+  const day = gameDate(game);
   if (!sport) return "Choose a sport.";
+  if (Number.isNaN(day.getTime())) return "Choose a date.";
+  if (!MONTHS.includes(game.month)) return "Games run from May to August.";
+  if (!hasSeason) return `There isn't a ${year} season yet. Add it in Seasons first.`;
+  const mixed = points === 0 && hasNoTeams(game);
   if (!mixed && (!sideTeams(team1).length || !sideTeams(team2).length)) {
     return "Choose a team for each side. Only games worth 0 points can have no teams.";
   }
-  if (new Set(teams).size !== teams.length) return "The same team is listed twice.";
-  const day = gameDate({ date, year });
-  if (Number.isNaN(day.getTime())) return "Enter the date like 05/02 | 7:00 PM.";
-  if (!MONTHS.includes(day.toLocaleString("en-US", { month: "long" }))) return "Games run from May to August.";
-  if ((team1.scores ?? []).length !== (team2.scores ?? []).length) return "Both sides need the same number of scores.";
-  if ([...(team1.scores ?? []), ...(team2.scores ?? [])].some((score) => !/^\d+$/.test(score))) return "Scores can only be numbers.";
+  if (team1.scores.length !== team2.scores.length || [...team1.scores, ...team2.scores].some((score) => !score.trim())) {
+    return "Both sides need a score.";
+  }
+  if ([...team1.scores, ...team2.scores].some((score) => !/^\d+$/.test(score.trim()))) return "Scores can only be numbers.";
   return null;
 };
 
-const GameForm = ({ game, teams, seasons, season, onSave, onCancel }) => {
-  const [draft, setDraft] = useState(game ?? emptyGame(season.year));
-  const set = (changes) => setDraft((previous) => ({ ...previous, ...changes }));
-  const teamIds = seasons.find(({ year }) => year === Number(draft.year))?.teamIds ?? [];
-  const seasonTeams = teams.filter(({ id }) => teamIds.includes(id));
+const Side = ({ name, side, taken, teams, boxes, onTeams, onScore }) => (
+  <fieldset className="side">
+    <legend>{name}</legend>
+    <div className="team-choices">
+      {teams.map((team) => (
+        <button key={team.id} type="button" aria-pressed={sideTeams(side).includes(team.id)} className={taken.includes(team.id) ? "taken" : ""} onClick={() => onTeams(team.id)}>
+          <TeamLogo id={team.id} size={22} />{team.name}
+        </button>
+      ))}
+    </div>
+    <div className="score-boxes">
+      <span>{boxes > 1 ? "Sets" : "Score"}</span>
+      {Array.from({ length: boxes }, (_, index) => (
+        <input
+          key={index} type="text" inputMode="numeric" maxLength={3}
+          aria-label={boxes > 1 ? `${name}, set ${index + 1}` : `${name} score`}
+          value={side.scores?.[index] ?? ""} onChange={(event) => onScore(index, event.target.value)}
+        />
+      ))}
+    </div>
+  </fieldset>
+);
 
-  const handleSubmit = (event) => {
-    event.preventDefault();
-    const problem = problemWith(draft);
-    if (problem) return alert(problem);
-    return onSave({ ...draft, month: gameDate(draft).toLocaleString("en-US", { month: "long" }) });
+/** Adds a game, or edits one. The season comes from the date. */
+const GameForm = ({ game, teams, seasons, season, onSave, onDelete, setUnsaved }) => {
+  const [draft, setDraft] = useState(game ?? emptyGame);
+  const [when, setWhen] = useState(game ? splitDate(game) : { day: "", time: "19:00" });
+  const [problem, setProblem] = useState("");
+  const [busy, setBusy] = useState(false);
+  const set = (changes) => { setUnsaved(true); setDraft((previous) => ({ ...previous, ...changes })); };
+  const setDate = (changes) => { setUnsaved(true); setWhen((previous) => ({ ...previous, ...changes })); };
+
+  const year = when.day ? Number(when.day.slice(0, 4)) : season.year;
+  const inSeason = seasons.find((item) => item.year === year);
+  const seasonTeams = teams.filter(({ id }) => (inSeason ?? season).teamIds?.includes(id));
+  const sides = [draft.team1, draft.team2];
+  const boxes = Math.max(draft.sport === "Volleyball" ? VOLLEYBALL_SETS : 1, ...sides.map((side) => side?.scores?.length ?? 0));
+  const hasScores = sides.some((side) => side?.scores?.some((score) => String(score).trim()));
+
+  const toggleTeam = (index, id) => {
+    const chosen = sideTeams(sides[index]);
+    const mine = chosen.includes(id) ? chosen.filter((other) => other !== id) : [...chosen, id];
+    let theirs = sideTeams(sides[1 - index]).filter((other) => other !== id);
+    // Once half the teams are on one side, the rest must be on the other.
+    if (!theirs.length && mine.length * 2 === seasonTeams.length) theirs = seasonTeams.map((team) => team.id).filter((other) => !mine.includes(other));
+    const next = [];
+    next[index] = { ids: mine, scores: sides[index]?.scores ?? [] };
+    next[1 - index] = { ids: theirs, scores: sides[1 - index]?.scores ?? [] };
+    set({ team1: next[0], team2: next[1] });
+  };
+  const setScore = (index, box, value) => {
+    const scores = Array.from({ length: Math.max(box + 1, sides[index]?.scores?.length ?? 0) }, (_, i) => String(sides[index]?.scores?.[i] ?? ""));
+    scores[box] = value;
+    set({ [index ? "team2" : "team1"]: { ...sides[index], scores } });
   };
 
+  const handleSubmit = async (event) => {
+    event.preventDefault();
+    const tidy = (side) => ({ ...side, scores: trimEnd((side?.scores ?? []).map(String)).map((score) => score.trim()) });
+    const ready = { ...draft, year: String(year), date: when.day ? joinDate(when.day, when.time) : "", team1: tidy(draft.team1), team2: tidy(draft.team2) };
+    ready.month = when.day ? gameDate(ready).toLocaleString("en-US", { month: "long" }) : "";
+    // Scores decide the winner, so a typed one would only go out of date.
+    if (ready.team1.scores.length) ready.winner = null;
+    const found = problemWith(ready, inSeason);
+    setProblem(found ?? "");
+    if (found) return;
+    setBusy(true);
+    await onSave(ready);
+    setBusy(false);
+  };
+
+  const sideName = (index) => sideTeams(sides[index]).map((id) => teams.find((team) => team.id === id)?.name).join(" + ") || `Side ${index + 1}`;
+  const result = hasScores ? winner({ ...draft, winner: null }) : null;
+
   return (
-    <form className="add-schedule" onSubmit={handleSubmit}>
-      <h2 className="schedule-update-title">{game ? "Edit Game" : "Add Game"}</h2>
-
-      <label htmlFor="game-season">Season:</label>
-      <select id="game-season" value={draft.year} onChange={(e) => set({ year: e.target.value })}>
-        {seasons.map(({ year }) => <option key={year} value={year}>{year}</option>)}
-      </select>
-
-      <label htmlFor="game-sport">Sport:</label>
-      <select id="game-sport" value={draft.sport} onChange={(e) => set({ sport: e.target.value })}>
-        <option value="">Select a sport</option>
-        {Object.keys(STAT_FIELDS).map((sport) => <option key={sport} value={sport}>{sport}</option>)}
-      </select>
-
-      <label htmlFor="game-shown-as">Shown as, if it was something different (optional):</label>
-      <input id="game-shown-as" type="text" placeholder="Kickball" value={draft.shownAs ?? ""} onChange={(e) => set({ shownAs: e.target.value })} />
-
-      <label htmlFor="game-date">Date and time:</label>
-      <input id="game-date" type="text" placeholder="05/02 | 7:00 PM" value={draft.date} onChange={(e) => set({ date: e.target.value })} />
-
-      <label htmlFor="game-phase">Part of the season:</label>
-      <select id="game-phase" value={draft.phase ?? PHASES[0]} onChange={(e) => set({ phase: e.target.value })}>
-        {PHASES.map((phase) => <option key={phase} value={phase}>{phase}</option>)}
-      </select>
-
-      <label htmlFor="game-points">Points for a win:</label>
-      <select id="game-points" value={draft.points ?? 1} onChange={(e) => set({ points: Number(e.target.value) })}>
-        <option value={1}>1</option>
-        <option value={2}>2 (bonus game)</option>
-        <option value={0}>0 (doesn't count)</option>
-      </select>
-
-      <SideFields name="Side 1" side={draft.team1} teams={seasonTeams} onChange={(team1) => set({ team1 })} />
-      <SideFields name="Side 2" side={draft.team2} teams={seasonTeams} onChange={(team2) => set({ team2 })} />
-
-      <label htmlFor="game-winner">Winner, if you don't have the scores:</label>
-      <select
-        id="game-winner"
-        value={draft.winner ?? ""}
-        onChange={(e) => set({ winner: readWinner(e.target.value) })}
-      >
-        <option value="">Use the scores</option>
-        <option value={0}>Side 1</option>
-        <option value={1}>Side 2</option>
-        <option value="tie">Tie</option>
-      </select>
-
-      <label htmlFor="game-video">YouTube link:</label>
-      <input id="game-video" type="url" placeholder="https://youtu.be/..." value={draft.video ?? ""} onChange={(e) => set({ video: e.target.value })} />
-
-      <button type="submit">{game ? "Update Game" : "Add Game"}</button>
-      {game && <button type="button" onClick={onCancel}>Cancel</button>}
+    <form className="admin-form" onSubmit={handleSubmit} noValidate>
+      <div className="form-line">
+        <label className="field">Sport
+          <select value={draft.sport} onChange={(event) => set({ sport: event.target.value })}>
+            <option value="">Choose a sport</option>
+            {Object.keys(STAT_FIELDS).map((name) => <option key={name} value={name}>{name}</option>)}
+          </select>
+        </label>
+        <label className="field">Date<input type="date" value={when.day} onChange={(event) => setDate({ day: event.target.value })} /></label>
+        <label className="field">Time<input type="time" value={when.time} onChange={(event) => setDate({ time: event.target.value })} /></label>
+      </div>
+      <div className="sides">
+        {[0, 1].map((index) => (
+          <Side
+            key={index} name={`Side ${index + 1}`} side={sides[index] ?? {}} taken={sideTeams(sides[1 - index])} teams={seasonTeams} boxes={boxes}
+            onTeams={(id) => toggleTeam(index, id)} onScore={(box, value) => setScore(index, box, value)}
+          />
+        ))}
+      </div>
+      {hasScores ? (
+        <p className="result">{result === null ? "Fill in both scores to see who won." : result === "tie" ? "It's a tie." : `Winner: ${sideName(result)}`}</p>
+      ) : (
+        <label className="field short">Winner, if you don't have the score
+          <select
+            value={draft.winner ?? ""}
+            onChange={({ target: { value } }) => set({ winner: value === "" ? null : value === "tie" ? "tie" : Number(value) })}
+          >
+            <option value="">Not played yet</option>
+            <option value={0}>{sideName(0)}</option>
+            <option value={1}>{sideName(1)}</option>
+            <option value="tie">Tie</option>
+          </select>
+        </label>
+      )}
+      <div className="form-line">
+        <label className="field">Part of the season
+          <select value={draft.phase ?? PHASES[0]} onChange={({ target: { value } }) => set({ phase: value, points: POINTS_FOR[value] ?? 1 })}>
+            {PHASES.map((phase) => <option key={phase} value={phase}>{phase}</option>)}
+          </select>
+        </label>
+        <label className="field">Points for a win
+          <select value={draft.points ?? 1} onChange={(event) => set({ points: Number(event.target.value) })}>
+            <option value={1}>1</option>
+            <option value={2}>2</option>
+            <option value={0}>0 (doesn't count)</option>
+          </select>
+        </label>
+        <label className="field">Played instead (optional)
+          <input type="text" placeholder="Kickball" value={draft.shownAs ?? ""} onChange={(event) => set({ shownAs: event.target.value })} />
+        </label>
+      </div>
+      <label className="field">YouTube link (optional)
+        <input type="url" placeholder="https://youtu.be/..." value={draft.video ?? ""} onChange={(event) => set({ video: event.target.value })} />
+      </label>
+      {problem && <p className="problem" role="alert">{problem}</p>}
+      <div className="form-end">
+        <button type="submit" className="main-button" disabled={busy}>{busy ? "Saving" : game ? "Save game" : "Add game"}</button>
+        {game && <button type="button" className="delete-button" onClick={onDelete}>Delete game</button>}
+      </div>
     </form>
   );
 };

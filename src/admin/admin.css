@@ -1,548 +1,109 @@
-/* Admin Page Layout */
-.admin-container {
-    display: flex;
-    width: stretch;
-    justify-content: center;
-    background-color: #050505;
-    padding-bottom: 60px;
-    box-sizing: border-box;
-    overflow: hidden;
+/* The scorekeeper pages. They build on res/styles/site.css. */
+.page.admin { gap: 24px; padding-top: 40px; }
+.admin-top { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.page.admin h1 { font-size: clamp(48px, 6vw, 72px); }
+.admin button { width: auto; margin: 0; font-family: var(--body); letter-spacing: normal; text-transform: none; box-shadow: none; }
+.admin-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; border-bottom: 1px solid var(--line); }
+.admin-bar nav { display: flex; gap: 28px; overflow-x: auto; }
+.page .admin-bar nav a { padding: 12px 0; border-bottom: 3px solid transparent; color: var(--soft); font-weight: 700; text-decoration: none; white-space: nowrap; }
+.page .admin-bar nav a:hover { color: var(--text); }
+.page .admin-bar nav a[aria-current="page"] { border-color: var(--lime); color: var(--text); }
+.admin-bar .season-picker { padding-bottom: 8px; }
+
+.list-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
+.list-tools .main-button { margin-left: auto; }
+.admin .main-button { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 24px; border: none; border-radius: 12px; background: var(--lime); color: var(--bg); font-size: 18px; font-weight: 700; cursor: pointer; }
+.admin .main-button:hover { background: var(--text); color: var(--bg); }
+.admin .main-button:disabled { background: #333; color: var(--quiet); cursor: default; }
+.admin .delete-button { min-height: 48px; padding: 0 4px; border: none; background: none; color: #FF8FA3; font-size: 16px; font-weight: 600; text-decoration: underline; cursor: pointer; }
+.admin .delete-button:hover { background: none; color: var(--text); }
+
+.group, .new-item { margin-top: 32px; }
+.page.admin :is(.group, .new-item) h2 { padding-bottom: 12px; border-bottom: 2px solid var(--text); font-size: 20px; font-weight: 700; line-height: 1.3; color: var(--text); }
+.group h2 span { margin-left: 6px; font-weight: 400; color: var(--quiet); }
+.new-item { padding: 20px; border-radius: 16px; background: #111; }
+
+/* A row opens where it is, and its form sits right under it */
+.edit-row { border-bottom: 1px solid var(--line); scroll-margin: 88px 0 24px; }
+.edit-row.open { margin: 12px 0; border: 1px solid var(--control); border-radius: 16px; background: #111; }
+.admin .edit-row-top { display: flex; align-items: center; justify-content: flex-start; gap: 16px; width: 100%; min-height: 64px; padding: 10px 4px; border: none; border-radius: 0; background: none; color: var(--text); font-size: 18px; font-weight: 400; line-height: 1.35; text-align: left; cursor: pointer; }
+.admin .edit-row-top:hover { background: #151515; border-radius: 0; }
+.admin .edit-row.open .edit-row-top { padding: 10px 16px; border-radius: 16px 16px 0 0; }
+.edit-row-top img { width: 36px; height: 36px; flex: none; }
+.row-when { flex: none; width: 64px; color: var(--soft); }
+.row-main { flex: 1; min-width: 0; }
+.row-main strong { display: block; font-weight: 700; }
+.row-main span { font-size: 16px; color: var(--quiet); }
+.row-side { flex: none; color: var(--soft); text-align: right; font-variant-numeric: tabular-nums; }
+.row-team { display: inline-flex; align-items: center; gap: 8px; }
+.chevron { flex: none; width: 10px; height: 10px; margin: -6px 6px 0; border: solid var(--lime); border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.open .chevron { margin-top: 6px; transform: rotate(-135deg); }
+.edit-row-body { padding: 8px 16px 16px; }
+
+.parts { display: inline-flex; gap: 4px; margin-bottom: 20px; padding: 4px; border-radius: 12px; background: var(--surface); }
+.admin .parts button { min-height: 44px; padding: 0 16px; border: none; border-radius: 9px; background: none; color: var(--soft); font-size: 16px; font-weight: 600; cursor: pointer; }
+.admin .parts button[aria-pressed="true"] { background: var(--text); color: var(--bg); }
+
+.admin-form { display: flex; flex-direction: column; gap: 20px; padding-top: 4px; }
+.new-item .admin-form, .group > .admin-form { padding-top: 20px; }
+.form-line { display: flex; flex-wrap: wrap; gap: 16px; }
+.form-line .field { flex: 1 1 180px; }
+.form-line .field.grow { flex: 3 1 260px; }
+.admin .field input::-webkit-calendar-picker-indicator { filter: invert(1); }
+.field.short { max-width: 340px; }
+.sides { display: flex; flex-wrap: wrap; gap: 16px; }
+.side { flex: 1 1 320px; min-width: 0; margin: 0; padding: 12px 16px 16px; border: 1px solid var(--line); border-radius: 12px; }
+.side legend { padding: 0 6px; color: var(--soft); }
+.team-choices { display: flex; flex-wrap: wrap; gap: 8px; }
+.admin .team-choices button { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px 0 10px; border: 1px solid var(--control); border-radius: 12px; background: none; color: var(--text); font-size: 16px; font-weight: 600; cursor: pointer; }
+.admin .team-choices button:hover { border-color: var(--text); background: none; }
+.admin .team-choices button[aria-pressed="true"] { border-color: var(--lime); background: #26310F; }
+.admin .team-choices .taken { opacity: 0.45; }
+.score-boxes { display: flex; align-items: center; gap: 8px; margin-top: 12px; }
+.score-boxes span { min-width: 48px; color: var(--soft); }
+.score-boxes input, .stats-grid input { width: 64px; min-width: 0; height: 52px; padding: 0 4px; border: 1px solid var(--control); border-radius: 10px; background: var(--surface); color: var(--text); font: 700 22px/1 var(--body); text-align: center; }
+.page .result { font-weight: 700; color: var(--link); }
+.page .hint { color: var(--quiet); font-size: 16px; }
+.page .problem { color: #FF8FA3; }
+.form-end { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.check { display: flex; align-items: center; gap: 12px; min-height: 44px; }
+.check input { width: 22px; height: 22px; accent-color: var(--lime); }
+
+.stats-grid { width: 100%; border-collapse: collapse; }
+.stats-grid thead th { padding: 0 4px 8px; color: var(--soft); font-weight: 600; }
+.stats-grid abbr { text-decoration: none; }
+.stats-grid th:first-child { text-align: left; }
+.stats-grid td { width: 76px; padding: 4px; text-align: center; }
+.stats-grid tbody th[scope="row"] { padding-right: 8px; font-weight: 600; line-height: 1.25; }
+.stats-grid .grid-team th { padding: 16px 0 6px; color: var(--soft); font-weight: 700; }
+.grid-team svg, .grid-team img { margin-right: 8px; vertical-align: -0.2em; }
+.stats-grid input { height: 44px; font-size: 18px; }
+
+.team-lines { display: flex; flex-direction: column; }
+.team-line { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px 16px; padding: 16px 0; border-bottom: 1px solid var(--line); }
+.team-line:first-child { padding-top: 0; }
+.team-line-logo { width: 32px; height: 44px; display: grid; place-items: center; }
+.team-line .field { flex: 0 1 130px; }
+.team-line .field.grow { flex: 1 1 200px; }
+
+.admin-notice { position: fixed; left: 50%; bottom: 24px; z-index: 50; transform: translateX(-50%); }
+.page .admin-notice p { padding: 14px 24px; border-radius: 12px; background: var(--lime); color: var(--bg); font-weight: 700; }
+.page .admin-notice .failed { background: #FF8FA3; }
+
+@media (max-width: 600px) {
+  .admin-bar nav { width: 100%; gap: 20px; }
+  .admin .edit-row-top { flex-wrap: wrap; gap: 2px 12px; position: relative; padding-right: 32px; }
+  .admin .edit-row.open .edit-row-top { padding-right: 40px; }
+  .edit-row-top .chevron { position: absolute; right: 4px; top: 50%; }
+  .edit-row.open .chevron { right: 14px; }
+  .row-main { flex: 1 1 calc(100% - 130px); }
+  .edit-row-top img ~ .row-side { flex-basis: 100%; padding-left: 120px; text-align: left; }
+  .row-when { width: 60px; }
+  .edit-row-body, .new-item { padding-left: 12px; padding-right: 12px; }
+  .score-boxes input { flex: 1; max-width: 64px; }
+  .stats-grid td { width: 48px; padding: 3px 2px; }
+  .stats-grid input { width: 44px; }
+  .list-tools .main-button { margin-left: 0; }
+  .list-tools .field.inline { flex: 1 1 100%; }
+  .list-tools .field.inline :is(select, input) { flex: 1; }
 }
-
-.admin {
-  display: flex;
-  flex-direction: column;
-    gap: 20px;
-    width: 100%;
-    max-width: 1500px;
-    padding: 8px 80px 40px;
-    background-color: #050505;
-    color: #F2F2F2;
-}
-
-.admin-title {
-    font-family: "Proxima Nova";
-    font-size: 64px;
-    font-style: normal;
-    font-weight: 700;
-    line-height: 64px;
-    letter-spacing: 6.4px;
-    color: #F2F2F2;
-}
-
-.team-section {
-  display: flex;
-  flex-direction: row;
-  gap: 20px;
-  box-sizing: border-box;
-}
-
-.team-display, 
-.edit-team-form {
-  display: flex;
-  flex-direction: column;
-  flex: 1;
-  gap: 20px;
-  background-color: #0E0E0E;
-  border-radius: 20px;
-  padding: 20px;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
-  max-height: fit-content;
-}
-
-.edit-team-title {
-  color: #F2F2F2;
-  font-family: "Proxima Nova";
-  font-size: 32px;
-  font-weight: 600;
-  font-style: normal;
-  text-transform: uppercase;
-  line-height: 24px;
-  letter-spacing: 4px;
-  text-align: center;
-}
-
-.team-item {
-  background-color: #1C1C1C;
-  padding: 0px 20px 20px 20px;
-  margin-bottom: 20px;
-  border-radius: 16px;
-  border: 1px solid #333;
-  display: flex;
-  flex-direction: column;
-}
-
-.team-item h4 {
-  font-family: "Proxima Nova";
-  font-size: 24px;
-  font-style: normal;
-  font-weight: 600;
-  line-height: 24px;
-  letter-spacing: 0px;
-  color: #F2F2F2;
-  margin: 0px;
-  margin-bottom: 20px;
-  text-transform: capitalize;
-}
-
-.edit-team-row {
-  display: flex;
-  gap: 20px;
-}
-
-.edit-team-form h2 {
-  color: #F2F2F2;
-  font-family: "Proxima Nova";
-  font-size: 32px;
-  font-weight: 600;
-  font-style: normal;
-  text-transform: uppercase;
-  line-height: 24px;
-  letter-spacing: 4px;
-  text-align: center;
-}
-
-.edit-team-form-column {
-  display: flex;
-  flex-direction: column;
-}
-
-.edit-team-form-column label {
- margin-bottom: 10px; 
-}
-
-.edit-team-form-column input,
-.edit-team-form-column textarea {
-  background-color: #1C1C1C;
-  color: #F2F2F2;
-  font-family: "Proxima Nova";
-  font-size: 16px;
-  font-weight: 300;
-  border: 1px solid #333;
-  border-radius: 12px;
-  padding: 15px;
-  resize: vertical; 
-  outline: none;
-  transition: border-color 0.3s ease;
-  margin-bottom: 20px;
-  width: stretch;
-}
-
-.edit-team-form-column textarea {
-  min-height: 50px;
-  height: 100px;
-}
-
-.edit-team-form-column input:focus,
-.edit-team-form-column textarea:focus {
-  border-color: #9ECB3B;
-} 
-
-.announcements-section {
-    display: flex;
-    gap: 20px;
-}
-  
-.current-announcements {
-    color: #F2F2F2;
-    font-family: "Proxima Nova";
-    font-size: 32px;
-    font-weight: 600;
-    font-style: normal;
-    text-transform: uppercase;
-    line-height: 24px;
-    letter-spacing: 4px;
-    text-align: center;
-    padding-bottom: 20px; 
-}
-
-  .announcement-item {
-    background-color: #1C1C1C;
-    padding: 0px 20px 20px 20px;
-    margin-bottom: 20px;
-    border-radius: 16px;
-    border: 1px solid #333;
-    display: flex;
-    flex-direction: column;
-}
-  
-  .announcement-item h3 {
-    font-family: "Proxima Nova";
-    font-size: 24px;
-    font-style: normal;
-    font-weight: 600;
-    line-height: 24px;
-    letter-spacing: 0px;
-    color: #F2F2F2;
-    margin-bottom: 0px;
-    text-transform: capitalize;
-  }
-  
-  .announcement-item p {
-    font-size: 16px;
-    font-family: "Proxima Nova";
-    font-style: normal;
-    font-weight: 300;
-    line-height: 18px;
-    color: #F2F2F2;
-  }
-  
-  .admin-news-date {
-    color: #F2F2F2;
-    font-size: 16px;
-    font-family: "Proxima Nova";
-    font-style: normal;
-    font-weight: 300;
-    line-height: 16px;
-    margin-top: 8px;
-    margin-bottom: 8px;
-  }
-
-  .admin-actions {
-    display: flex;
-    gap: 15px;
-    justify-content: flex-start;
-    margin-top: 20px;
-  }
-  
-  .admin-edit-button {
-    padding: 15px 30px;
-    font-family: "Proxima Nova";
-    font-size: 20px;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 3.2px;
-    border: none;
-    border-radius: 20px;
-    cursor: pointer;
-    transition: background-color 0.3s ease;
-  }
-
-  .admin-delete-button {
-    padding: 15px 30px;
-    font-family: "Proxima Nova";
-    font-size: 20px;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 3.2px;
-    border: none;
-    border-radius: 20px;
-    cursor: pointer;
-    transition: background-color 0.3s ease;
-  }
-  
-  .admin-edit-button:hover {
-    background-color: #161616;
-  }
-
-  .admin-edit-button:active {
-    background-color: #9ECB3B;
-    color: #050505;
-  }
-
-  .admin-delete-button:hover {
-    background-color: #161616;
-  }
-  
-  .admin-delete-button:active {
-    background-color: #EE375F;
-  }
-  
-.announcements-section {
-  display: flex;
-  gap: 20px; 
-}
-
-.announcements-list {
-  flex: 1.5; 
-  background-color: #0E0E0E;
-  border-radius: 20px;
-  padding: 10px 20px 20px 20px;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
-  max-height: fit-content;
-}
-
-.announcement-update-container {
-    flex: 1.5;
-    background-color: #0E0E0E; 
-    border-radius: 20px; 
-    padding: 20px; 
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5); 
-    display: flex;
-    flex-direction: column;
-    gap: 10px; 
-}
-  
-  .announcement-update-title {
-    color: #F2F2F2;
-    font-family: "Proxima Nova";
-    font-size: 32px;
-    font-weight: 600;
-    font-style: normal;
-    text-transform: uppercase;
-    line-height: 24px;
-    letter-spacing: 4px;
-    text-align: center;
-  }
-  
-  .announcement-update-container input,
-  .announcement-update-container textarea {
-    background-color: #1C1C1C;
-    color: #F2F2F2;
-    font-family: "Proxima Nova";
-    font-size: 16px;
-    font-weight: 300;
-    border: 1px solid #333;
-    border-radius: 12px;
-    padding: 15px;
-    resize: vertical; 
-    outline: none;
-    transition: border-color 0.3s ease;
-    margin-bottom: 20px;
-    width: stretch;
-  }
-
-  .announcement-update-container textarea {
-    min-height: 50px;
-    height: 100px;
-  }
-  
-  .announcement-update-container input:focus,
-  .announcement-update-container textarea:focus {
-    border-color: #9ECB3B;
-  }
-  
-  .announcement-update-container button {
-    padding: 20px 30px;
-    font-family: "Proxima Nova";
-    font-size: 20px;
-    text-transform: uppercase;
-    letter-spacing: 3.2px;
-    border: none;
-    border-radius: 20px;
-    cursor: pointer;
-    transition: background-color 0.3s ease;
-    margin-top: 20px;
-  }
-  
-  .announcement-update-container button:hover {
-    background-color: #161616;
-  }
-  
-  .announcement-update-container button:active {
-    background-color: #9ECB3B;
-    color: #050505;
-  }
-
-.admin-schedule-section {
-  display: flex;
-  gap: 20px;
-  margin-top: 40px;
-}
-
-.admin-schedule-list {
-  flex: 1.5; 
-  background-color: #0E0E0E;
-  border-radius: 20px;
-  padding: 20px; 
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
-  max-height: fit-content;
-  gap: 20px;
-}
-
-.admin-current-schedule {
-  color: #F2F2F2;
-  font-family: "Proxima Nova";
-  font-size: 32px;
-  font-weight: 600;
-  text-transform: uppercase;
-  line-height: 24px;
-  letter-spacing: 4px;
-  text-align: center;
-  padding-bottom: 20px;
-}
-
-.admin-schedule-item {
-  background-color: #1C1C1C;
-  padding: 0px 20px 20px 20px;
-  margin-bottom: 20px;
-  border-radius: 16px;
-  border: 1px solid #333;
-  display: flex;
-  flex-direction: column;
-}
-
-.admin-schedule-item .row-top {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.admin-schedule-item .sport-title-wrapper {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-}
-
-.admin-schedule-item .sport-icon {
-  width: 32px;
-  height: 32px;
-  display: block;
-}
-
-.admin-schedule-item .sport-title {
-  color: #F2F2F2;
-  font-family: "Proxima Nova";
-  font-size: 20px;
-  font-weight: 600;
-  font-style: normal;
-  text-transform: uppercase;
-  line-height: 32px;
-  letter-spacing: 4px;
-  align-items: center;
-  margin: 0;
-}
-
-.admin-schedule-date {
-  color: #F2F2F2;
-  font-family: "Proxima Nova";
-  font-size: 20px;
-  font-weight: 600;
-  text-transform: uppercase;
-  display: flex; 
-  align-items: center;
-  justify-content: flex-end;
-  padding: 8px 16px;
-  border-radius: 16px;
-  background-color: #333;
-  min-width: 120px; 
-  text-align: center;
-}
-
-.admin-schedule-item h3 {
-  font-size: 24px;
-  font-family: "Proxima Nova";
-  font-weight: 600;
-  color: #F2F2F2;
-  margin-bottom: 5px;
-  text-transform: capitalize;
-}
-
-.admin-schedule-item p {
-  font-size: 16px;
-  font-family: "Proxima Nova";
-  font-weight: 300;
-  color: #F2F2F2;
-}
-
-.admin-schedule-item a {
-  color: #9ECB3B;
-  text-decoration: none;
-  font-weight: 600;
-  transition: color 0.3s ease;
-}
-
-.admin-schedule-item a:hover {
-  color: #7AB32E;
-}
-
-.admin-schedule-item ul {
-  list-style: none;
-  padding: 0;
-  margin-top: 10px;
-}
-
-.admin-schedule-item li {
-  font-size: 16px;
-  font-family: "Proxima Nova";
-  font-weight: 300;
-  color: #F2F2F2;
-  margin-bottom: 5px;
-}
-
-/* Add Schedule Section */
-.schedule-update-title {
-  color: #F2F2F2;
-  font-family: "Proxima Nova";
-  font-size: 32px;
-  font-weight: 600;
-  font-style: normal;
-  text-transform: uppercase;
-  line-height: 24px;
-  letter-spacing: 4px;
-  text-align: center;
-}
-
-.add-schedule {
-  flex: 1.5;
-  background-color: #0E0E0E;
-  border-radius: 20px;
-  padding: 20px;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.add-schedule label {
-  color: #F2F2F2;
-  font-size: 16px;
-  font-family: "Proxima Nova";
-  font-weight: 400;
-  margin-bottom: 5px;
-}
-
-.add-schedule select,
-.add-schedule input {
-  background-color: #1C1C1C;
-  color: #F2F2F2;
-  font-family: "Proxima Nova";
-  font-size: 16px;
-  font-weight: 300;
-  border: 1px solid #333;
-  border-radius: 12px;
-  padding: 15px;
-  outline: none;
-  transition: border-color 0.3s ease;
-  margin-bottom: 10px;
-  width: stretch;
-}
-
-.add-schedule select:focus,
-.add-schedule input:focus {
-  border-color: #9ECB3B;
-}
-
-.add-schedule button {
-  padding: 20px 30px;
-    font-family: "Proxima Nova";
-    font-size: 20px;
-    text-transform: uppercase;
-    letter-spacing: 3.2px;
-    border: none;
-    border-radius: 20px;
-    cursor: pointer;
-    transition: background-color 0.3s ease;
-    margin-top: 20px;
-}
-
-.add-schedule button:hover {
-  background-color: #161616;
-}
-
-.add-schedule button:active {
-  background-color: #9ECB3B;
-  color: #050505;
-}
-
-.meeting-time::-webkit-calendar-picker-indicator {
-  filter: invert(1);
-}
-
-
-.season-section { margin-bottom: 20px; }
-.season-section p, .season-section .season-check { font-family: "Proxima Nova", sans-serif; font-size: 16px; line-height: 24px; color: #F2F2F2; }
-.season-section .season-team { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 44px; }
-.season-section .season-check { display: flex; align-items: center; gap: 8px; }
-.season-section .season-check input { width: 20px; height: 20px; margin: 0; }
-.season-section .season-team input[type="number"] { width: 100px; margin: 0; }

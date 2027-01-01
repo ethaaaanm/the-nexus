@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { collection, getDocs } from "firebase/firestore";
 import { db } from "../firebaseConfig";
 import { FALLBACK_SEASON } from "./league";
@@ -8,25 +8,21 @@ export const useSeasons = () => {
   const [seasons, setSeasons] = useState([]);
   const [picked, setPicked] = useState(null);
 
-  useEffect(() => {
-    let active = true;
-    const load = async () => {
-      let list = [];
-      try {
-        const snapshot = await getDocs(collection(db, "seasons"));
-        list = snapshot.docs.map((doc) => ({ ...doc.data(), year: Number(doc.id) }));
-      } catch (error) {
-        console.error("Error fetching seasons:", error);
-      }
-      if (active) setSeasons((list.length ? list : [FALLBACK_SEASON]).sort((a, b) => b.year - a.year));
-    };
-    load();
-    return () => { active = false; };
+  const reload = useCallback(async () => {
+    let list = [];
+    try {
+      const snapshot = await getDocs(collection(db, "seasons"));
+      list = snapshot.docs.map((doc) => ({ ...doc.data(), year: Number(doc.id) }));
+    } catch (error) {
+      console.error("Error fetching seasons:", error);
+    }
+    setSeasons((list.length ? list : [FALLBACK_SEASON]).sort((a, b) => b.year - a.year));
   }, []);
+  useEffect(() => { reload(); }, [reload]);
 
   const season = seasons.find(({ year }) => year === picked)
     ?? seasons.find(({ current }) => current)
     ?? seasons[0]
     ?? null;
-  return { seasons, season, picked, pickSeason: setPicked };
+  return { seasons, season, picked, pickSeason: setPicked, reload };
 };

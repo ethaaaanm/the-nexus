@@ -1,6 +1,6 @@
 import fs from "fs";
 import path from "path";
-import { attendanceWinners, gameDate, gameDay, gameTime, gamesInSeason, gamePoints, hasPlayed, monthsWithGames, parseScores, parseStat, playerTeam, rankScore, recordsAfterGames, seasonAverages, shortStat, seasonFinished, sideTeams, sortGames, standings, upcomingGames, winner } from "./league";
+import { attendanceWinners, gameDate, gameDay, gameTime, gamesInSeason, gamePoints, hasPlayed, parseStat, playerTeam, playerTeams, rankScore, recordsAfterGames, seasonAverages, shortStat, seasonFinished, sideTeams, sortGames, standings, upcomingGames, winner } from "./league";
 
 const game = (sport, a, b) => ({ sport, team1: { scores: a }, team2: { scores: b } });
 
@@ -86,7 +86,6 @@ describe("stats", () => {
   });
   test("small helpers", () => {
     expect(shortStat("Runs Batted In (RBI)")).toBe("RBI");
-    expect(parseScores("19, 25,,15, ")).toEqual(["19", "25", "15"]);
   });
 });
 
@@ -137,7 +136,7 @@ describe("standings", () => {
     expect([gamePoints({}), gamePoints({ points: 0 }), gamePoints({ points: 2 })]).toEqual([1, 0, 2]);
     expect(playerTeam({ teamID: "GEN1" }, 2025)).toBe("GEN1");
     expect(playerTeam({ teamID: "GEN1", teams: { 2026: "PRA" } }, 2025)).toBeUndefined();
-    expect(monthsWithGames([{ month: "August" }, { month: "June" }])).toEqual(["June", "August"]);
+    expect([playerTeams({ teamID: "GEN1" }), playerTeams({ teamID: "GEN1", teams: { 2026: "PRA" } }), playerTeams({})]).toEqual([{ 2025: "GEN1" }, { 2026: "PRA" }, {}]);
   });
 });
 

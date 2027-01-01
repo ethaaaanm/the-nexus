@@ -39,9 +39,6 @@ export const sortGames = (games) => [...games].sort((a, b) => gameDate(a) - game
 export const gamesInSeason = (games, year) =>
   sortGames(games.filter((game) => Number(game.year) === Number(year)));
 
-/** "19, 25, 15" -> ["19", "25", "15"] */
-export const parseScores = (text) => text.split(",").map((score) => score.trim()).filter(Boolean);
-
 const toNumbers = (scores) =>
   (scores ?? []).filter((score) => String(score).trim() !== "").map(Number);
 
@@ -136,8 +133,8 @@ export const standings = (games, { teamIds = [], attendance } = {}) => {
 /** Players can change teams between seasons. Older players have one `teamID`. */
 export const playerTeam = ({ teams, teamID }, year) => (teams ? teams[year] : teamID);
 
-/** The months that have games, in order. */
-export const monthsWithGames = (games) => MONTHS.filter((month) => games.some((game) => game.month === month));
+/** Every season's team: { 2025: "GEN1", 2026: "PRA" }. That one `teamID` was for 2025. */
+export const playerTeams = ({ teams, teamID }) => teams ?? (teamID ? { 2025: teamID } : {});
 
 const isNumber = (value) => typeof value === "number" && !Number.isNaN(value);
 

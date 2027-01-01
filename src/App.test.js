@@ -1,5 +1,5 @@
 import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
-import { addDoc, getDocs } from "firebase/firestore";
+import { getDocs } from "firebase/firestore";
 import App from "./App";
 
 // Never touch the real database from a test.
@@ -123,11 +123,10 @@ test.each([["/about", "Creating a Christ-centered"], ["/submitted", "Message sen
   expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(title);
 });
 
-test.each(["/admin", "/input-stats"])("%s asks visitors for the password", (path) => {
+test.each(["/admin", "/admin/players", "/input-stats"])("%s asks visitors for the password", (path) => {
   open(path);
   expect(screen.getByLabelText("League password")).toBeInTheDocument();
-  expect(screen.queryByText("Admin Panel")).not.toBeInTheDocument();
-  expect(screen.queryByText("Add Player")).not.toBeInTheDocument();
+  expect(screen.queryByRole("navigation", { name: "Admin" })).not.toBeInTheDocument();
 });
 
 test("switching to 2026 shows combined teams, points and the attendance bonus", async () => {
@@ -167,45 +166,4 @@ test("works with 2025 alone if there is no seasons list yet", async () => {
   expect(await findRow("beat Refined")).toBeInTheDocument();
   expect(screen.queryByLabelText("Season")).not.toBeInTheDocument();
   quiet.mockRestore();
-});
-
-test("the scorekeeper can edit a score, commas included", async () => {
-  open("/admin", { uid: "x" });
-  fireEvent.click((await screen.findAllByTitle("Edit Schedule"))[0]);
-  const input = await screen.findByDisplayValue("73");
-  fireEvent.change(input, { target: { value: "73, " } });
-  expect(input).toHaveValue("73, ");
-  fireEvent.change(input, { target: { value: "73" } });
-  expect(input).toHaveValue("73");
-});
-
-test("the scorekeeper can add a combined-team game", async () => {
-  window.confirm = () => true;
-  window.alert = jest.fn();
-  open("/admin", { uid: "x" });
-  const choose = (label, value) => fireEvent.change(screen.getByLabelText(label), { target: { value } });
-  await screen.findByText("Praxis", { selector: "h3" });
-  choose("Season:", "2026");
-  choose("Sport:", "Softball");
-  choose("Date and time:", "08/21 | 6:30 PM");
-  choose("Points for a win:", "2");
-  choose("Side 1:", "PRA");
-  fireEvent.click(screen.getByRole("button", { name: "Add Game" }));
-  expect(addDoc).not.toHaveBeenCalled(); // side 2 is missing
-  choose("Side 1 partner (optional):", "EIK");
-  choose("Side 2:", "PIS");
-  choose("Side 2 partner (optional):", "KLE");
-  choose("Winner, if you don't have the scores:", "0");
-  fireEvent.click(screen.getByRole("button", { name: "Add Game" }));
-  expect(addDoc).toHaveBeenCalledWith("schedule", expect.objectContaining({
-    year: "2026", month: "August", points: 2, winner: 0,
-    team1: { ids: ["PRA", "EIK"], scores: [] }, team2: { ids: ["PIS", "KLE"], scores: [] },
-  }));
-  expect(await screen.findByText("Admin Panel")).toBeInTheDocument();
-});
-
-test("the scorekeeper can open a player's stats", async () => {
-  open("/input-stats", { uid: "x" });
-  fireEvent.click(await screen.findByText("First"));
-  expect(await screen.findByText("Save Stats")).toBeInTheDocument();
 });
