@@ -202,6 +202,7 @@ const Home = () => {
                   date={item.date}
                   teams={[item.team1, item.team2]}
                   video={item.video}
+                  winner={item.winner}
                 />
               ))
             ) : (

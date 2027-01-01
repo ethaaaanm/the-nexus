@@ -5,7 +5,9 @@ import { db } from "../firebaseConfig";
 
 import TeamDropdown from "./TeamDropdown";
 import GameDropdown from "./GameDropdown";
-import { CURRENT_SEASON, GAMES_PLAYED, STAT_FIELDS, gamesInSeason, hasPlayed, rankScore, shortStat } from "../league/league";
+import SeasonPicker from "../league/SeasonPicker";
+import { useSeasons } from "../league/useSeasons";
+import { GAMES_PLAYED, STAT_FIELDS, gamesInSeason, hasPlayed, playerTeam, rankScore, shortStat, standings } from "../league/league";
 import UltimateIcon from "../res/images/ic_ultimate.svg";
 import UltimateActive from "../res/images/ic_ultimate_active.svg"
 import UltimateHover from "../res/images/ic_ultimate_hover.svg"
@@ -22,12 +24,13 @@ import VolleyballHover from "../res/images/ic_volleyball_hover.svg"
 import "./stats.css";
 
 const Stats = () => {
-    const [selectedSchedule, setSelectedSchedule] = useState({ id: "season", name: `${CURRENT_SEASON} Season` });
-    const selectedYear = CURRENT_SEASON;
+    const [selectedSchedule, setSelectedSchedule] = useState({ id: "season", name: "" });
+    const { seasons, season, pickSeason } = useSeasons();
+    const selectedYear = season?.year;
     const [hoveredSport, setHoveredSport] = useState(null);
     const [players, setPlayers] = useState([]);
-    const [teams, setTeams] = useState([]);
-    const [schedules, setSchedules] = useState([]);
+    const [allTeams, setTeams] = useState([]);
+    const [allGames, setAllGames] = useState([]);
     const [selectedTeam, setSelectedTeam] = useState("ALL");
     const location = useLocation();
     const [selectedSport, setSelectedSport] = useState(() => {
@@ -66,7 +69,7 @@ const Stats = () => {
         try {
             const querySnapshot = await getDocs(collection(db, "schedule"));
             const games = querySnapshot.docs.map(doc => ({ ...doc.data(), id: doc.id }));
-            setSchedules(gamesInSeason(games, selectedYear));
+            setAllGames(games);
         } catch (error) {
             console.error("Error fetching schedule:", error);
         }
@@ -84,6 +87,21 @@ const Stats = () => {
         fetchTeams();
         // eslint-disable-next-line react-hooks/exhaustive-deps -- load once
     }, []);
+
+    const schedules = season ? gamesInSeason(allGames, season.year) : [];
+    // This season's teams, best first, with the records worked out from the games.
+    const teams = season
+        ? standings(schedules, season).flatMap(({ id, record }) => {
+            const team = allTeams.find(t => t.id === id);
+            return team ? [{ ...team, record }] : [];
+        })
+        : [];
+
+    const changeSeason = (year) => {
+        setSelectedTeam("ALL");
+        setSelectedSchedule({ id: "season", name: `${year} Season` });
+        pickSeason(year);
+    };
 
     const handleTeamChange = (teamID) => {
         setSelectedTeam(teamID === "select" ? "ALL" : teamID);
@@ -115,7 +133,7 @@ const Stats = () => {
             .forEach(stat => {
                 const topPlayer = players
                     .filter(player => {
-                        const matchesTeam = !selectedTeam || selectedTeam === "ALL" || player.teamID === selectedTeam;
+                        const matchesTeam = !selectedTeam || selectedTeam === "ALL" || playerTeam(player, selectedYear) === selectedTeam;
                         const stats = selectedSchedule?.id === "season"
                             ? player.seasonAverages?.[selectedYear]?.[sport]
                             : player.Stats?.[selectedSchedule?.id];
@@ -164,7 +182,7 @@ const Stats = () => {
     };
 
     const displayedStats = players
-        .filter(player => selectedTeam === "ALL" || player.teamID === selectedTeam)
+        .filter(player => selectedTeam === "ALL" || playerTeam(player, selectedYear) === selectedTeam)
         .filter(player => selectedSchedule.id === "season"
             ? Object.keys(getPlayerStats(player)).length > 0
             : hasPlayed(getPlayerStats(player)))
@@ -179,6 +197,7 @@ const Stats = () => {
     return (
         <div className="stats-container">
             <div className="stats">
+                <SeasonPicker seasons={seasons} season={season} onPick={changeSeason} />
                 <div className="stats-menu">
                     <h3 className="stats-header">League Stats</h3>
                     <div className="stats-menu-arrangement-mobile">
@@ -206,29 +225,29 @@ const Stats = () => {
                         </div>
                         <div className="stats-date-dropdown-mobile">
                             <GameDropdown
-                                key={selectedSchedule.id}
+                                key={`${selectedYear}-${selectedSchedule.id}`}
                                 games={[{ id: "season", name: `${selectedYear} Season` }, ...schedules]}
                                 onGameChange={handleGameChange}
-                                defaultGame={selectedSchedule}
+                                defaultGame={selectedSchedule.id === "season" ? { id: "season", name: selectedYear ? `${selectedYear} Season` : "Loading" } : selectedSchedule}
                                 value={selectedSchedule}
                             />
                         </div>
                         <div className="stats-team-dropdown-mobile">
-                            <TeamDropdown teams={teams} defaultTeamId="ALL" onTeamChange={handleTeamChange} />
+                            <TeamDropdown key={selectedYear} teams={teams} defaultTeamId="ALL" onTeamChange={handleTeamChange} />
                         </div>
                     </div>
 
                     <div className="stats-menu-arrangement-desktop">
                         <div className="stats-team-dropdown">
-                            <TeamDropdown teams={teams} defaultTeamId="ALL" onTeamChange={handleTeamChange} />
+                            <TeamDropdown key={selectedYear} teams={teams} defaultTeamId="ALL" onTeamChange={handleTeamChange} />
                         </div>
                         <div className="stats-button-row">
                             <div className="stats-date-dropdown">
                                 <GameDropdown
-                                    key={selectedSchedule.id}
+                                    key={`${selectedYear}-${selectedSchedule.id}`}
                                     games={[{ id: "season", name: `${selectedYear} Season` }, ...schedules]}
                                     onGameChange={handleGameChange}
-                                    defaultGame={selectedSchedule}
+                                    defaultGame={selectedSchedule.id === "season" ? { id: "season", name: selectedYear ? `${selectedYear} Season` : "Loading" } : selectedSchedule}
                                     value={selectedSchedule}
                                 />
                             </div>
@@ -285,7 +304,7 @@ const Stats = () => {
                                         <div className="top-row">
                                             <span className="player-name">{player.playerName}</span>
                                             <span className="player-team">
-                                                {teams.find(t => t.id === player.teamID)?.abbrev || "Unknown"}
+                                                {teams.find(t => t.id === playerTeam(player, selectedYear))?.abbrev || "Unknown"}
                                             </span>
                                         </div>
                                         <div className="player-stats">
@@ -316,8 +335,8 @@ const Stats = () => {
                                     </div>
                                     <div className="dash-border" />
                                     <div className="player-badges">
-                                        <span className="badge">{player.Age} yrs</span>
-                                        <span className="badge">{player.Height}</span>
+                                        {player.Age && <span className="badge">{player.Age} yrs</span>}
+                                        {player.Height && <span className="badge">{player.Height}</span>}
                                     </div>
                                 </div>
                             );

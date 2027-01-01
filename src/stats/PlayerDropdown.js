@@ -1,8 +1,9 @@
 import React, { useEffect, useRef, useState } from "react";
 import { BiSolidDownArrow } from "react-icons/bi";
+import { playerTeam } from "../league/league";
 import "./inputstats.css"; // Make sure to import your CSS
 
-const PlayerDropdown = ({ players, onPlayerSelect, defaultPlayer, teams }) => {
+const PlayerDropdown = ({ players, onPlayerSelect, defaultPlayer, teams, year }) => {
     const [isOpen, setIsOpen] = useState(false);
     const [selectedPlayer, setSelectedPlayer] = useState(defaultPlayer);
     const dropdownRef = useRef(null);
@@ -42,7 +43,7 @@ const PlayerDropdown = ({ players, onPlayerSelect, defaultPlayer, teams }) => {
                         <li key={player.id} className={`player-selector-item ${selectedPlayer?.id === player.id ? "active" : ""}`} onClick={() => handleSelect(player)}>
                             <h4 className={`player-selector-name ${selectedPlayer?.id === player.id ? "active" : ""}`}>{player.playerName}</h4>
                             <h5 className={`player-selector-team ${selectedPlayer?.id === player.id ? "active" : ""}`}>
-                                {teams.find(t => t.id === player.teamID)?.abbrev || "Unknown"}
+                                {teams.find(t => t.id === playerTeam(player, year))?.abbrev || "No team"}
                             </h5>
                         </li>
                     ))}

@@ -150,16 +150,17 @@
     "video": "",
     "team1": {
       "id": "REF1",
-      "recordAtTime": "",
+      "recordAtTime": "4-2-0",
       "scores": []
     },
     "id": "JnAxbDRHzOfXtY2yaXQo",
     "date": "08/22 | 7:00 PM",
     "team2": {
       "scores": [],
-      "recordAtTime": "",
+      "recordAtTime": "2-4-0",
       "id": "GEN1"
-    }
+    },
+    "winner": 0
   },
   {
     "year": "2025",
@@ -229,7 +230,7 @@
   },
   {
     "team1": {
-      "recordAtTime": "",
+      "recordAtTime": "2-3-0",
       "scores": [],
       "id": "GEN1"
     },
@@ -239,11 +240,12 @@
     "month": "August",
     "team2": {
       "scores": [],
-      "recordAtTime": "",
+      "recordAtTime": "3-2-0",
       "id": "REF1"
     },
     "id": "gCUjSs0uNv0MjjJnZ3VZ",
-    "date": "08/15 | 6:30 PM"
+    "date": "08/15 | 6:30 PM",
+    "winner": 0
   },
   {
     "year": "2025",

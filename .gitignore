@@ -28,3 +28,6 @@ yarn-error.log*
 # player backups and Firebase logs
 /backup
 *-debug.log
+
+# season imports (player names)
+/import

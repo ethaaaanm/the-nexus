@@ -5,10 +5,14 @@ service cloud.firestore {
     // (Firebase console > Authentication > Users). A UID isn't a secret.
     function isScorekeeper() {
       return request.auth != null
-        && request.auth.uid == 'VSzxA1KAdVTY0VSOipLjMSCoWc02';
+        && request.auth.uid == 'P44noCCZl4ZCYCuxcdfihYoNVx92';
     }
 
     match /teams/{id} {
+      allow read: if true;
+      allow write: if isScorekeeper();
+    }
+    match /seasons/{year} {
       allow read: if true;
       allow write: if isScorekeeper();
     }
@@ -21,9 +25,8 @@ service cloud.firestore {
       allow write: if isScorekeeper();
     }
     match /players/{id} {
-      // Change to "if true" only after scripts/remove-passwords.mjs has
-      // deleted the old passwords. Until then, they would be public.
-      allow read: if isScorekeeper();
+      // Public since the old passwords were deleted on 2027-01-01.
+      allow read: if true;
       // A password can never be saved on a player again.
       allow create, update: if isScorekeeper()
         && !('password' in request.resource.data);

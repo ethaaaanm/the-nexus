@@ -5,7 +5,7 @@ import { assertFails, assertSucceeds, initializeTestEnvironment } from "@firebas
 import { collection, deleteDoc, deleteField, doc, getDoc, getDocs, setDoc, updateDoc } from "firebase/firestore";
 
 const UID = "scorekeeper-uid";
-const PUBLIC = ["teams", "schedule", "announcements"];
+const PUBLIC = ["teams", "seasons", "schedule", "announcements"];
 let env;
 
 before(async () => {
@@ -41,12 +41,12 @@ for (const name of PUBLIC) {
   });
 }
 
-test("players: only the scorekeeper can write", async () => {
+test("players: anyone can read, only the scorekeeper can write", async () => {
   for (const db of [visitor(), stranger()]) {
     await assertFails(setDoc(doc(db, "players", "new"), { playerName: "New" }));
     await assertFails(deleteDoc(doc(db, "players", "old")));
   }
-  await assertSucceeds(getDocs(collection(keeper(), "players")));
+  await assertSucceeds(getDocs(collection(visitor(), "players")));
   await assertSucceeds(setDoc(doc(keeper(), "players", "new"), { playerName: "New" }));
 });
 

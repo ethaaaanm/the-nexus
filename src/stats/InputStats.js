@@ -2,7 +2,9 @@ import React, { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { collection, doc, getDocs, setDoc, updateDoc, deleteDoc } from "firebase/firestore";
 import { db } from "../firebaseConfig";
-import { CURRENT_SEASON, STAT_FIELDS, gamesInSeason, parseStat, seasonAverages } from "../league/league";
+import SeasonPicker from "../league/SeasonPicker";
+import { useSeasons } from "../league/useSeasons";
+import { STAT_FIELDS, gamesInSeason, monthsWithGames, parseStat, playerTeam, seasonAverages } from "../league/league";
 import { sportIcons } from "../league/sportIcons";
 import { logOut } from "../auth/scorekeeper";
 import { BiSolidPencil, BiCheck } from "react-icons/bi";
@@ -48,11 +50,15 @@ const PillButton = ({ label, value, onSave }) => {
 
 const InputStats = () => {
     const [players, setPlayers] = useState([]);
-    const [teams, setTeams] = useState([]);
+    const [allTeams, setTeams] = useState([]);
     const [schedules, setSchedules] = useState([]);
     const [selectedPlayer, setSelectedPlayer] = useState(null);
-    const selectedYear = CURRENT_SEASON;
-    const [selectedMonth, setSelectedMonth] = useState(`${selectedYear} Season`);
+    const { seasons, season, pickSeason } = useSeasons();
+    const selectedYear = season?.year;
+    const teams = allTeams.filter(team => season?.teamIds?.includes(team.id));
+    const wholeSeason = `${selectedYear} Season`;
+    const [pickedMonth, setSelectedMonth] = useState(null);
+    const selectedMonth = pickedMonth ?? wholeSeason;
     const [selectedTeam, setSelectedTeam] = useState("ALL");
     const [stats, setStats] = useState({});
     const [newPlayer, setNewPlayer] = useState(null);
@@ -145,6 +151,27 @@ const InputStats = () => {
         setEditingStat(null);
     };
 
+    const changeSeason = (year) => {
+        setNewPlayer(null);
+        setSelectedMonth(null);
+        setSelectedTeam("ALL");
+        pickSeason(year);
+    };
+
+    const changePlayerTeam = async (teamID) => {
+        // Older players have one team, which was their 2025 team.
+        const playerTeams = { ...(selectedPlayer.teams ?? { 2025: selectedPlayer.teamID }), [selectedYear]: teamID };
+        try {
+            await updateDoc(doc(db, "players", selectedPlayer.id), { teams: playerTeams });
+        } catch (error) {
+            console.error("Error changing team:", error);
+            return alert("The team wasn't changed. Try again.");
+        }
+        const updated = { ...selectedPlayer, teams: playerTeams };
+        setSelectedPlayer(updated);
+        setPlayers(players.map(player => (player.id === updated.id ? updated : player)));
+    };
+
     const startNewPlayer = () => {
         setNewPlayer({
             playerID: `player_${Date.now()}`,
@@ -157,13 +184,13 @@ const InputStats = () => {
     };
 
     const saveNewPlayer = async () => {
-        if (!newPlayer.playerName || !newPlayer.Age || !newPlayer.Height || !newPlayer.teamID) {
-            return alert("Please fill out all fields before saving.");
+        if (!newPlayer.playerName || !newPlayer.teamID) {
+            return alert("Add a name and a team before saving.");
         }
 
         const playerRef = doc(db, "players", newPlayer.playerID);
         try {
-            await setDoc(playerRef, newPlayer);
+            await setDoc(playerRef, { ...newPlayer, teams: { [selectedYear]: newPlayer.teamID } });
         } catch (error) {
             console.error("Error creating player:", error);
             return alert("The player wasn't saved. Try again.");
@@ -216,7 +243,7 @@ const InputStats = () => {
     };
 
     const seasonGames = gamesInSeason(schedules, selectedYear);
-    const filteredSchedules = selectedMonth === `${selectedYear} Season`
+    const filteredSchedules = selectedMonth === wholeSeason
         ? seasonGames
         : seasonGames.filter(schedule => schedule.month.toLowerCase() === selectedMonth.toLowerCase());
 
@@ -233,20 +260,23 @@ const InputStats = () => {
                         <button className="exit-button"> Exit </button>
                     </Link>
 
+                    <SeasonPicker seasons={seasons} season={season} onPick={changeSeason} />
+
                     <div className="player-dropdown-mobile">
                         <PlayerDropdown
-                            players={players.filter(player => !selectedTeam || selectedTeam === "ALL" || player.teamID === selectedTeam)}
+                            players={players.filter(player => !selectedTeam || selectedTeam === "ALL" || playerTeam(player, selectedYear) === selectedTeam)}
                             onPlayerSelect={handlePlayerSelect}
                             defaultPlayer={selectedPlayer}
                             teams={teams}
+                            year={selectedYear}
                         />
                     </div>
 
                     <div className="input-stats-column">
-                        <TeamSelector teams={teams} defaultTeamId="GEN1" onTeamChange={handleTeamChange} />
+                        <TeamSelector key={selectedYear} teams={teams} defaultTeamId="GEN1" onTeamChange={handleTeamChange} />
                         <ul className="input-player-list">
                             {players
-                                .filter(player => !selectedTeam || selectedTeam === "ALL" || player.teamID === selectedTeam)
+                                .filter(player => !selectedTeam || selectedTeam === "ALL" || playerTeam(player, selectedYear) === selectedTeam)
                                 .map((player) => (
                                     <li
                                         className={`input-player-item ${selectedPlayer?.id === player.id ? "active" : ""}`}
@@ -255,7 +285,7 @@ const InputStats = () => {
                                     >
                                         <h4 className={`input-player-sidebar-name ${selectedPlayer?.id === player.id ? "active" : ""}`}>{player.playerName}</h4>
                                         <h5 className={`input-player-sidebar-team ${selectedPlayer?.id === player.id ? "active" : ""}`}>
-                                            {teams.find(t => t.id === player.teamID)?.abbrev || "Unknown"}
+                                            {teams.find(t => t.id === playerTeam(player, selectedYear))?.abbrev || "No team"}
                                         </h5>
                                     </li>
                                 ))}
@@ -272,7 +302,13 @@ const InputStats = () => {
                         <>
                             <div className="input-player-header">
                                 <div className="input-player-info-column ">
-                                    <h5 className="input-player-team">{teams.find(t => t.id === selectedPlayer.teamID)?.name || "Unknown"}</h5>
+                                    <label className="input-player-team">
+                                        {selectedYear} team{" "}
+                                        <select value={playerTeam(selectedPlayer, selectedYear) ?? ""} onChange={(e) => changePlayerTeam(e.target.value)}>
+                                            <option value="">No team</option>
+                                            {teams.map(team => <option key={team.id} value={team.id}>{team.name}</option>)}
+                                        </select>
+                                    </label>
                                     <h1 className="input-player-name">
                                         {isEditingName ? (
                                             <div className="edit-player-name-row">
@@ -323,8 +359,9 @@ const InputStats = () => {
                                 <div className="input-stat-left-column">
                                     <div className="input-stat-date-dropdown">
                                         <DateDropdown
-                                            months={["June", "July", "August", `${selectedYear} Season`]}
-                                            defaultMonth={`${selectedYear} Season`}
+                                            key={selectedYear}
+                                    months={[...monthsWithGames(seasonGames), wholeSeason]}
+                                            defaultMonth={season ? selectedMonth : "Loading"}
                                             onMonthChange={setSelectedMonth}
                                         />
                                     </div>
@@ -342,8 +379,9 @@ const InputStats = () => {
 
                             <div className="input-stat-date-dropdown-mobile">
                                 <DateDropdown
-                                    months={["June", "July", "August", `${selectedYear} Season`]}
-                                    defaultMonth={`${selectedYear} Season`}
+                                    key={selectedYear}
+                                    months={[...monthsWithGames(seasonGames), wholeSeason]}
+                                    defaultMonth={season ? selectedMonth : "Loading"}
                                     onMonthChange={setSelectedMonth}
                                 />
                             </div>
@@ -411,7 +449,7 @@ const InputStats = () => {
                                     value={newPlayer.playerName}
                                     onChange={(e) => setNewPlayer({ ...newPlayer, playerName: e.target.value })}
                                 />
-                                <TeamSelector teams={teams} defaultTeamId="SELECT TEAM" onTeamChange={handleTeamChange} />
+                                <TeamSelector key={selectedYear} teams={teams} defaultTeamId="SELECT TEAM" onTeamChange={handleTeamChange} />
                                 <div className="new-player-row">
                                     <PillButton
                                         label="Age"

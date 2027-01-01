@@ -4,38 +4,16 @@ import { db } from "../firebaseConfig";
 import "./admin.css";
 import { MdDeleteForever } from "react-icons/md";
 import { FaEdit } from "react-icons/fa";
-import { CURRENT_SEASON, MONTHS, parseScores, sortGames } from "../league/league";
+import { sideTeams, sortGames, winner } from "../league/league";
 import { sportIcons } from "../league/sportIcons";
+import { useSeasons } from "../league/useSeasons";
 import { logOut } from "../auth/scorekeeper";
-
-const emptyGame = () => ({
-  year: String(CURRENT_SEASON),
-  month: "",
-  sport: "",
-  date: "",
-  video: "",
-  team1: { id: "", scores: [], recordAtTime: "" },
-  team2: { id: "", scores: [], recordAtTime: "" },
-});
-
-/** Keeps what was typed, so commas can be added and deleted freely. */
-const ScoresInput = ({ id, scores, onChange }) => {
-  const [text, setText] = useState((scores || []).join(", "));
-  return (
-    <input
-      id={id}
-      type="text"
-      value={text}
-      onChange={(e) => {
-        setText(e.target.value);
-        onChange(parseScores(e.target.value));
-      }}
-    />
-  );
-};
+import GameForm from "./GameForm";
+import SeasonSection from "./SeasonSection";
 
 const AdminPage = () => {
   const [teams, setTeams] = useState([]);
+  const { seasons, season } = useSeasons();
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -145,7 +123,6 @@ const AdminPage = () => {
   /**** Start of Schedule Functions ****/
   const [schedule, setSchedule] = useState([]);
   const [editingSchedule, setEditingSchedule] = useState(null);
-  const [newSchedule, setNewSchedule] = useState(emptyGame);
 
   useEffect(() => {
     fetchSchedule();
@@ -160,55 +137,21 @@ const AdminPage = () => {
     }
   };
 
-  const handleAddSchedule = async () => {
-    if (!newSchedule.sport || !newSchedule.month || !newSchedule.date || !newSchedule.team1.id || !newSchedule.team2.id) {
-      alert("Please fill out all fields before adding a schedule.");
-      return;
-    }
-
-    const isConfirmed = window.confirm("Are you sure you want to add this game?");
-    if (!isConfirmed) return;
-
+  const saveGame = async (game) => {
+    const { id, ...fields } = game;
+    if (!window.confirm(`Are you sure you want to ${id ? "update" : "add"} this game?`)) return false;
     try {
-      const docRef = await addDoc(collection(db, "schedule"), newSchedule);
-      await updateDoc(doc(db, "schedule", docRef.id), { id: docRef.id });
-
-      setNewSchedule(emptyGame());
-
-      alert("Schedule added successfully!");
-      fetchSchedule();
+      if (id) await updateDoc(doc(db, "schedule", id), fields);
+      else await addDoc(collection(db, "schedule"), fields);
     } catch (error) {
-      console.error("Error adding schedule:", error);
-      alert("The game wasn't added. Try again.");
+      console.error("Error saving game:", error);
+      alert("The game wasn't saved. Try again.");
+      return false;
     }
-  };
-
-  const handleUpdateSchedule = async () => {
-    if (!editingSchedule) return;
-
-    const isConfirmed = window.confirm("Are you sure you want to update this game?");
-    if (!isConfirmed) return;
-
-    try {
-      await updateDoc(doc(db, "schedule", editingSchedule.id), editingSchedule);
-    } catch (error) {
-      console.error("Error updating schedule:", error);
-      alert("The game wasn't updated. Try again.");
-      return;
-    }
-    cancelEditing();
-    alert("Schedule updated successfully!");
-    fetchSchedule();
-  };
-
-  const startEditingSchedule = (scheduleItem) => {
-    setEditingSchedule(scheduleItem);
-
-  };
-
-  const cancelEditing = () => {
     setEditingSchedule(null);
-    setNewSchedule(emptyGame());
+    alert("Game saved.");
+    fetchSchedule();
+    return true;
   };
 
   const handleDeleteSchedule = async (id) => {
@@ -241,7 +184,6 @@ const AdminPage = () => {
       await updateDoc(teamRef, {
         name: editingTeam.name,
         abbrev: editingTeam.abbrev,
-        record: editingTeam.record,
       });
 
       setTeams(teams.map((team) => (team.id === editingTeam.id ? editingTeam : team)));
@@ -268,7 +210,6 @@ const AdminPage = () => {
                 <h3>{team.name}</h3>
                 <div className="edit-team-row">
                   <h4>Abbrev: {team.abbrev}</h4>
-                  <h4>Record: {team.record}</h4>
                 </div>
                 <button
                   className="admin-edit-button"
@@ -298,13 +239,6 @@ const AdminPage = () => {
                   value={editingTeam.abbrev}
                   onChange={(e) => setEditingTeam({ ...editingTeam, abbrev: e.target.value })}
                 />
-
-                <label>Record (W-L-T):</label>
-                <input
-                  type="text"
-                  value={editingTeam.record}
-                  onChange={(e) => setEditingTeam({ ...editingTeam, record: e.target.value })}
-                />
               </div>
 
               <button onClick={handleUpdateTeam}>Update Team</button>
@@ -312,6 +246,8 @@ const AdminPage = () => {
             </div>
           )}
         </div>
+
+        {season && <SeasonSection seasons={seasons} season={season} teams={teams} />}
 
         {/* Left: Display Announcements */}
         <div className="announcements-section">
@@ -376,7 +312,7 @@ const AdminPage = () => {
                     <img src={sportIcons[item.sport]} alt={`${item.sport} icon`} className="sport-icon" />
                     <h3 className="sport-title">{item.sport}</h3>
                   </div>
-                  <p className="admin-schedule-date">{item.date}</p>
+                  <p className="admin-schedule-date">{item.year} | {item.date}</p>
                 </div>
                 {item.video && (
                   <p><a href={item.video} target="_blank" rel="noopener noreferrer">Watch Video</a></p>
@@ -385,16 +321,16 @@ const AdminPage = () => {
                   {[item.team1, item.team2].map((team, index) =>
                     team ? (
                       <li key={index}>
-                        Team Name: {teams.find(t => t.id === team.id)?.name || "Unknown"} <br />
-                        Scores: {(Array.isArray(team.scores) && team.scores.length > 0) ? team.scores.join(" | ") : "No scores yet"}
-                        Record at Time: {team.recordAtTime || "N/A"}
+                        Team: {sideTeams(team).map((id) => teams.find((t) => t.id === id)?.name ?? "Unknown").join(" + ")}
+                        {winner(item) === index && " (won)"} <br />
+                        Scores: {team.scores?.length ? team.scores.join(" | ") : "No scores yet"}
                         <br /><br />
                       </li>
                     ) : null
                   )}
                 </ul>
                 <div className="admin-actions">
-                  <button title="Edit Schedule" className="admin-edit-button" onClick={() => startEditingSchedule(item)}>
+                  <button title="Edit Schedule" className="admin-edit-button" onClick={() => setEditingSchedule(item)}>
                     <FaEdit />
                   </button>
                   <button title="Delete Schedule" className="admin-delete-button" onClick={() => handleDeleteSchedule(item.id)}>
@@ -406,168 +342,17 @@ const AdminPage = () => {
           </div>
 
           {/* Right: Add or Edit Schedule Form */}
-          <div className="add-schedule">
-            <h2 className="schedule-update-title">{editingSchedule ? "Edit Schedule" : "Add Schedule"}</h2>
-            <div className="sport-selection">
-              <label>
-                <select
-                  value={editingSchedule ? editingSchedule.sport : newSchedule.sport}
-                  onChange={(e) =>
-                    editingSchedule
-                      ? setEditingSchedule({ ...editingSchedule, sport: e.target.value })
-                      : setNewSchedule({ ...newSchedule, sport: e.target.value })
-                  }
-                >
-                  <option value="">Select a sport</option>
-                  <option value="Ultimate Frisbee">Ultimate Frisbee</option>
-                  <option value="Basketball">Basketball</option>
-                  <option value="Softball">Softball</option>
-                  <option value="Volleyball">Volleyball</option>
-                </select>
-              </label>
-            </div>
-            <label htmlFor="season">Season:</label>
-            <input
-              id="season"
-              type="number"
-              value={(editingSchedule || newSchedule).year || ""}
-              onChange={(e) =>
-                editingSchedule
-                  ? setEditingSchedule({ ...editingSchedule, year: e.target.value })
-                  : setNewSchedule({ ...newSchedule, year: e.target.value })
-              }
+          {season && (
+            <GameForm
+              key={editingSchedule?.id ?? `new-${schedule.length}`}
+              game={editingSchedule}
+              teams={teams}
+              seasons={seasons}
+              season={season}
+              onSave={saveGame}
+              onCancel={() => setEditingSchedule(null)}
             />
-            <label>Select Month:</label>
-            <select
-              value={editingSchedule ? editingSchedule.month : newSchedule.month}
-              onChange={(e) =>
-                editingSchedule
-                  ? setEditingSchedule({ ...editingSchedule, month: e.target.value })
-                  : setNewSchedule({ ...newSchedule, month: e.target.value })
-              }
-            >
-              <option value="">Select a Month</option>
-              {MONTHS.map((month) => (
-                <option key={month} value={month}>
-                  {month}
-                </option>
-              ))}
-            </select>
-            <label>Enter Date and Time (05/02 | 7:00 PM)</label>
-            <input
-              type="text"
-              placeholder="05/02 | 7:00 PM"
-              value={editingSchedule ? editingSchedule.date : newSchedule.date}
-              onChange={(e) =>
-                editingSchedule
-                  ? setEditingSchedule({ ...editingSchedule, date: e.target.value })
-                  : setNewSchedule({ ...newSchedule, date: e.target.value })
-              }
-            />
-            <label>Select Team 1:</label>
-            <select
-              value={editingSchedule ? editingSchedule.team1.id : newSchedule.team1.id}
-              onChange={(e) => {
-                const value = e.target.value;
-                if (editingSchedule) {
-                  setEditingSchedule((prev) => ({ ...prev, team1: { ...prev.team1, id: value } }));
-                } else {
-                  setNewSchedule((prev) => ({ ...prev, team1: { ...prev.team1, id: value } }));
-                }
-              }}
-            >
-              <option value="">Select a Team</option>
-              {teams.map((team) => (
-                <option key={team.id} value={team.id}>
-                  {team.name}
-                </option>
-              ))}
-            </select>
-
-            {/* Score and Record Fields (Only in Edit Mode) */}
-            {editingSchedule && (
-              <>
-                <label>Team 1 Scores (comma separated):</label>
-                <ScoresInput
-                  key={`scores1-${editingSchedule.id}`}
-                  scores={editingSchedule.team1.scores}
-                  onChange={(scores) =>
-                    setEditingSchedule((prev) => ({ ...prev, team1: { ...prev.team1, scores } }))
-                  }
-                />
-
-                <label>Team 1 Record at Time: (1-0-0)</label>
-                <input
-                  type="text"
-                  value={editingSchedule.team1.recordAtTime}
-                  onChange={(e) =>
-                    setEditingSchedule((prev) => ({ ...prev, team1: { ...prev.team1, recordAtTime: e.target.value } }))
-                  }
-                />
-              </>
-            )}
-
-            {/* Team 2 Selection */}
-            <label>Select Team 2:</label>
-            <select
-              value={editingSchedule ? editingSchedule.team2.id : newSchedule.team2.id}
-              onChange={(e) => {
-                const value = e.target.value;
-                if (editingSchedule) {
-                  setEditingSchedule((prev) => ({ ...prev, team2: { ...prev.team2, id: value } }));
-                } else {
-                  setNewSchedule((prev) => ({ ...prev, team2: { ...newSchedule.team2, id: value } }));
-                }
-              }}
-            >
-              <option value="">Select a Team</option>
-              {teams.map((team) => (
-                <option key={team.id} value={team.id}>
-                  {team.name}
-                </option>
-              ))}
-            </select>
-
-            {/* Score and Record Fields (Only in Edit Mode) */}
-            {editingSchedule && (
-              <>
-                <label>Team 2 Scores (comma separated):</label>
-                <ScoresInput
-                  key={`scores2-${editingSchedule.id}`}
-                  scores={editingSchedule.team2.scores}
-                  onChange={(scores) =>
-                    setEditingSchedule((prev) => ({ ...prev, team2: { ...prev.team2, scores } }))
-                  }
-                />
-
-                <label>Team 2 Record at Time: (0-1-0)</label>
-                <input
-                  type="text"
-                  value={editingSchedule.team2.recordAtTime}
-                  onChange={(e) =>
-                    setEditingSchedule((prev) => ({ ...prev, team2: { ...prev.team2, recordAtTime: e.target.value } }))
-                  }
-                />
-              </>
-            )}
-
-            <label htmlFor="YTvideo">Attach YouTube Link:</label>
-            <input
-              type="text"
-              id="YTvideo"
-              placeholder="Video Link"
-              value={editingSchedule ? editingSchedule.video : newSchedule.video}
-              onChange={(e) =>
-                editingSchedule
-                  ? setEditingSchedule({ ...editingSchedule, video: e.target.value })
-                  : setNewSchedule({ ...newSchedule, video: e.target.value })
-              }
-            />
-            <button onClick={editingSchedule ? handleUpdateSchedule : handleAddSchedule}>
-              {editingSchedule ? "Update Schedule" : "Add Schedule"}
-            </button>
-            {editingSchedule && <button onClick={cancelEditing}>Cancel</button>}
-          </div>
+          )}
         </div>
       </div>
     </div>

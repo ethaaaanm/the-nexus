@@ -1,7 +1,9 @@
 // The league's rules in one place: seasons, sports, winners, records and averages.
 
-export const CURRENT_SEASON = 2025;
+// Used until the seasons list loads, or if there isn't one yet.
+export const FALLBACK_SEASON = { year: 2025, teamIds: ["GEN1", "REF1"], current: true };
 export const MONTHS = ["May", "June", "July", "August"];
+export const PHASES = ["Regular season", "Bonus", "Pre-season", "Pre-shuffle", "Post-shuffle"];
 
 export const STAT_FIELDS = {
   Basketball: ["Points (PTS)", "Rebounds (REB)", "Assists (AST)", "Blocks (BLK)", "Steals (STL)"],
@@ -29,7 +31,7 @@ export const gameDate = ({ date = "", year }) => {
   if (!match) return new Date(NaN);
   const [, month, day, hour = "0", minute = "0", half] = match;
   const hours = half ? (Number(hour) % 12) + (half.toUpperCase() === "PM" ? 12 : 0) : 0;
-  return new Date(Number(year || CURRENT_SEASON), month - 1, Number(day), hours, Number(minute));
+  return new Date(Number(year || FALLBACK_SEASON.year), month - 1, Number(day), hours, Number(minute));
 };
 
 export const sortGames = (games) => [...games].sort((a, b) => gameDate(a) - gameDate(b));
@@ -43,10 +45,19 @@ export const parseScores = (text) => text.split(",").map((score) => score.trim()
 const toNumbers = (scores) =>
   (scores ?? []).filter((score) => String(score).trim() !== "").map(Number);
 
-/** 0 or 1 for the winning side, "tie", or null if the result isn't known yet. */
-export const winner = ({ sport, team1, team2 }) => {
+/** A side is one team ({ id }) or several playing together ({ ids }). */
+export const sideTeams = (side) => side?.ids ?? (side?.id ? [side.id] : []);
+export const gameSides = ({ team1, team2 }) => [team1, team2];
+
+const savedWinner = (value) => ([0, 1, "tie"].includes(value) ? value : null);
+
+/**
+ * 0 or 1 for the winning side, "tie", or null if the result isn't known yet.
+ * Scores decide it. `winner` is only for games where the scores weren't kept.
+ */
+export const winner = ({ sport, team1, team2, winner: saved }) => {
   const [a, b] = [toNumbers(team1?.scores), toNumbers(team2?.scores)];
-  if (!a.length || a.length !== b.length || [...a, ...b].some(Number.isNaN)) return null;
+  if (!a.length || a.length !== b.length || [...a, ...b].some(Number.isNaN)) return savedWinner(saved);
 
   const sum = (scores) => scores.reduce((total, score) => total + score, 0);
   const setsWon = (mine, theirs) => mine.filter((score, i) => score > theirs[i]).length;
@@ -55,6 +66,72 @@ export const winner = ({ sport, team1, team2 }) => {
   if (x === y) return "tie";
   return x > y ? 0 : 1;
 };
+
+/** Points for winning this game: 2 in the bonus round, 0 if it doesn't count. */
+export const gamePoints = ({ points }) => Number(points ?? 1);
+
+const addResult = (record, side, result) => {
+  if (result === "tie") record.ties += 1;
+  else if (result === side) record.wins += 1;
+  else record.losses += 1;
+};
+const newRecord = () => ({ wins: 0, losses: 0, ties: 0 });
+export const formatRecord = ({ wins, losses, ties }) => `${wins}-${losses}-${ties}`;
+
+/**
+ * Each team's record just after each game: { gameId: { teamId: "1-0-0" } }.
+ * Games that don't count (pre-season) keep their own separate record.
+ */
+export const recordsAfterGames = (games) => {
+  const running = { counts: {}, practice: {} };
+  const after = {};
+  sortGames(games).forEach((game) => {
+    const result = winner(game);
+    if (result === null) return;
+    const records = running[gamePoints(game) > 0 ? "counts" : "practice"];
+    after[game.id] = {};
+    gameSides(game).forEach((side, index) => sideTeams(side).forEach((id) => {
+      addResult((records[id] ??= newRecord()), index, result);
+      after[game.id][id] = formatRecord(records[id]);
+    }));
+  });
+  return after;
+};
+
+/** One bonus point for the team with the most attendance. Tied teams each get it. */
+export const attendanceWinners = (attendance) => {
+  const totals = Object.entries(attendance ?? {}).filter(([, total]) => Number(total) > 0);
+  const most = Math.max(...totals.map(([, total]) => Number(total)));
+  return totals.filter(([, total]) => Number(total) === most).map(([id]) => id);
+};
+
+/** The season table, best team first. Every team on the winning side gets the points. */
+export const standings = (games, { teamIds = [], attendance } = {}) => {
+  const rows = Object.fromEntries(teamIds.map((id) => [id, { id, ...newRecord(), gamePoints: 0 }]));
+  games.filter((game) => gamePoints(game) > 0).forEach((game) => {
+    const result = winner(game);
+    if (result === null) return;
+    gameSides(game).forEach((side, index) => sideTeams(side).forEach((id) => {
+      const row = rows[id];
+      if (!row) return;
+      addResult(row, index, result);
+      if (result === index) row.gamePoints += gamePoints(game);
+    }));
+  });
+  const bonus = attendanceWinners(attendance);
+  return Object.values(rows)
+    .map((row) => {
+      const attendancePoint = bonus.includes(row.id) ? 1 : 0;
+      return { ...row, attendancePoint, points: row.gamePoints + attendancePoint, record: formatRecord(row) };
+    })
+    .sort((a, b) => b.points - a.points || b.wins - a.wins || a.losses - b.losses);
+};
+
+/** Players can change teams between seasons. Older players have one `teamID`. */
+export const playerTeam = ({ teams, teamID }, year) => (teams ? teams[year] : teamID);
+
+/** The months that have games, in order. */
+export const monthsWithGames = (games) => MONTHS.filter((month) => games.some((game) => game.month === month));
 
 const isNumber = (value) => typeof value === "number" && !Number.isNaN(value);
 

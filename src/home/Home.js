@@ -4,9 +4,11 @@ import DateDropdown from "./DateDropdown";
 import ScheduleItem from "./ScheduleItem";
 import NewsItem from "./NewsItem";
 import LeagueItem from "./LeagueItem";
-import CurrentTeams from "../components/currentTeams";
+import Standings from "../components/Standings";
+import SeasonPicker from "../league/SeasonPicker";
+import { useSeasons } from "../league/useSeasons";
 
-import { CURRENT_SEASON, gamesInSeason, rankScore, shortStat } from "../league/league";
+import { gamesInSeason, monthsWithGames, playerTeam, rankScore, recordsAfterGames, shortStat } from "../league/league";
 import { collection, getDocs } from "firebase/firestore";
 import { db } from "../firebaseConfig";
 
@@ -17,125 +19,75 @@ import Wordmark from "../res/images/wordmark.svg"
 import "./home.css";
 
 
+const PINNED_NEWS = [
+  { title: "Subscribe to our Youtube", content: "Watch all your highlights on @TheNexus-League" },
+  { title: "", content: "You're all caught up on the news of The Nexus!" },
+];
+
+const load = async (name) => {
+  try {
+    const snapshot = await getDocs(collection(db, name));
+    return snapshot.docs.map((doc) => ({ ...doc.data(), id: doc.id }));
+  } catch (error) {
+    console.error(`Error fetching ${name}:`, error);
+    return [];
+  }
+};
+
+const topPlayers = (players, sport, year) =>
+  players
+    .filter((player) => Object.keys(player.seasonAverages?.[year]?.[sport] ?? {}).length > 0)
+    .map((player) => {
+      const stats = player.seasonAverages[year][sport];
+      return {
+        playerName: player.playerName,
+        teamID: playerTeam(player, year),
+        score: rankScore(stats, sport),
+        stats: Object.fromEntries(
+          Object.entries(stats).map(([stat, value]) => [shortStat(stat), parseFloat(value) || 0])
+        ),
+      };
+    })
+    .sort((a, b) => b.score - a.score)
+    .slice(0, 5);
+
+/** This month if it has games, otherwise the last month that does. */
+const defaultMonth = (months) => {
+  const thisMonth = new Date().toLocaleString("en-US", { month: "long" });
+  return months.includes(thisMonth) ? thisMonth : months[months.length - 1];
+};
+
 const Home = () => {
-  const [selectedMonth, setSelectedMonth] = useState("June");
-  const selectedYear = CURRENT_SEASON;
+  const { seasons, season, pickSeason } = useSeasons();
+  const [pickedMonth, setPickedMonth] = useState(null);
   const [teams, setTeams] = useState(null);
   const [news, setNews] = useState([]);
-  const [schedule, setSchedule] = useState([]);
-  const [topPlayers, setTopPlayers] = useState({
-    Basketball: [],
-    "Ultimate Frisbee": [],
-    Softball: [],
-    Volleyball: [],
-  });
+  const [allGames, setAllGames] = useState(null);
+  const [players, setPlayers] = useState([]);
+
   useEffect(() => {
     window.scrollTo(0, 0);
+    load("teams").then(setTeams);
+    load("schedule").then(setAllGames);
+    load("players").then(setPlayers);
+    load("announcements").then((items) =>
+      setNews([...items.sort((a, b) => new Date(b.date) - new Date(a.date)), ...PINNED_NEWS])
+    );
   }, []);
 
-  useEffect(() => {
-    const fetchNews = async () => {
-      try {
-        const newsCollection = collection(db, "announcements");
-        const newsSnapshot = await getDocs(newsCollection);
-        const fetchedNews = newsSnapshot.docs.map((doc) => ({
-          id: doc.id,
-          ...doc.data(),
-        }));
-
-        fetchedNews.sort((a, b) => new Date(b.date) - new Date(a.date));
-
-
-        const hardcodedNews = [
-          {
-            title: "Subscribe to our Youtube",
-            content: "Watch all your highlights on @TheNexus-League",
-          },
-          {
-            title: "",
-            content: "You're all caught up on the news of The Nexus!",
-          },
-        ];
-
-        setNews([...fetchedNews, ...hardcodedNews]);
-      } catch (error) {
-        console.error("Error fetching news:", error);
-      }
-    };
-
-    const fetchSchedule = async () => {
-      try {
-        const scheduleCollection = collection(db, "schedule");
-        const scheduleSnapshot = await getDocs(scheduleCollection);
-        const games = scheduleSnapshot.docs.map((doc) => ({ ...doc.data(), id: doc.id }));
-        setSchedule(gamesInSeason(games, selectedYear));
-      } catch (error) {
-        console.error("Error fetching schedule:", error);
-      }
-    };
-
-    const fetchTeams = async () => {
-      try {
-        const snapshot = await getDocs(collection(db, "teams"));
-        setTeams(snapshot.docs.map((doc) => ({ ...doc.data(), id: doc.id })));
-      } catch (error) {
-        console.error("Error fetching teams:", error);
-        setTeams([]);
-      }
-    };
-
-    const processTopPlayers = (players, sport) =>
-      players
-        .map(({ playerName, teamID, stats }) => ({
-          playerName,
-          teamID,
-          score: rankScore(stats, sport),
-          stats: Object.fromEntries(
-            Object.entries(stats).map(([stat, value]) => [shortStat(stat), parseFloat(value) || 0])
-          ),
-        }))
-        .sort((a, b) => b.score - a.score)
-        .slice(0, 5);
-
-    const fetchTopPlayers = async () => {
-      try {
-        const querySnapshot = await getDocs(collection(db, "players"));
-        const allPlayers = querySnapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
-
-        let topPlayersPerSport = {
-          Basketball: [],
-          "Ultimate Frisbee": [],
-          Softball: [],
-          Volleyball: [],
-        };
-
-        ["Basketball", "Ultimate Frisbee", "Softball", "Volleyball"].forEach(sport => {
-          const sportPlayers = allPlayers
-            .map(player => {
-              const stats = player.seasonAverages?.[selectedYear]?.[sport] || {};
-              return { ...player, stats };
-            })
-            .filter(player => Object.keys(player.stats).length > 0);
-
-          topPlayersPerSport[sport] = processTopPlayers(sportPlayers, sport);
-        });
-
-        setTopPlayers(topPlayersPerSport);
-      } catch (error) {
-        console.error("Error fetching top players:", error);
-      }
-    };
-
-    fetchTeams();
-    fetchTopPlayers();
-    fetchNews();
-    fetchSchedule();
-  }, [selectedYear]);
-
+  const loading = !season || !allGames;
+  const games = loading ? [] : gamesInSeason(allGames, season.year);
+  const records = recordsAfterGames(games);
+  const months = monthsWithGames(games);
+  const wholeSeason = `${season?.year} Season`;
+  const selectedMonth = pickedMonth ?? defaultMonth(months) ?? wholeSeason;
   const filteredSchedule =
-    selectedMonth === `${selectedYear} Season`
-      ? schedule
-      : schedule.filter((item) => item.month.toLowerCase() === selectedMonth.toLowerCase());
+    selectedMonth === wholeSeason ? games : games.filter((game) => game.month === selectedMonth);
+
+  const changeSeason = (year) => {
+    setPickedMonth(null);
+    pickSeason(year);
+  };
 
   return (
     <div className="home-container">
@@ -159,6 +111,7 @@ const Home = () => {
         </div>
       </div>
       <div className="home">
+        <SeasonPicker seasons={seasons} season={season} onPick={changeSeason} />
         <div className="home-inner">
           {/* Top Left: News Section */}
           <div className="news-section">
@@ -178,9 +131,10 @@ const Home = () => {
           <div className="schedule-dropdown">
             <h3>Schedule</h3>
             <DateDropdown
-              months={["June", "July", "August", `${selectedYear} Season`]}
-              defaultMonth="June"
-              onMonthChange={setSelectedMonth}
+              key={`${season?.year}-${loading}`}
+              months={[...months, wholeSeason]}
+              defaultMonth={loading ? "Loading" : selectedMonth}
+              onMonthChange={setPickedMonth}
             />
           </div>
 
@@ -192,10 +146,11 @@ const Home = () => {
                   key={item.id || item.sport + item.date}
                   game={item}
                   teams={teams}
+                  records={records[item.id]}
                 />
               ))
             ) : (
-              <p>No games scheduled for this month.</p>
+              <p>{loading ? "Loading" : "No games scheduled yet."}</p>
             )}
           </div>
 
@@ -208,13 +163,12 @@ const Home = () => {
               </Link>
             </div>
             <div className="current-record">
-              <CurrentTeams teams={teams ?? []} />
+              {!loading && teams && <Standings games={games} season={season} teams={teams} />}
             </div>
             <div className="leaderboard">
-              <LeagueItem teams={teams ?? []} sport="Ultimate Frisbee" topPlayers={topPlayers["Ultimate Frisbee"]} />
-              <LeagueItem teams={teams ?? []} sport="Basketball" topPlayers={topPlayers["Basketball"]} />
-              <LeagueItem teams={teams ?? []} sport="Softball" topPlayers={topPlayers["Softball"]} />
-              <LeagueItem teams={teams ?? []} sport="Volleyball" topPlayers={topPlayers["Volleyball"]} />
+              {["Ultimate Frisbee", "Basketball", "Softball", "Volleyball"].map((sport) => (
+                <LeagueItem key={sport} sport={sport} teams={teams ?? []} topPlayers={topPlayers(players, sport, season?.year)} />
+              ))}
             </div>
           </div>
         </div>

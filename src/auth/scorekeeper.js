@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut } from "firebase/auth";
+import { connectAuthEmulator, getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut } from "firebase/auth";
 import { app } from "../firebaseConfig";
 
 // One shared account. Firebase checks the password, and firestore.rules decides
@@ -7,6 +7,9 @@ import { app } from "../firebaseConfig";
 export const SCOREKEEPER_EMAIL = "scorekeeper@thenexusleague.ca";
 
 const auth = getAuth(app);
+if (process.env.REACT_APP_EMULATOR === "true") {
+  connectAuthEmulator(auth, "http://127.0.0.1:9099", { disableWarnings: true });
+}
 
 export const logIn = (password) => signInWithEmailAndPassword(auth, SCOREKEEPER_EMAIL, password);
 export const logOut = () => signOut(auth);

@@ -1,0 +1,371 @@
+{
+  "seasons": [
+    {
+      "year": 2025,
+      "teamIds": [
+        "GEN1",
+        "REF1"
+      ],
+      "attendance": {},
+      "current": false
+    },
+    {
+      "year": 2026,
+      "teamIds": [
+        "EIK",
+        "KLE",
+        "PIS",
+        "PRA"
+      ],
+      "attendance": {
+        "EIK": 42,
+        "KLE": 41,
+        "PIS": 51,
+        "PRA": 49
+      },
+      "current": true
+    }
+  ],
+  "games": [
+    {
+      "id": "2026-06-05",
+      "year": "2026",
+      "month": "June",
+      "date": "06/05 | 7:00 PM",
+      "sport": "Volleyball",
+      "phase": "Regular season",
+      "points": 1,
+      "team1": {
+        "ids": [
+          "EIK",
+          "PIS"
+        ]
+      },
+      "team2": {
+        "ids": [
+          "KLE",
+          "PRA"
+        ]
+      },
+      "winner": 0
+    },
+    {
+      "id": "2026-06-12",
+      "year": "2026",
+      "month": "June",
+      "date": "06/12 | 6:30 PM",
+      "sport": "Ultimate Frisbee",
+      "phase": "Regular season",
+      "points": 1,
+      "team1": {
+        "ids": [
+          "PIS",
+          "PRA"
+        ]
+      },
+      "team2": {
+        "ids": [
+          "EIK",
+          "KLE"
+        ]
+      },
+      "winner": 0
+    },
+    {
+      "id": "2026-06-19",
+      "year": "2026",
+      "month": "June",
+      "date": "06/19 | 7:00 PM",
+      "sport": "Basketball",
+      "phase": "Regular season",
+      "points": 1,
+      "team1": {
+        "ids": [
+          "KLE",
+          "PRA"
+        ]
+      },
+      "team2": {
+        "ids": [
+          "EIK",
+          "PIS"
+        ]
+      },
+      "winner": 0
+    },
+    {
+      "id": "2026-06-26",
+      "year": "2026",
+      "month": "June",
+      "date": "06/26 | 6:30 PM",
+      "sport": "Volleyball",
+      "phase": "Regular season",
+      "points": 1,
+      "team1": {
+        "ids": [
+          "EIK",
+          "PRA"
+        ]
+      },
+      "team2": {
+        "ids": [
+          "KLE",
+          "PIS"
+        ]
+      },
+      "winner": 0
+    },
+    {
+      "id": "2026-07-03",
+      "year": "2026",
+      "month": "July",
+      "date": "07/03 | 7:00 PM",
+      "sport": "Volleyball",
+      "phase": "Regular season",
+      "points": 1,
+      "team1": {
+        "ids": [
+          "EIK",
+          "PRA"
+        ]
+      },
+      "team2": {
+        "ids": [
+          "KLE",
+          "PIS"
+        ]
+      },
+      "winner": 0
+    },
+    {
+      "id": "2026-07-10",
+      "year": "2026",
+      "month": "July",
+      "date": "07/10 | 6:30 PM",
+      "sport": "Ultimate Frisbee",
+      "phase": "Regular season",
+      "points": 1,
+      "team1": {
+        "ids": [
+          "EIK",
+          "PRA"
+        ]
+      },
+      "team2": {
+        "ids": [
+          "KLE",
+          "PIS"
+        ]
+      },
+      "winner": 0
+    },
+    {
+      "id": "2026-07-17",
+      "year": "2026",
+      "month": "July",
+      "date": "07/17 | 7:00 PM",
+      "sport": "Basketball",
+      "phase": "Regular season",
+      "points": 1,
+      "team1": {
+        "ids": [
+          "KLE",
+          "PRA"
+        ]
+      },
+      "team2": {
+        "ids": [
+          "EIK",
+          "PIS"
+        ]
+      },
+      "winner": 0
+    },
+    {
+      "id": "2026-07-24",
+      "year": "2026",
+      "month": "July",
+      "date": "07/24 | 6:30 PM",
+      "sport": "Softball",
+      "phase": "Regular season",
+      "points": 1,
+      "team1": {
+        "ids": [
+          "EIK",
+          "PIS"
+        ]
+      },
+      "team2": {
+        "ids": [
+          "KLE",
+          "PRA"
+        ]
+      },
+      "winner": 0
+    },
+    {
+      "id": "2026-07-31",
+      "year": "2026",
+      "month": "July",
+      "date": "07/31 | 7:00 PM",
+      "sport": "Volleyball",
+      "phase": "Bonus",
+      "points": 2,
+      "team1": {
+        "ids": [
+          "EIK",
+          "KLE"
+        ]
+      },
+      "team2": {
+        "ids": [
+          "PIS",
+          "PRA"
+        ]
+      },
+      "winner": 0
+    },
+    {
+      "id": "2026-08-07",
+      "year": "2026",
+      "month": "August",
+      "date": "08/07 | 6:30 PM",
+      "sport": "Ultimate Frisbee",
+      "phase": "Bonus",
+      "points": 2,
+      "team1": {
+        "ids": [
+          "PIS",
+          "PRA"
+        ]
+      },
+      "team2": {
+        "ids": [
+          "EIK",
+          "KLE"
+        ]
+      },
+      "winner": 0
+    },
+    {
+      "id": "2026-08-14",
+      "year": "2026",
+      "month": "August",
+      "date": "08/14 | 7:00 PM",
+      "sport": "Basketball",
+      "phase": "Bonus",
+      "points": 2,
+      "team1": {
+        "ids": [
+          "KLE",
+          "PIS"
+        ]
+      },
+      "team2": {
+        "ids": [
+          "EIK",
+          "PRA"
+        ]
+      },
+      "winner": 0
+    },
+    {
+      "id": "2026-08-21",
+      "year": "2026",
+      "month": "August",
+      "date": "08/21 | 6:30 PM",
+      "sport": "Softball",
+      "phase": "Bonus",
+      "points": 2,
+      "team1": {
+        "ids": [
+          "EIK",
+          "PRA"
+        ]
+      },
+      "team2": {
+        "ids": [
+          "KLE",
+          "PIS"
+        ]
+      },
+      "winner": 0
+    }
+  ],
+  "gameUpdates": [
+    {
+      "year": 2025,
+      "date": "06/06",
+      "phase": "Pre-shuffle",
+      "points": 0
+    },
+    {
+      "year": 2025,
+      "date": "06/13",
+      "phase": "Pre-shuffle",
+      "points": 0
+    },
+    {
+      "year": 2025,
+      "date": "06/20",
+      "phase": "Pre-shuffle",
+      "points": 0
+    },
+    {
+      "year": 2025,
+      "date": "06/27",
+      "phase": "Pre-shuffle",
+      "points": 0
+    },
+    {
+      "year": 2025,
+      "date": "07/04",
+      "phase": "Pre-shuffle",
+      "points": 0
+    },
+    {
+      "year": 2025,
+      "date": "07/11",
+      "phase": "Pre-shuffle",
+      "points": 0
+    },
+    {
+      "year": 2025,
+      "date": "07/18",
+      "phase": "Post-shuffle",
+      "points": 1
+    },
+    {
+      "year": 2025,
+      "date": "07/25",
+      "phase": "Post-shuffle",
+      "points": 1
+    },
+    {
+      "year": 2025,
+      "date": "08/01",
+      "phase": "Post-shuffle",
+      "points": 1
+    },
+    {
+      "year": 2025,
+      "date": "08/08",
+      "phase": "Post-shuffle",
+      "points": 1
+    },
+    {
+      "year": 2025,
+      "date": "08/15",
+      "phase": "Post-shuffle",
+      "points": 1,
+      "winner": 0
+    },
+    {
+      "year": 2025,
+      "date": "08/22",
+      "phase": "Post-shuffle",
+      "points": 1,
+      "winner": 0
+    }
+  ]
+}

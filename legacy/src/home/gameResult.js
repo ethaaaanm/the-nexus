@@ -1,8 +1,9 @@
+// `winner` (0 or 1) is for games where only the result was kept.
 // Index (0 or 1) of the team that lost the game, -1 for a tie, null if it has no scores.
-export const getLosingTeam = (sport, [team1, team2]) => {
+export const getLosingTeam = (sport, [team1, team2], winner) => {
   const scores1 = (team1.scores || []).map(Number);
   const scores2 = (team2.scores || []).map(Number);
-  if (scores1.length === 0 || scores2.length === 0) return null;
+  if (scores1.length === 0 || scores2.length === 0) return winner === undefined ? null : 1 - winner;
 
   let result1;
   let result2;

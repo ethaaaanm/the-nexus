@@ -23,7 +23,7 @@ const teamIcons = {
   refined: Refined,
 };
 
-const ScheduleItem = ({ sport, date, teams, video }) => {
+const ScheduleItem = ({ sport, date, teams, winner, video }) => {
   const [teamData, setTeamData] = useState([null, null])
   const [loading, setLoading] = useState(true);
 
@@ -43,7 +43,7 @@ const ScheduleItem = ({ sport, date, teams, video }) => {
     fetchTeamDetails();
   }, [teams]);
 
-  const losingTeam = getLosingTeam(sport, teams);
+  const losingTeam = getLosingTeam(sport, teams, winner);
 
   return (
     <div className="schedule-item">

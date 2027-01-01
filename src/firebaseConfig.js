@@ -1,5 +1,5 @@
 import { initializeApp } from "firebase/app";
-import { getFirestore } from "firebase/firestore";
+import { connectFirestoreEmulator, getFirestore } from "firebase/firestore";
 
 const firebaseConfig = {
     apiKey: "AIzaSyBggpum1Yk8Wo1j9JngJlUzl8xD3MWgRvE",
@@ -14,4 +14,8 @@ const firebaseConfig = {
 export const app = initializeApp(firebaseConfig);
 
 const db = getFirestore(app);
+
+// REACT_APP_EMULATOR=true uses a local copy of the database instead of the live one.
+if (process.env.REACT_APP_EMULATOR === "true") connectFirestoreEmulator(db, "127.0.0.1", 8080);
+
 export { db };

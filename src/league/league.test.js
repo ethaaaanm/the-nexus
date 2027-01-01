@@ -1,4 +1,6 @@
-import { gameDate, gamesInSeason, hasPlayed, parseScores, parseStat, rankScore, seasonAverages, shortStat, sortGames, winner } from "./league";
+import fs from "fs";
+import path from "path";
+import { attendanceWinners, gameDate, gamesInSeason, gamePoints, hasPlayed, monthsWithGames, parseScores, parseStat, playerTeam, rankScore, recordsAfterGames, seasonAverages, shortStat, sideTeams, sortGames, standings, winner } from "./league";
 
 const game = (sport, a, b) => ({ sport, team1: { scores: a }, team2: { scores: b } });
 
@@ -85,5 +87,53 @@ describe("stats", () => {
   test("small helpers", () => {
     expect(shortStat("Runs Batted In (RBI)")).toBe("RBI");
     expect(parseScores("19, 25,,15, ")).toEqual(["19", "25", "15"]);
+  });
+});
+
+describe("standings", () => {
+  const read = (file) => JSON.parse(fs.readFileSync(path.join(__dirname, "../..", file), "utf8"));
+  const season = read("tests/season-2026.json");
+  const table = (rows) => rows.map(({ id, points, record }) => [id, points, record]);
+
+  test("2026 matches the league spreadsheet before the attendance point", () => {
+    const rows = standings(season.games, { teamIds: ["EIK", "KLE", "PIS", "PRA"] });
+    expect(table(rows)).toEqual([["PRA", 10, "8-4-0"], ["EIK", 9, "7-5-0"], ["PIS", 7, "5-7-0"], ["KLE", 6, "4-8-0"]]);
+  });
+  test("the attendance point goes to Pistis and is shown separately", () => {
+    const rows = standings(season.games, season.seasons[1]);
+    expect(rows.find(({ id }) => id === "PIS")).toMatchObject({ gamePoints: 7, attendancePoint: 1, points: 8 });
+    expect(rows.map(({ id }) => id)).toEqual(["PRA", "EIK", "PIS", "KLE"]);
+  });
+  test("2025 counts only the games after the shuffle", () => {
+    const original = read("legacy/public/data/schedule.json").map(({ winner: _, ...game }) => game);
+    const games = original.map((game) => ({ ...game, ...season.gameUpdates.find(({ date }) => game.date.startsWith(date)), date: game.date }));
+    expect(table(standings(games, season.seasons[0]))).toEqual([["REF1", 4, "4-2-0"], ["GEN1", 2, "2-4-0"]]);
+
+    // The records worked out from the scores match the ones typed in by hand.
+    const records = recordsAfterGames(games);
+    games.forEach((game) => [game.team1, game.team2].forEach(({ id, recordAtTime }) => {
+      expect([game.date, id, records[game.id][id]]).toEqual([game.date, id, recordAtTime]);
+    }));
+  });
+  test("ties, unplayed games and equal attendance", () => {
+    const sides = { team1: { ids: ["A"], scores: ["1"] }, team2: { ids: ["B"], scores: ["1"] } };
+    const games = [{ id: "1", sport: "Softball", ...sides }, { id: "2", sport: "Softball", team1: { ids: ["A"] }, team2: { ids: ["B"] } }];
+    expect(table(standings(games, { teamIds: ["A", "B"] }))).toEqual([["A", 0, "0-0-1"], ["B", 0, "0-0-1"]]);
+    expect(attendanceWinners({ A: 5, B: 5, C: 1 })).toEqual(["A", "B"]);
+    expect(attendanceWinners({})).toEqual([]);
+    expect(attendanceWinners(undefined)).toEqual([]);
+  });
+  test("scores beat a saved winner", () => {
+    expect(winner({ ...game("Softball", ["1"], ["2"]), winner: 0 })).toBe(1);
+    expect(winner({ ...game("Softball", [], []), winner: 0 })).toBe(0);
+  });
+  test("reads old and new games and players", () => {
+    expect(sideTeams({ id: "GEN1" })).toEqual(["GEN1"]);
+    expect(sideTeams({ ids: ["A", "B"] })).toEqual(["A", "B"]);
+    expect(sideTeams({ id: "" })).toEqual([]);
+    expect([gamePoints({}), gamePoints({ points: 0 }), gamePoints({ points: 2 })]).toEqual([1, 0, 2]);
+    expect(playerTeam({ teamID: "GEN1" }, 2025)).toBe("GEN1");
+    expect(playerTeam({ teamID: "GEN1", teams: { 2026: "PRA" } }, 2025)).toBeUndefined();
+    expect(monthsWithGames([{ month: "August" }, { month: "June" }])).toEqual(["June", "August"]);
   });
 });
