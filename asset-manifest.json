@@ -1,7 +1,7 @@
 {
   "files": {
-    "main.css": "/static/css/main.0b817bf6.css",
-    "main.js": "/static/js/main.684d51fb.js",
+    "main.css": "/static/css/main.f424f192.css",
+    "main.js": "/static/js/main.86be7a5d.js",
     "static/media/hype_2026.mp4": "/static/media/hype_2026.5e082bd283b2933bc050.mp4",
     "static/media/proximanova_regular.ttf": "/static/media/proximanova_regular.8181ca4b7c2d1189d78a.ttf",
     "static/media/proximanova_extrabold.otf": "/static/media/proximanova_extrabold.4b4dcc64004a8654a484.otf",
@@ -26,11 +26,11 @@
     "static/media/team_genesis.svg": "/static/media/team_genesis.7e8426b9e80597f9fb605336a777ee1a.svg",
     "index.html": "/index.html",
     "static/media/team_refined.svg": "/static/media/team_refined.b78b387caff43a637ac04a146a444cc1.svg",
-    "main.0b817bf6.css.map": "/static/css/main.0b817bf6.css.map",
-    "main.684d51fb.js.map": "/static/js/main.684d51fb.js.map"
+    "main.f424f192.css.map": "/static/css/main.f424f192.css.map",
+    "main.86be7a5d.js.map": "/static/js/main.86be7a5d.js.map"
   },
   "entrypoints": [
-    "static/css/main.0b817bf6.css",
-    "static/js/main.684d51fb.js"
+    "static/css/main.f424f192.css",
+    "static/js/main.86be7a5d.js"
   ]
 }
